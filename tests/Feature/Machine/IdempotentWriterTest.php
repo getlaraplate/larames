@@ -11,7 +11,7 @@ use Modules\MES\Models\MachineMessage;
 use Modules\MES\Models\MachineSource;
 use Modules\MES\Tests\Support\MesTestHelpers;
 
-uses(RefreshDatabase::class);
+uses(RefreshDatabase::class)->group('db2');
 
 it('stores a row once and reports a repeat as already stored', function (): void {
     MesTestHelpers::makeCompany();
@@ -62,6 +62,17 @@ it('does not use insert-or-ignore on SQL Server, whose grammar lacks it', functi
     $builder->shouldNotReceive('insertOrIgnore');
     $connection = Mockery::mock(Connection::class);
     $connection->shouldReceive('getDriverName')->andReturn('sqlsrv');
+    $connection->shouldReceive('table')->with('t')->andReturn($builder);
+
+    expect(new IdempotentWriter()->insert($connection, 't', ['a' => 1]))->toBeFalse();
+});
+
+it('takes the per-row fallback on Db2', function (): void {
+    $builder = Mockery::mock(Builder::class);
+    $builder->shouldReceive('insert')->once()->andThrow(new UniqueConstraintViolationException('db2_ibmi_odbc', 'insert', [], new Exception('SQL0803')));
+    $builder->shouldNotReceive('insertOrIgnore');
+    $connection = Mockery::mock(Connection::class);
+    $connection->shouldReceive('getDriverName')->andReturn('db2_ibmi_odbc');
     $connection->shouldReceive('table')->with('t')->andReturn($builder);
 
     expect(new IdempotentWriter()->insert($connection, 't', ['a' => 1]))->toBeFalse();
