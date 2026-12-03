@@ -267,8 +267,8 @@ the foundation, with no consumer of the machine data yet.
   speaks for no source) and refuses an inactive one (`403`), then the `mes-machine-ingest` throttle
   (`mes.machine.rate_limit_per_minute`, per service account), then `MachineDataIngestController` (`403` not an http
   canonical source, `413` body or sample limits, `422` `MachineEnvelopeValidator`) and `MachineMessageInbox::accept()`,
-  which stores the raw message through `IdempotentWriter` (insert-or-ignore on five drivers, a unique-violation
-  fallback on Oracle), records `seq_gap` and `clock_skew` incidents and queues `ProcessMachineMessageJob`.
+  which stores the raw message through `IdempotentWriter` (insert-or-ignore on MySQL, MariaDB, PostgreSQL and SQLite, a unique-violation
+  fallback on SQL Server, Oracle and Db2), records `seq_gap` and `clock_skew` incidents and queues `ProcessMachineMessageJob`.
   A refusal that names a source is one `auth_failure` incident per source every five minutes, with the detail
   reason `missing_permission` or `inactive_source`; a caller with no source is only logged.
 - **Switch, limits and the agent role.** The routes sit behind Core's `expose_api` switch (`403` while it is off, the
