@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.5.0] - 2026-12-03
+
+### 🚀 Features
+
+- *(db2)* Db2 arms in MES
+
+### 🐛 Bug Fixes
+
+- *(db2)* Portable raw SQL in the process value store
+- *(db2)* Positional specifiers in the hour statistics
+
+### 📚 Documentation
+
+- *(db2)* Describe the Db2 for i support and its limits
+
+### 🧪 Testing
+
+- *(db2)* Tag the Db2 group
+
 ## [1.4.0] - 2026-11-25
 
 ### 🚀 Features
