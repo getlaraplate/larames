@@ -15,7 +15,7 @@ return [
     |
     */
     'queue' => [
-        'connection' => env('MES_QUEUE_CONNECTION', 'database'),
+        'connection' => env('MES_QUEUE_CONNECTION', 'redis'),
         'name' => env('MES_QUEUE_NAME', 'mes'),
     ],
 

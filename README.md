@@ -73,8 +73,10 @@ Configuration file: `Modules/MES/config/config.php`.
 # MES activation toggle (example)
 MES_ENABLED=true
 
-# Queue used by MES jobs and listeners (backflush, production-order auto-creation)
-MES_QUEUE_CONNECTION=database
+# Queue used by MES jobs and listeners (backflush, production-order auto-creation).
+# Defaults to redis, supervised by Horizon (`supervisor-mes`). The `database` value needs
+# a `queue:work database --queue=mes,mes-machine` process outside Horizon.
+MES_QUEUE_CONNECTION=redis
 MES_QUEUE_NAME=mes
 
 # Machine connectivity (see docs/MACHINE_CONNECTIVITY.md)
