@@ -129,7 +129,7 @@ it('adds each batch in SQL without summing the rows again, and equals a fresh re
     });
 
     $sums = array_filter($queries, static fn (string $sql): bool => str_contains(mb_strtolower($sql), 'sum('));
-    $increments = array_filter($queries, static fn (string $sql): bool => (bool) preg_match('/"machine_good_quantity" = "machine_good_quantity" \+ /', $sql));
+    $increments = array_filter($queries, static fn (string $sql): bool => str_contains(str_replace(['"', '`', '[', ']'], '', $sql), 'machine_good_quantity = machine_good_quantity + '));
 
     expect($sums)->toBe([])
         ->and($increments)->toHaveCount(2)
@@ -189,4 +189,15 @@ it('announces the target once, on the batch whose addition reaches it', function
     Event::assertDispatchedTimes(OperationTargetReached::class, 1);
     Event::assertDispatched(OperationTargetReached::class, static fn (OperationTargetReached $event): bool => $event->production_order_operation_id === $operation->id && $event->good === 55.0 && $event->planned === 50.0);
     expect($operation->fresh()->target_reached_at)->not->toBeNull();
+});
+
+it('adds fractional pieces as the count columns store them, four decimals, so the addition equals a recount', function (): void {
+    $operation = incrementalOperation();
+    $rig = incrementalDevice($operation, [SignalRole::GoodCount->value => ['mode' => 'delta'], SignalRole::ScrapCount->value => ['mode' => 'delta']]);
+
+    incrementalFeed($rig, $operation, ['good_count=0.00005@08:00:00']);
+    incrementalFeed($rig, $operation, ['good_count=0.00005@08:01:00', 'scrap_count=0.33335@08:01:00', 'good_count=0.00005@08:02:00', 'good_count=0.00005@08:03:00', 'scrap_count=0.33335@08:03:00']);
+
+    expect(incrementalQuantities($operation))->toBe([0.0004, 0.6668])
+        ->and(incrementalQuantities($operation))->toBe(incrementalRecounted($operation));
 });

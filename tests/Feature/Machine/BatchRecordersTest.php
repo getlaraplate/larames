@@ -173,14 +173,27 @@ function batchQueries(callable $callback): array
     return $queries;
 }
 
-it('writes a count history with late, duplicate, rolled-over and reset samples like the per-sample recorder did', function (): void {
+it('writes a count history with late, duplicate, earliest, rolled-over and reset samples like the per-sample recorder did', function (): void {
     Event::fake([OperationTargetReached::class]);
     $rig = batchCountRig();
     $recorder = resolve(PartsCountRecorder::class);
 
     $recorder->handle(batchCounts($rig, range(0, 190, 10)));
-    $recorder->handle(batchCounts($rig, [...array_values(array_filter(range(1, 199), static fn (int $k): bool => $k % 10 !== 0)), 50, 100]));
-    $recorder->handle(batchCounts($rig, range(200, 259)));
+    $late = batchCounts($rig, [...array_values(array_filter(range(1, 199), static fn (int $k): bool => $k % 10 !== 0)), 50, 100]);
+    $samples = [];
+
+    // The same good sample twice in one message, the second with another value: the first one stays.
+    foreach ($late->samples as $sample) {
+        $samples[] = $sample;
+
+        if ($sample->signal->key === 'good' && $sample->sample->ts->equalTo(batchCountStep($rig, 55)[0]->sample->ts)) {
+            $samples[] = new ResolvedSample($sample->device, $sample->signal, new NormalizedSample('d', 'good', $sample->sample->ts, 1.0), $sample->production_order_operation_id);
+        }
+    }
+
+    $recorder->handle(new PartsCounted($late->company_id, $late->device_id, $late->work_center_id, $samples));
+    // Step -3 is earlier than every stored row: it becomes the first row and the row of step 0 is recomputed against it.
+    $recorder->handle(batchCounts($rig, [-3, ...range(200, 259)]));
 
     $announced = [];
     Event::assertDispatched(OperationTargetReached::class, static function (OperationTargetReached $event) use ($rig, &$announced): bool {
@@ -203,6 +216,57 @@ it('writes a 500-sample count batch of one device in at most 8 queries, with the
     expect(batchCountOutput($rig))->toBe(batchGolden('counts_in_order'))
         ->and(count(batchCounts($rig, range(190, 389))->samples))->toBe(500)
         ->and(count($queries))->toBeLessThanOrEqual(8);
+});
+
+/**
+ * The SQL without identifier quotes, whatever the driver quotes them with.
+ */
+function batchUnquoted(string $sql): string
+{
+    return mb_strtolower(str_replace(['"', '`', '[', ']'], '', $sql));
+}
+
+it('locks the count signals of the batch first, in id order', function (): void {
+    $rig = batchCountRig();
+
+    $queries = array_map(batchUnquoted(...), batchQueries(static fn () => resolve(PartsCountRecorder::class)->handle(batchCounts($rig, range(0, 3)))));
+    $ids = array_map(static fn (MachineSignal $signal): int => $signal->id, $rig['signals']);
+    sort($ids);
+
+    expect($queries[0])->toStartWith('select * from mes_machine_signals where mes_machine_signals.id in (' . implode(', ', $ids) . ')')
+        ->and($queries[0])->toContain('order by id asc')
+        ->and(DB::getDriverName() === 'sqlite' || str_contains($queries[0], 'for update'))->toBeTrue();
+});
+
+it('reads the rows around a count batch with index seeks only, in as many statements whatever the history', function (): void {
+    Event::fake([OperationTargetReached::class]);
+    $statements = [];
+    $windows = [];
+
+    foreach ([0, 3000] as $history) {
+        $rig = batchCountRig();
+        $rows = [];
+
+        for ($k = 1; $k <= $history; $k++) {
+            foreach (['good', 'total'] as $key) {
+                $rows[] = ['company_id' => $rig['device']->company_id, 'signal_id' => $rig['signals'][$key]->id, 'device_id' => $rig['device']->id, 'work_center_id' => $rig['device']->work_center_id, 'production_order_operation_id' => null, 'ts' => CarbonImmutable::parse('2026-10-05 08:00:00', config()->string('app.timezone'))->subSeconds($k)->format('Y-m-d H:i:s.v'), 'good' => 0, 'scrap' => 0, 'total' => 0, 'raw_value' => $key === 'good' ? 900 : 500, 'created_at' => now(), 'updated_at' => now()];
+            }
+        }
+
+        foreach (array_chunk($rows, 400) as $chunk) {
+            MachineCount::query()->insert($chunk);
+        }
+
+        $queries = array_map(batchUnquoted(...), batchQueries(static fn () => resolve(PartsCountRecorder::class)->handle(batchCounts($rig, range(0, 9)))));
+        $statements[] = count(array_filter($queries, static fn (string $sql): bool => str_contains($sql, ' mes_')));
+        $windows[] = array_values(array_filter($queries, static fn (string $sql): bool => str_starts_with($sql, 'select') && str_contains($sql, 'from mes_machine_counts')))[0];
+    }
+
+    expect($statements[0])->toBe($statements[1])
+        ->and($windows[1])->not->toContain('max(')
+        ->and($windows[1])->not->toContain('min(')
+        ->and(mb_substr_count($windows[1], 'union all'))->toBe(6)
+        ->and(mb_substr_count($windows[1], 'limit 1'))->toBe(6);
 });
 
 /**

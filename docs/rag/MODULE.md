@@ -357,10 +357,11 @@ the foundation, with no consumer of the machine data yet.
 - **Counts (step 4).** `PartsCountRecorder` (listener of `PartsCounted`) writes `mes_machine_counts` rows
   (`MachineCount`, delta in the column of the signal's role, `raw_value`, unique `(signal_id, ts)`) through
   `IdempotentWriter`, with `CounterDelta::between()` (cumulative/delta mode, rollover, reset) and recomputes the
-  row after a late insert. One transaction per event (one message of one device): one window query reads the
-  rows of the batch's signals inside its time span plus the last before and first after it per signal
-  (`CountTimeline`, `CountPoint`), deltas are worked out in memory, new rows go in one `insertMany()`, a row that
-  appears meanwhile fails the batch for a retry. `OperationCountTally::add()` (inside that transaction, before
+  row after a late insert. One transaction per event (one message of one device): it locks the batch's signal rows
+  (`lockForUpdate`, id order), then one `UNION ALL` statement reads the rows inside the batch's time span plus, per
+  signal, the last before and first after it (`limit 1` arms on the `(signal_id, ts)` index; `CountTimeline`,
+  `CountPoint`); deltas are worked out in memory, rounded to the four decimals of the columns, and new rows go in
+  one `insertMany()` (fewer rows stored than planned fails the batch for a retry). `OperationCountTally::add()` (inside that transaction, before
   the insert) adds the batch's good and scrap deltas with an SQL `incrementEach()` when the device has already
   counted a good piece for the operation and the batch does not lower it; otherwise, and for samples already
   stored (reprocessing, retry), `OperationCountTally::refresh()` recounts after the commit, holding the operation

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Modules\MES\Listeners;
 
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Query\Builder as QueryBuilder;
 use Modules\MES\Enums\SignalRole;
 use Modules\MES\Events\PartsCounted;
@@ -15,6 +14,7 @@ use Modules\MES\Machine\Data\ResolvedSample;
 use Modules\MES\Machine\States\MachineTime;
 use Modules\MES\Machine\Support\IdempotentWriter;
 use Modules\MES\Models\MachineCount;
+use Modules\MES\Models\MachineSignal;
 use Modules\MES\Services\OperationCountTally;
 use RuntimeException;
 
@@ -25,9 +25,13 @@ use RuntimeException;
  *
  * The samples of one event (one message of one device) are written together, in one transaction: the rows around
  * them are read once, the deltas worked out in memory, the new rows inserted in one statement and the machine
- * quantities of their operations added to ({@see OperationCountTally::add()}). The device's messages are processed
- * one at a time ({@see \Modules\MES\Jobs\ProcessMachineMessageJob} does not overlap per source), so the rows read
- * stay current until the commit; a row that shows up meanwhile fails the batch, and the retry reads it.
+ * quantities of their operations added to ({@see OperationCountTally::add()}). The transaction first locks the
+ * batch's signal rows, as every count writer of a signal does here, so two batches of one signal (an overlapping job
+ * once its overlap lock expired, a reprocessing) run one after the other and each reads what the other committed.
+ * The insert count is checked as a last guard: fewer rows stored than planned fails the batch, and the retry reads them.
+ *
+ * Quantities are rounded to the four decimals of the count columns before they are stored, compared or added up, so
+ * every database holds, and every recount sums, what PostgreSQL and MySQL would store.
  */
 final class PartsCountRecorder
 {
@@ -63,7 +67,13 @@ final class PartsCountRecorder
      */
     private function record(PartsCounted $event, array $samples): array
     {
-        $timelines = $this->window($samples);
+        $signal_ids = array_values(array_unique(array_map(static fn (ResolvedSample $sample): int => $sample->signal->id, $samples)));
+        sort($signal_ids);
+
+        // One writer per signal at a time, locked in id order: the rows read below stay current until the commit.
+        MachineSignal::query()->withoutGlobalScopes()->whereKey($signal_ids)->orderBy('id')->lockForUpdate()->get();
+
+        $timelines = $this->window($signal_ids, $samples);
         $rows = [];
         $changed = [];
         $deltas = [];
@@ -90,7 +100,7 @@ final class PartsCountRecorder
             }
 
             $previous = $timeline->before($moment);
-            $delta = CounterDelta::between($previous?->raw_value, $value, $mode, $rollover);
+            $delta = $this->quantity(CounterDelta::between($previous?->raw_value, $value, $mode, $rollover));
             $rows[] = [
                 'company_id' => $event->company_id,
                 'signal_id' => $signal->id,
@@ -101,19 +111,19 @@ final class PartsCountRecorder
                 'good' => $column === 'good' ? $delta : 0.0,
                 'scrap' => $column === 'scrap' ? $delta : 0.0,
                 'total' => $column === 'total' ? $delta : 0.0,
-                'raw_value' => $value,
+                'raw_value' => $this->quantity($value),
                 'created_at' => $now,
                 'updated_at' => $now,
             ];
             $this->addDelta($deltas, $sample->production_order_operation_id, $column, $delta);
-            $timeline->put($moment, new CountPoint($value, row: array_key_last($rows)));
+            $timeline->put($moment, new CountPoint($this->quantity($value), row: array_key_last($rows)));
             $next = $timeline->after($moment);
 
             if (! $next instanceof CountPoint || $mode !== 'cumulative') {
                 continue;
             }
 
-            $recomputed = CounterDelta::between($value, $next->raw_value, $mode, $rollover);
+            $recomputed = $this->quantity(CounterDelta::between($value, $next->raw_value, $mode, $rollover));
 
             if ($next->row !== null && isset($rows[$next->row])) {
                 $pending = $rows[$next->row];
@@ -131,7 +141,7 @@ final class PartsCountRecorder
                 $this->addDelta($deltas, $next->model->production_order_operation_id, $column, $recomputed - $old);
 
                 // Saved once at the end; touched when any of the saves per sample would have written it.
-                if ($this->decimal($recomputed) !== $this->decimal($old)) {
+                if ($recomputed !== $this->quantity($old)) {
                     $changed[spl_object_id($next->model)] = $next->model;
                 }
             }
@@ -153,34 +163,50 @@ final class PartsCountRecorder
 
     /**
      * The stored rows of the signals of the batch it needs: the ones inside its time span and, per signal, the last
-     * one before it and the first one after it. One query.
+     * one before it and the first one after it. One statement whose parts each seek the `(signal_id, ts)` index: the
+     * span, then one `limit 1` per signal and side, each wrapped as a derived table so every grammar accepts it.
      *
+     * @param  non-empty-list<int>  $signal_ids
      * @param  non-empty-list<ResolvedSample>  $samples
      * @return array<int, CountTimeline> by signal
      */
-    private function window(array $samples): array
+    private function window(array $signal_ids, array $samples): array
     {
         $moments = array_map(static fn (ResolvedSample $sample): string => MachineTime::db($sample->sample->ts), $samples);
         $from = min($moments);
         $to = max($moments);
-        $signal_ids = array_values(array_unique(array_map(static fn (ResolvedSample $sample): int => $sample->signal->id, $samples)));
-        $table = new MachineCount()->getTable();
+        $query = MachineCount::query()->whereIn('signal_id', $signal_ids)->whereBetween('ts', [$from, $to]);
 
-        $rows = MachineCount::query()
-            ->whereIn('signal_id', $signal_ids)
-            ->where(static fn (Builder $query): Builder => $query
-                ->whereBetween('ts', [$from, $to])
-                ->orWhere('ts', static fn (QueryBuilder $previous): QueryBuilder => $previous->from($table, 'previous')->selectRaw('MAX(ts)')->whereColumn('previous.signal_id', "{$table}.signal_id")->where('previous.ts', '<', $from))
-                ->orWhere('ts', static fn (QueryBuilder $next): QueryBuilder => $next->from($table, 'following')->selectRaw('MIN(ts)')->whereColumn('following.signal_id', "{$table}.signal_id")->where('following.ts', '>', $to)))
-            ->get();
+        foreach ($signal_ids as $index => $signal_id) {
+            $query->unionAll($this->nearest($signal_id, '<', $from, "previous_{$index}"))
+                ->unionAll($this->nearest($signal_id, '>', $to, "following_{$index}"));
+        }
+
         $timelines = [];
 
-        foreach ($rows as $row) {
+        foreach ($query->get() as $row) {
             $timelines[$row->signal_id] ??= new CountTimeline();
             $timelines[$row->signal_id]->put(MachineTime::db($row->ts), new CountPoint((float) $row->raw_value, model: $row));
         }
 
         return $timelines;
+    }
+
+    /**
+     * The row of the signal nearest to the moment on one side of it.
+     *
+     * @param  '<'|'>'  $side
+     */
+    private function nearest(int $signal_id, string $side, string $moment, string $alias): QueryBuilder
+    {
+        $nearest = MachineCount::query()
+            ->where('signal_id', $signal_id)
+            ->where('ts', $side, $moment)
+            ->orderBy('ts', $side === '<' ? 'desc' : 'asc')
+            ->limit(1)
+            ->toBase();
+
+        return $nearest->newQuery()->fromSub($nearest, $alias);
     }
 
     /**
@@ -194,15 +220,15 @@ final class PartsCountRecorder
         }
 
         $deltas[$operation_id] ??= ['good' => 0.0, 'scrap' => 0.0, 'total' => 0.0];
-        $deltas[$operation_id][$column] += $delta;
+        $deltas[$operation_id][$column] = $this->quantity($deltas[$operation_id][$column] + $delta);
     }
 
     /**
-     * A quantity as the count columns hold it, four decimals.
+     * A quantity as the count columns hold it: four decimals, half away from zero, as PostgreSQL and MySQL round.
      */
-    private function decimal(float $value): string
+    private function quantity(float $value): float
     {
-        return number_format($value, 4, '.', '');
+        return round($value, 4);
     }
 
     /**
