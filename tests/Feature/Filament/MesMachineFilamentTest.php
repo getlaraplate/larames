@@ -87,7 +87,7 @@ it('reprocesses a range of messages from the source page', function (): void {
         ->callAction('reprocess_range', ['from' => '2026-10-05 00:00:00', 'to' => '2026-10-05 23:59:59'])
         ->assertNotified();
 
-    Illuminate\Support\Facades\Queue::assertPushed(Modules\MES\Jobs\ProcessMachineMessageJob::class, 1);
+    Illuminate\Support\Facades\Queue::assertPushed(Modules\MES\Jobs\ReprocessMachineMessagesJob::class, 1);
 });
 
 it('applies a profile to a device from its page', function (): void {
@@ -248,13 +248,13 @@ it('offers only the checks of the same company whose plan holds the characterist
 });
 
 it('offers only the service accounts no other source uses, keeping the one of the source being edited', function (): void {
-    $taken = Modules\Core\Models\User::factory()->serviceAccount()->create();
-    $free = Modules\Core\Models\User::factory()->serviceAccount()->create();
-    $own = Modules\Core\Models\User::factory()->serviceAccount()->create();
-    Modules\MES\Models\MachineSource::factory()->create(['user_id' => $taken->id]);
-    $source = Modules\MES\Models\MachineSource::factory()->create(['user_id' => $own->id]);
+    $taken = User::factory()->serviceAccount()->create();
+    $free = User::factory()->serviceAccount()->create();
+    $own = User::factory()->serviceAccount()->create();
+    MachineSource::factory()->create(['user_id' => $taken->id]);
+    $source = MachineSource::factory()->create(['user_id' => $own->id]);
 
-    $options = Livewire::test(Modules\MES\Filament\Resources\MachineSources\Pages\EditMachineSource::class, ['record' => $source->getKey()])
+    $options = Livewire::test(EditMachineSource::class, ['record' => $source->getKey()])
         ->assertOk()
         ->instance()
         ->getSchema('form')

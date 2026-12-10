@@ -20,6 +20,7 @@ enum MESTables: string
     case ProductionOrderOperations = 'mes_production_order_operations';
     case MaterialConsumptions = 'mes_material_consumptions';
     case LotNumbers = 'mes_lot_numbers';
+    case LotSequences = 'mes_lot_sequences';
     case SerialNumbers = 'mes_serial_numbers';
     case LotLineages = 'mes_lot_lineages';
     case QualityPlans = 'mes_quality_plans';

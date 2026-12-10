@@ -292,7 +292,7 @@ the foundation, with no consumer of the machine data yet.
 - **Tables.** Configuration tables (`mes_machine_sources/profiles/devices/signals`) extend Core's model with
   soft delete; pipeline tables (`mes_machine_messages`, `mes_unmapped_signals`, `mes_machine_incidents`) are
   plain Eloquent models. Messages are `MassPrunable` (processed ones past `inbox_retention_days`).
-- **Operations.** `MachineMessageReprocessor` (per message, per source range), `MachineWatchdog` and
+- **Operations.** `MachineMessageReprocessor` (per message, per source range; a range reprocess is queued as `ReprocessMachineMessagesJob`, chunked by keyset, continued by follow-up runs and deduplicated per source and range, so a repeated request while one is queued or running queues nothing and shows "already running"), `MachineWatchdog` and
   `mes:machine-watchdog` (every minute: `device_silent` incidents), `MachineIncidentRecorder` and the
   `NotifyMachineIncident` listener (`mes.notifications.machine_incident`), `MachineProfileService` (apply,
   import, export; `MachineSignal::rulesForRole()` validates a signal's config by role),
@@ -357,8 +357,16 @@ the foundation, with no consumer of the machine data yet.
 - **Counts (step 4).** `PartsCountRecorder` (listener of `PartsCounted`) writes `mes_machine_counts` rows
   (`MachineCount`, delta in the column of the signal's role, `raw_value`, unique `(signal_id, ts)`) through
   `IdempotentWriter`, with `CounterDelta::between()` (cumulative/delta mode, rollover, reset) and recomputes the
-  row after a late insert. `OperationCountTally::refresh()` sums rows into `machine_good_quantity` and
-  `machine_scrap_quantity` and fires `OperationTargetReached` once (`target_reached_at`).
+  row after a late insert. One transaction per event (one message of one device): it locks the batch's signal rows
+  (`lockForUpdate`, id order), then one `UNION ALL` statement reads the rows inside the batch's time span plus, per
+  signal, the last before and first after it (`limit 1` arms on the `(signal_id, ts)` index; `CountTimeline`,
+  `CountPoint`); deltas are worked out in memory, rounded to the four decimals of the columns, and new rows go in
+  one `insertMany()` (fewer rows stored than planned fails the batch for a retry). `OperationCountTally::add()` (inside that transaction, before
+  the insert) adds the batch's good and scrap deltas with an SQL `incrementEach()` when the device has already
+  counted a good piece for the operation and the batch does not lower it; otherwise, and for samples already
+  stored (reprocessing, retry), `OperationCountTally::refresh()` recounts after the commit, holding the operation
+  row lock while it sums. `announce()` then fires `OperationTargetReached` once (`target_reached_at`).
+  `OperationAttributor` memoizes explicit order and operation references per message, misses included.
   `ProductionOrderOperationService::complete()` prefills `declared_*`; `OperationQuantityDeclarer::declare()`
   is the audited writer (`mes_operation_quantity_audits`); `MachineCountAssigner::assign()` attributes
   unattributed counts by time range. `OeeCalculatorService::performance()` and `quality()` use the counts when
@@ -367,8 +375,12 @@ the foundation, with no consumer of the machine data yet.
 - **Probe measurements (step 5).** `ProbeMeasurementRecorder` (listener of `ProbeMeasured`) takes a sample to the
   check of its operation whose plan holds the signal's characteristic (`QualityCheckService::record()`, then
   `isComplete()` and `resolve()` when pending), or to `mes_machine_unattributed_measurements`
-  (`UnattributedMeasurement`); an out-of-limit value dispatches `OutOfToleranceMeasured` once. Idempotency by an
-  existence check under `lockForUpdate` on the signal row (no unique index on measurements).
+  (`UnattributedMeasurement`); an out-of-limit value dispatches `OutOfToleranceMeasured` once, after the commit.
+  Idempotency by an existence check under `lockForUpdate` on the signal rows (no unique index on measurements).
+  One transaction per event: signals locked, stored moments, characteristics and checks read once; waiting
+  measurements go in one insert (cache table label flushed explicitly), then their check is looked for once more
+  per operation and plan; a measurement a check takes is still recorded and resolved sample by sample.
+  `MachineStateRecorder` writes the intervals of one event in one transaction and settles downtimes after it.
   `QualityCheckPlanner::createCheck()` calls `UnattributedMeasurementAttacher::attachFor()`;
   `UnattributedMeasurementAssigner::assign()` is the manual path (Filament "Unattributed measurements").
   `QualityCheckService::execute()` = `record()` + `resolve()`. User guide: `docs/MACHINE_CONNECTIVITY.md`.
@@ -376,7 +388,7 @@ the foundation, with no consumer of the machine data yet.
   samples (numeric, not older than the raw retention) to the `ProcessValueStore` bound by
   `mes.machine.process_store`; `RelationalProcessValueStore` writes `mes_process_samples` in batches through
   `IdempotentWriter::insertMany()`, marks minutes in `mes_process_dirty_buckets` (upsert, so a re-mark changes
-  `marked_at`), `rollup()` rebuilds `1m` aggregates from raw and `1h` from the minutes (bad samples excluded,
+  `marked_at`), `rollup()` (marks claimed 50 per transaction; minutes still open or ahead of the clock wait for a later run; `1m` statistics aggregated in the database) rebuilds `1m` aggregates from raw and `1h` from the minutes (bad samples excluded,
   never from pruned raw), `prune()`/`pruneAggregates()` apply the retentions. `mes:machine-rollup` (every
   minute) and `mes:machine-prune-process-values` (daily). `ProcessSummarizer::summarize()` upserts
   `mes_operation_process_summaries` (only with a count not below the stored one) from the unique queued
@@ -398,8 +410,11 @@ the application built on the services and domain actions.
 
 ## Configuration
 
-- `mes.queue.connection` / `mes.queue.name` — queue for backflush and PO jobs.
-- `mes.lots.number_format` — lot code tokens `{YEAR}{MONTH}{DAY}{SEQ}`.
+- `mes.queue.connection` / `mes.queue.name` — queue for backflush and PO jobs. The connection defaults to `redis`
+  (`MES_QUEUE_CONNECTION`), supervised by Horizon's `supervisor-mes` on the `mes` and `mes-machine` queues; the
+  `database` value needs its own `queue:work database --queue=mes,mes-machine` process outside Horizon.
+- `mes.lots.number_format` — lot code tokens `{YEAR}{MONTH}{DAY}{SEQ}`. The `{SEQ}` number comes from the
+  `mes_lot_sequences` table (`LotSequence`), one locked counter per company and day.
 - `mes.production.default_warehouse` — `[company_id => warehouse_id]` map for
   sales-order-driven PO creation (falls back to the company's sole warehouse).
 - `mes.production.daily_minutes` (`480`) / `mes.production.default_lead_time_days` (`5`) —

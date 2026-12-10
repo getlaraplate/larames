@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\MES\Services;
 
 use Carbon\CarbonImmutable;
+use Closure;
 use DateTimeInterface;
 use DomainException;
 use Modules\MES\Models\WorkCenterCalendar;
@@ -28,23 +29,20 @@ final class WorkCalendar
      */
     public function workingMinutesBetween(int $work_center_id, DateTimeInterface $from, DateTimeInterface $to): float
     {
-        $window_start = CarbonImmutable::instance($from);
-        $window_end = CarbonImmutable::instance($to);
+        return $this->minutesWithin($this->weeklySlots($work_center_id), $from, $to);
+    }
+
+    /**
+     * A measure of working minutes for one work center that reads its weekly calendar once, however many windows
+     * it is asked about (a downtime list is measured one window per downtime).
+     *
+     * @return Closure(DateTimeInterface, DateTimeInterface): float
+     */
+    public function measureFor(int $work_center_id): Closure
+    {
         $slots = $this->weeklySlots($work_center_id);
-        $seconds = 0;
 
-        for ($day = $window_start->startOfDay(); $day <= $window_end; $day = $day->addDay()) {
-            foreach ($this->slotsOn($slots, $day) as [$start, $end]) {
-                $clipped_start = $start->max($window_start);
-                $clipped_end = $end->min($window_end);
-
-                if ($clipped_end > $clipped_start) {
-                    $seconds += $clipped_start->diffInSeconds($clipped_end, true);
-                }
-            }
-        }
-
-        return $seconds / 60;
+        return fn (DateTimeInterface $from, DateTimeInterface $to): float => $this->minutesWithin($slots, $from, $to);
     }
 
     /**
@@ -65,6 +63,29 @@ final class WorkCalendar
     public function addWorkingMinutes(int $work_center_id, DateTimeInterface $start, float $minutes): CarbonImmutable
     {
         return $this->advance($this->weeklySlots($work_center_id), CarbonImmutable::instance($start), $minutes);
+    }
+
+    /**
+     * @param  array<int, list<array{string, string}>>  $slots
+     */
+    private function minutesWithin(array $slots, DateTimeInterface $from, DateTimeInterface $to): float
+    {
+        $window_start = CarbonImmutable::instance($from);
+        $window_end = CarbonImmutable::instance($to);
+        $seconds = 0;
+
+        for ($day = $window_start->startOfDay(); $day <= $window_end; $day = $day->addDay()) {
+            foreach ($this->slotsOn($slots, $day) as [$start, $end]) {
+                $clipped_start = $start->max($window_start);
+                $clipped_end = $end->min($window_end);
+
+                if ($clipped_end > $clipped_start) {
+                    $seconds += $clipped_start->diffInSeconds($clipped_end, true);
+                }
+            }
+        }
+
+        return $seconds / 60;
     }
 
     /**

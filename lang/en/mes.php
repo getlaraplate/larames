@@ -196,6 +196,7 @@ return [
         'measurementAssigned' => 'Measurement assigned',
         'messageQueuedForReprocessing' => 'Message queued for reprocessing',
         'messagesQueuedForReprocessing' => 'Messages queued for reprocessing: :count',
+        'reprocessingAlreadyRunning' => 'The reprocessing of this range is already queued or running.',
         'operationCompleteFailed' => 'Could not complete the operation.',
         'operationSkipped' => 'Operation skipped.',
         'operationStarted' => 'Operation started.',

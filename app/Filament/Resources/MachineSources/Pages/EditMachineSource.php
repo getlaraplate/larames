@@ -44,7 +44,17 @@ final class EditMachineSource extends EditRecord
                 ->action(function (array $data): void {
                     /** @var MachineSource $source */
                     $source = $this->record;
-                    $queued = resolve(MachineMessageReprocessor::class)->reprocessRange($source, Carbon::parse($data['from']), Carbon::parse($data['to']));
+                    $reprocessor = resolve(MachineMessageReprocessor::class);
+                    $from = Carbon::parse($data['from']);
+                    $to = Carbon::parse($data['to']);
+
+                    if ($reprocessor->isReprocessingRange($source, $from, $to)) {
+                        Notification::make()->title(__('mes.messages.reprocessingAlreadyRunning'))->warning()->send();
+
+                        return;
+                    }
+
+                    $queued = $reprocessor->reprocessRange($source, $from, $to);
 
                     Notification::make()->title(__('mes.messages.messagesQueuedForReprocessing', ['count' => $queued]))->success()->send();
                 }),

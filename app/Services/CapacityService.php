@@ -42,6 +42,7 @@ final class CapacityService
     {
         return $this->operationsInWindow($from, $to)
             ->where('work_center_id', $work_center_id)
+            ->with('productionOrder')
             ->get()
             ->sum(fn (ProductionOrderOperation $operation): float => $this->loadWithin($operation, $from, $to));
     }
@@ -123,11 +124,12 @@ final class CapacityService
     /**
      * Minutes a work center can work in a window: the working minutes of its calendar,
      * less every downtime overlapping the window, planned maintenance included (the work
-     * center is out of service either way). Never negative.
+     * center is out of service either way). Never negative. A caller that already has the calendar minutes
+     * of the window passes them as `$planned`.
      */
-    public function availableMinutes(int $work_center_id, DateTimeInterface $from, DateTimeInterface $to): float
+    public function availableMinutes(int $work_center_id, DateTimeInterface $from, DateTimeInterface $to, ?float $planned = null): float
     {
-        $planned = $this->plannedMinutes($work_center_id, $from, $to);
+        $planned ??= $this->plannedMinutes($work_center_id, $from, $to);
 
         return max(0.0, $planned - $this->downtimeService->outOfServiceMinutesWithin($work_center_id, $from, $to));
     }

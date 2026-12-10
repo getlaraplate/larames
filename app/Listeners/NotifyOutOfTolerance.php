@@ -9,6 +9,7 @@ use function user_class;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Notification;
 use Modules\MES\Events\OutOfToleranceMeasured;
 use Modules\MES\Notifications\OutOfToleranceNotification;
@@ -36,6 +37,13 @@ final class NotifyOutOfTolerance implements ShouldQueue
         $recipients = $this->recipients();
 
         if ($recipients->isEmpty()) {
+            return;
+        }
+
+        // A drifting process measures out of tolerance every few seconds: one notification per signal and characteristic per window (a window of 0 or less turns the throttle off).
+        $window = config()->integer('mes.quality.out_of_tolerance_notify_seconds');
+
+        if ($window > 0 && ! Cache::add("mes:oot:{$event->signal_id}:{$event->characteristic}", 1, $window)) {
             return;
         }
 

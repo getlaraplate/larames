@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -93,7 +94,7 @@ it('keeps a mark that was set while the rollup was running', function (): void {
     $signal = processSignal();
     store()->write([sampleOf($signal, '08:00:10', 10)]);
     $remarked = false;
-    DB::listen(function ($query) use (&$remarked, $signal): void {
+    DB::listen(function (QueryExecuted $query) use (&$remarked, $signal): void {
         if (! $remarked && str_contains($query->sql, 'mes_process_aggregates')) {
             $remarked = true;
             Carbon::setTestNow('2026-10-05 12:00:30');
@@ -215,7 +216,7 @@ it('keeps a mark set again in the very instant the rollup read it', function ():
     $signal = processSignal();
     store()->write([sampleOf($signal, '08:00:10', 10)]);
     $remarked = false;
-    DB::listen(function ($query) use (&$remarked, $signal): void {
+    DB::listen(function (QueryExecuted $query) use (&$remarked, $signal): void {
         if (! $remarked && str_contains($query->sql, 'mes_process_aggregates')) {
             $remarked = true;
             // The clock has not moved: the new mark carries exactly the time of the one being processed.

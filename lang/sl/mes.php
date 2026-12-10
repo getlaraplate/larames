@@ -196,6 +196,7 @@ return [
         'measurementAssigned' => 'Meritev dodeljena',
         'messageQueuedForReprocessing' => 'Sporočilo v čakalni vrsti za ponovno obdelavo',
         'messagesQueuedForReprocessing' => 'Sporočila v čakalni vrsti za ponovno obdelavo: :count',
+        'reprocessingAlreadyRunning' => 'Ponovna obdelava tega obdobja je že v čakalni vrsti ali poteka.',
         'operationCompleteFailed' => 'Operacije ni bilo mogoče zaključiti.',
         'operationSkipped' => 'Operacija preskočena.',
         'operationStarted' => 'Operacija začeta.',

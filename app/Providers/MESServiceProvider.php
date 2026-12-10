@@ -53,6 +53,7 @@ use Modules\MES\Listeners\SummarizeOperationProcessValues;
 use Modules\MES\Machine\Mqtt\MachineMessageSubscriber;
 use Modules\MES\Machine\Mqtt\MqttIngest;
 use Modules\MES\Machine\Mqtt\MqttMessageHandler;
+use Modules\MES\Machine\Mqtt\MqttMessageRouter;
 use Modules\MES\Machine\Mqtt\PhpMqttSubscriber;
 use Modules\MES\Machine\Normalizers\CanonicalNormalizer;
 use Modules\MES\Machine\Normalizers\MappedJsonNormalizer;
@@ -113,6 +114,7 @@ final class MESServiceProvider extends ModuleServiceProvider
             default => throw new RuntimeException(sprintf('Unknown process value store [%s]. Known stores: database.', config()->string('mes.machine.process_store'))),
         });
         $this->app->bind(MachineMessageSubscriber::class, PhpMqttSubscriber::class);
+        $this->app->singleton(MqttMessageRouter::class);
         $this->app->bind(MqttMessageHandler::class, MqttIngest::class);
 
         $this->app->singleton(NormalizerRegistry::class, static function (): NormalizerRegistry {

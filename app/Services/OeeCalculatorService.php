@@ -5,17 +5,16 @@ declare(strict_types=1);
 namespace Modules\MES\Services;
 
 use DateTimeInterface;
-use Carbon\CarbonInterface;
-use Illuminate\Support\Carbon;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Carbon;
 use Modules\MES\Enums\MachineState;
 use Modules\MES\Enums\ProductionOrderOperationStatus;
+use Modules\MES\Enums\QualityCheckStatus;
 use Modules\MES\Machine\Counts\CountTotals;
 use Modules\MES\Machine\MachineConnectivity;
 use Modules\MES\Machine\States\MachineTime;
 use Modules\MES\Models\MachineCount;
 use Modules\MES\Models\MachineStateInterval;
-use Modules\MES\Enums\QualityCheckStatus;
 use Modules\MES\Models\ProductionOrderOperation;
 use Modules\MES\Models\QualityCheck;
 use Modules\MES\Models\WorkCenter;
@@ -67,7 +66,7 @@ final class OeeCalculatorService
     {
         if ($this->connectivity->isConnected($work_center_id)) {
             // Only the working time of a stop counts: a machine stopped overnight is not a loss.
-            $measure = fn (CarbonInterface $start, CarbonInterface $end): float => $this->workCalendar->workingMinutesBetween($work_center_id, $start, $end);
+            $measure = $this->workCalendar->measureFor($work_center_id);
             $busy = $planned_minutes - $this->downtimeService->plannedMaintenanceMinutesWithin($work_center_id, $from, $to, $measure);
 
             if ($busy <= 0.0) {
@@ -127,11 +126,19 @@ final class OeeCalculatorService
     }
 
     /**
+     * With machine counts in the window (ISO 22400): good pieces over total pieces. Without counts, the share of
+     * passed quality checks.
+     */
+    public function quality(int $work_center_id, DateTimeInterface $from, DateTimeInterface $to): float
+    {
+        return $this->qualityFrom($work_center_id, $from, $to, $this->countsByOperation($work_center_id, $from, $to));
+    }
+
+    /**
      * @param  list<array{operation_id: ?int, good: float, total: float}>  $counts
      */
     private function performanceFrom(int $work_center_id, DateTimeInterface $from, DateTimeInterface $to, array $counts): float
     {
-
         if ($counts !== []) {
             return $this->countedPerformance($work_center_id, $from, $to, $counts);
         }
@@ -150,15 +157,6 @@ final class OeeCalculatorService
     }
 
     /**
-     * With machine counts in the window (ISO 22400): good pieces over total pieces. Without counts, the share of
-     * passed quality checks.
-     */
-    public function quality(int $work_center_id, DateTimeInterface $from, DateTimeInterface $to): float
-    {
-        return $this->qualityFrom($work_center_id, $from, $to, $this->countsByOperation($work_center_id, $from, $to));
-    }
-
-    /**
      * @param  list<array{operation_id: ?int, good: float, total: float}>  $counts
      */
     private function qualityFrom(int $work_center_id, DateTimeInterface $from, DateTimeInterface $to, array $counts): float
@@ -171,9 +169,8 @@ final class OeeCalculatorService
         }
 
         $order_ids = ProductionOrderOperation::query()
-            ->where('work_center_id', $work_center_id)
-            ->pluck('production_order_id')
-            ->unique();
+            ->select('production_order_id')
+            ->where('work_center_id', $work_center_id);
 
         $checks = QualityCheck::query()
             ->whereIn('production_order_id', $order_ids)
@@ -228,7 +225,7 @@ final class OeeCalculatorService
             return max(0.0, $planned - $this->downtimeService->unplannedMinutesWithin($work_center_id, $from, $to));
         }
 
-        $measure = fn (CarbonInterface $start, CarbonInterface $end): float => $this->workCalendar->workingMinutesBetween($work_center_id, $start, $end);
+        $measure = $this->workCalendar->measureFor($work_center_id);
         $busy = $planned - $this->downtimeService->plannedMaintenanceMinutesWithin($work_center_id, $from, $to, $measure);
 
         return max(0.0, $busy - $this->downtimeService->unplannedMinutesWithin($work_center_id, $from, $to, $measure));

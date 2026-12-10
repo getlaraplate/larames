@@ -4,13 +4,17 @@ declare(strict_types=1);
 
 namespace Modules\MES\Services;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Carbon;
 use Modules\MES\Models\LotLineage;
 use Modules\MES\Models\LotNumber;
+use Modules\MES\Models\LotSequence;
 use Modules\MES\Models\OperationProcessSummary;
 use Modules\MES\Models\ProductionOrder;
 use Modules\MES\Models\ProductionOrderOperation;
+use RuntimeException;
 
 /**
  * Generates lot codes and walks the lot genealogy in both directions.
@@ -30,10 +34,7 @@ final class LotTracingService
         $date = $on_date ?? now();
         $format = (string) config('mes.lots.number_format', '{YEAR}{MONTH}{DAY}-{SEQ}');
 
-        $sequence = LotNumber::query()
-            ->where('company_id', $company_id)
-            ->whereDate('created_at', $date->toDateString())
-            ->count() + 1;
+        $sequence = $this->nextSequenceNumber($company_id, $date->toDateString());
 
         return str_replace(
             ['{YEAR}', '{MONTH}', '{DAY}', '{SEQ}'],
@@ -108,6 +109,63 @@ final class LotTracingService
     public function backwardTrace(int $lot_id): array
     {
         return $this->walk($lot_id, 'child_lot_id', 'parent_lot_id');
+    }
+
+    /**
+     * Increments the (company, day) counter under a row lock. The row is read with a plain select first and locked by
+     * its primary key: locking a lookup that may match nothing takes a gap lock on InnoDB, and two first lots of the
+     * day deadlock. The first use creates the row inside a savepoint, so a lost creation race is absorbed by the
+     * unique key without aborting the surrounding transaction.
+     */
+    private function nextSequenceNumber(int $company_id, string $day): int
+    {
+        return (new LotSequence)->getConnection()->transaction(function () use ($company_id, $day): int {
+            $existing_id = $this->sequenceId($company_id, $day);
+
+            if ($existing_id === null) {
+                try {
+                    (new LotSequence)->getConnection()->transaction(
+                        static function () use ($company_id, $day): void {
+                            LotSequence::query()->create([
+                                'company_id' => $company_id,
+                                'day' => $day,
+                                'last_number' => 0,
+                            ]);
+                        },
+                    );
+                } catch (UniqueConstraintViolationException) {
+                    // A concurrent creation won the unique key: the row is locked below.
+                }
+
+                // The row exists now, so a locking read takes a record lock, not a gap lock, and sees the winner's
+                // committed row, which a plain select inside a REPEATABLE READ snapshot would not.
+                $existing_id = $this->sequenceId($company_id, $day, locking: true);
+            }
+
+            $row = $existing_id === null ? null : LotSequence::query()->whereKey($existing_id)->lockForUpdate()->first();
+
+            throw_unless($row instanceof LotSequence, new RuntimeException('Unable to lock the lot sequence.'));
+
+            $next_number = $row->last_number + 1;
+
+            LotSequence::query()->whereKey($row->id)->update([
+                'last_number' => $next_number,
+                'updated_at' => now(),
+            ]);
+
+            return $next_number;
+        }, 3);
+    }
+
+    private function sequenceId(int $company_id, string $day, bool $locking = false): ?int
+    {
+        $id = LotSequence::query()
+            ->where('company_id', $company_id)
+            ->where('day', $day)
+            ->when($locking, static fn (Builder $query): Builder => $query->lockForUpdate())
+            ->value('id');
+
+        return is_numeric($id) ? (int) $id : null;
     }
 
     /**

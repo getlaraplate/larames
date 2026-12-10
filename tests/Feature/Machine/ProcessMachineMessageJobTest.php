@@ -118,7 +118,7 @@ it('keeps the samples of a role in time order', function (): void {
 
     runJob($message);
 
-    Event::assertDispatched(ProcessValuesSampled::class, static fn (ProcessValuesSampled $event): bool => array_map(static fn ($s): int => $s->sample->value, $event->samples) === [1, 2]);
+    Event::assertDispatched(ProcessValuesSampled::class, static fn (ProcessValuesSampled $event): bool => [1, 2] === array_map(static fn ($s): int => $s->sample->value, $event->samples));
 });
 
 it('ignores bad quality samples', function (): void {
@@ -282,7 +282,7 @@ it('does not fail a message for being released while another message of the sour
 
     expect($job->tries)->toBe(0)
         ->and($job->maxExceptions)->toBe(3)
-        ->and($job->retryUntil()->getTimestamp())->toBeGreaterThan(now()->addMinutes(30)->getTimestamp());
+        ->and($job->retryUntil()->getTimestamp())->toBeGreaterThan(now()->addMinutes(1439)->getTimestamp());
 });
 
 it('attributes each sample by the reference in force at its own time', function (): void {
@@ -302,7 +302,7 @@ it('attributes each sample by the reference in force at its own time', function 
         sampleRow('temp', 2, $at(150)),
     ]));
 
-    Event::assertDispatched(ProcessValuesSampled::class, static fn (ProcessValuesSampled $event): bool => array_map(static fn ($s): ?int => $s->production_order_operation_id, $event->samples) === [$op_a->id, $op_b->id]);
+    Event::assertDispatched(ProcessValuesSampled::class, static fn (ProcessValuesSampled $event): bool => [$op_a->id, $op_b->id] === array_map(static fn ($s): ?int => $s->production_order_operation_id, $event->samples));
 });
 
 it('counts an unmapped signal once even when the first attempt fails after recording it', function (): void {

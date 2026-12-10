@@ -31,6 +31,9 @@ final class WorkCenterKpiMaterializer
         $availability = $this->oeeCalculator->availability($id, $from, $to, $planned);
         ['performance' => $performance, 'quality' => $quality] = $this->oeeCalculator->performanceAndQuality($id, $from, $to);
 
+        $capacity_load = $this->capacityService->getCapacityLoad($id, $from, $to);
+        $available_minutes = $this->capacityService->availableMinutes($id, $from, $to, $planned);
+
         $kpis = new WorkCenterKpis(
             work_center_id: $id,
             day: $from->toDateString(),
@@ -38,9 +41,9 @@ final class WorkCenterKpiMaterializer
             performance: $performance,
             quality: $quality,
             oee: $this->oeeCalculator->compose($availability, $performance, $quality),
-            capacity_load: $this->capacityService->getCapacityLoad($id, $from, $to),
-            available_minutes: $this->capacityService->availableMinutes($id, $from, $to),
-            overloaded: $this->capacityService->checkOverload($id, $from, $to),
+            capacity_load: $capacity_load,
+            available_minutes: $available_minutes,
+            overloaded: $available_minutes < $capacity_load,
             computed_at: now()->toIso8601String(),
             incomplete_data: $this->oeeCalculator->hasIncompleteData($id, $from, $to),
         );

@@ -470,11 +470,12 @@ row only for a batch that holds a duplicate), so the number of queries does not 
 
 **Aggregates.** Each stored sample marks its minute as dirty (`mes_process_dirty_buckets`). `mes:machine-rollup`
 runs every minute (`withoutOverlapping()->onOneServer()`) and rebuilds the marked minutes, 500 at a time and
-batch after batch until none waits or 50 seconds have passed, from the raw samples into `mes_process_aggregates` (resolution `1m`: min, max, average, last value, count), then the hours they
+batch after batch until none waits or 50 seconds have passed (marks are claimed 50 at a time, each batch committed on its own, and the database aggregates the minutes: one statement per batch, whatever the sampling rate), from the raw samples into `mes_process_aggregates` (resolution `1m`: min, max, average, last value, count), then the hours they
 touch (`1h`). A rollup claims its marks (reads and deletes them, in one transaction) before it rebuilds, so a sample stored
 from then on marks its minute again for the next run and one stored before is seen by the rebuild: a late sample
 or a reprocessed message is always absorbed, whatever the clock says, and a failed run puts its marks back. The hour is rebuilt from the minute aggregates (min of mins, max of maxes, counts added, the
 average weighted by the counts, the last value of the last minute), because raw samples are pruned long before.
+The minute still in progress, and any minute ahead of the server clock (a device clock running fast), is not rolled up: its mark stays and a later run rebuilds it once the minute has closed, so nothing is lost, only delayed.
 A minute whose raw samples are gone is never recomputed, so an aggregate is never replaced by an empty one.
 Buckets follow the application timezone (keep it free of daylight saving time, as for the other machine data).
 
@@ -588,22 +589,19 @@ update the source. **Agent reports** is read-only: version, outcome, errors and 
 
 ## Operations
 
-- Queue: `mes.machine.queue` (default `mes-machine`) on the `mes.queue.connection` connection. Give it its
-  own Horizon supervisor so machine traffic never delays other work, for example in `config/horizon.php`:
-
-```php
-'supervisor-mes-machine' => [
-    'connection' => 'redis',
-    'queue' => ['mes-machine'],
-    'balance' => 'auto',
-    'maxProcesses' => 4,
-],
-```
+- Queue: `mes.machine.queue` (default `mes-machine`) on the `mes.queue.connection` connection. Horizon's
+  `supervisor-mes` serves it together with the `mes` queue (`'queue' => ['mes', 'mes-machine']` in
+  `config/horizon.php`); no separate supervisor is needed. With `MES_QUEUE_CONNECTION=database`, run
+  `queue:work database --queue=mes,mes-machine` outside Horizon.
 
 - Retention: processed raw messages older than `mes.machine.inbox_retention_days` are pruned daily
   (`model:prune`); failed ones are kept.
-- Reprocessing: per message, or for a range of a source, from the backoffice. A reprocess never inflates
-  the unmapped signal counters.
+- Reprocessing: per message, or for a range of a source, from the backoffice. A range reprocess is queued, not run
+  in the request: `ReprocessMachineMessagesJob` reads the range in chunks (keyset on `(received_at, id)`, oldest first),
+  puts each message back to pending and queues one reprocess job per message, continuing in a follow-up run when a run
+  reaches its chunk or time budget. It is deduplicated per source and range: asking again while a run is queued or
+  running queues nothing and the backoffice answers "already running". A reprocess never inflates the unmapped
+  signal counters.
 - Permissions: the CRUD permissions of the machine tables, plus the domain actions `reprocess` (messages),
   `reprocess_range` (sources), `apply_profile` (devices) and `export`
   (profiles).
