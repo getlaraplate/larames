@@ -5,16 +5,16 @@ declare(strict_types=1);
 namespace Modules\MES\Services;
 
 use DateTimeInterface;
-use Illuminate\Support\Carbon;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Carbon;
 use Modules\MES\Enums\MachineState;
 use Modules\MES\Enums\ProductionOrderOperationStatus;
+use Modules\MES\Enums\QualityCheckStatus;
 use Modules\MES\Machine\Counts\CountTotals;
 use Modules\MES\Machine\MachineConnectivity;
 use Modules\MES\Machine\States\MachineTime;
 use Modules\MES\Models\MachineCount;
 use Modules\MES\Models\MachineStateInterval;
-use Modules\MES\Enums\QualityCheckStatus;
 use Modules\MES\Models\ProductionOrderOperation;
 use Modules\MES\Models\QualityCheck;
 use Modules\MES\Models\WorkCenter;
@@ -126,11 +126,19 @@ final class OeeCalculatorService
     }
 
     /**
+     * With machine counts in the window (ISO 22400): good pieces over total pieces. Without counts, the share of
+     * passed quality checks.
+     */
+    public function quality(int $work_center_id, DateTimeInterface $from, DateTimeInterface $to): float
+    {
+        return $this->qualityFrom($work_center_id, $from, $to, $this->countsByOperation($work_center_id, $from, $to));
+    }
+
+    /**
      * @param  list<array{operation_id: ?int, good: float, total: float}>  $counts
      */
     private function performanceFrom(int $work_center_id, DateTimeInterface $from, DateTimeInterface $to, array $counts): float
     {
-
         if ($counts !== []) {
             return $this->countedPerformance($work_center_id, $from, $to, $counts);
         }
@@ -146,15 +154,6 @@ final class OeeCalculatorService
         }
 
         return $this->clamp($standard / $actual);
-    }
-
-    /**
-     * With machine counts in the window (ISO 22400): good pieces over total pieces. Without counts, the share of
-     * passed quality checks.
-     */
-    public function quality(int $work_center_id, DateTimeInterface $from, DateTimeInterface $to): float
-    {
-        return $this->qualityFrom($work_center_id, $from, $to, $this->countsByOperation($work_center_id, $from, $to));
     }
 
     /**
