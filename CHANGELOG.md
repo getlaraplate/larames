@@ -2,6 +2,44 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.5.1] - 2026-12-10
+
+### 🐛 Bug Fixes
+
+- *(mes)* Share one MqttMessageRouter between the bridge and the ingest
+- *(mes)* Bound machine message retries to a configurable window and keep reprocess dispatches unique
+- *(mes)* Seek count neighbours by index, lock count signals, round count quantities
+- *(mes)* Round cumulative count samples before comparing them
+- *(mes)* Keep the milliseconds when the watchdog closes an Offline interval, never write a made-up last value
+- *(mes)* Seed lot sequences from the configured format and catch unique violations by type
+- *(mes)* Chain the range reprocessing with a payload cursor and report a running range
+- *(mes)* Lock the lot sequence by key, align reprocess job timeouts, type test closures, fix docs
+- *(mes)* Re-read the lot sequence with a locking read after a lost creation race
+
+### 📚 Documentation
+
+- *(mes)* State the queue connection default and its supervisor in the module RAG entry
+
+### ⚡ Performance
+
+- *(mes)* Default the queue connection to redis
+- *(mes)* Make machine message jobs unique and idempotent, drop the 2h expiry
+- *(mes)* Add time-window indexes for operations, intervals, messages, incidents, checks and lots
+- *(mes)* Write machine samples per batch and add counts to the operation tally
+- *(mes)* Select the order ids of the OEE quality fallback in a subquery
+- *(mes)* Batch the process rollup, preload the watchdog sweep, throttle out-of-tolerance notices and fix the KPI N+1
+- *(mes)* Aggregate rollup minutes in the database, allow a zero notify window, close offline intervals conditionally
+- *(mes)* Queue the machine message range reprocessing
+- *(mes)* Make backflush atomic and allocate lot codes from a sequence table
+
+### 🎨 Styling
+
+- *(mes)* Apply pint to the OEE calculator and its Filament test
+
+### 🧪 Testing
+
+- *(mes)* Prefix the OEE quality test helper
+
 ## [1.5.0] - 2026-12-03
 
 ### 🚀 Features
