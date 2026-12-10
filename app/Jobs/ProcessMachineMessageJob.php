@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\MES\Jobs;
 
+use DateTimeInterface;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -43,7 +44,7 @@ final class ProcessMachineMessageJob implements ShouldBeUnique, ShouldQueue
     public int $maxExceptions = 3;
 
     /**
-     * Seconds the per-message unique lock outlives a crashed worker. A released job keeps the lock until it
+     * Seconds the per-message unique lock (a reprocess has its own id, so it is never swallowed by a normal job) outlives a crashed worker. A released job keeps the lock until it
      * completes or fails, so the watchdog cannot stack a second job for the same message.
      */
     public int $uniqueFor = 300;
@@ -67,7 +68,12 @@ final class ProcessMachineMessageJob implements ShouldBeUnique, ShouldQueue
 
     public function uniqueId(): string
     {
-        return (string) $this->machine_message_id;
+        return $this->reprocess ? "{$this->machine_message_id}:reprocess" : (string) $this->machine_message_id;
+    }
+
+    public function retryUntil(): DateTimeInterface
+    {
+        return now()->addMinutes(config()->integer('mes.machine.retry_until_minutes', 1440));
     }
 
     /**

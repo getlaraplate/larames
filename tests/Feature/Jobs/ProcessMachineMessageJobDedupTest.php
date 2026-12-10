@@ -41,8 +41,43 @@ it('does not process an already processed message again unless reprocessing', fu
     expect($message->fresh()->attempts)->toBe($attempts);
 });
 
-it('no longer expires after two hours', function (): void {
-    expect(method_exists(ProcessMachineMessageJob::class, 'retryUntil'))->toBeFalse();
+it('keeps retrying for the configured window, 24 hours by default', function (): void {
+    $job = new ProcessMachineMessageJob(1, 2);
+
+    expect($job->retryUntil()->getTimestamp())->toBeGreaterThan(now()->addMinutes(1439)->getTimestamp());
+
+    config(['mes.machine.retry_until_minutes' => 60]);
+
+    expect($job->retryUntil()->getTimestamp())->toBeLessThan(now()->addMinutes(61)->getTimestamp());
+});
+
+it('processes a processed message again when it is a reprocess', function (): void {
+    $payload = json_encode([
+        'protocol' => 'laraplate-machine/1',
+        'message_id' => 'reprocess-1',
+        'source_seq' => 1,
+        'sent_at' => now()->toIso8601ZuluString('millisecond'),
+        'devices' => [['device' => 'press-07', 'type' => 'data', 'samples' => []]],
+    ], JSON_THROW_ON_ERROR);
+    $message = MachineMessage::factory()->processed()->create(['payload' => $payload]);
+    $processor = Mockery::spy(MachineMessageProcessor::class);
+
+    resolve(ProcessMachineMessageJob::class, ['machine_message_id' => $message->id, 'source_id' => $message->source_id, 'reprocess' => true])
+        ->handle(resolve(Modules\MES\Machine\Normalizers\NormalizerRegistry::class), $processor);
+
+    $processor->shouldHaveReceived('process')->once();
+});
+
+it('queues a reprocess even while a normal job of the same message holds its unique lock', function (): void {
+    Queue::fake();
+    $message = MachineMessage::factory()->create();
+
+    ProcessMachineMessageJob::dispatch($message->id, $message->source_id);
+    ProcessMachineMessageJob::dispatch($message->id, $message->source_id, true);
+    ProcessMachineMessageJob::dispatch($message->id, $message->source_id, true);
+
+    Queue::assertPushed(ProcessMachineMessageJob::class, 2);
+    Queue::assertPushed(ProcessMachineMessageJob::class, static fn (ProcessMachineMessageJob $job): bool => $job->reprocess);
 });
 
 it('selects only the columns it needs when the watchdog requeues stale messages', function (): void {

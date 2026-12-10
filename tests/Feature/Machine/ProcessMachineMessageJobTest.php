@@ -282,7 +282,7 @@ it('does not fail a message for being released while another message of the sour
 
     expect($job->tries)->toBe(0)
         ->and($job->maxExceptions)->toBe(3)
-        ->and(method_exists($job, 'retryUntil'))->toBeFalse();
+        ->and($job->retryUntil()->getTimestamp())->toBeGreaterThan(now()->addMinutes(1439)->getTimestamp());
 });
 
 it('attributes each sample by the reference in force at its own time', function (): void {
