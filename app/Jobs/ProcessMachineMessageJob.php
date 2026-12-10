@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\MES\Jobs;
 
-use DateTimeInterface;
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
@@ -27,7 +27,7 @@ use Throwable;
  * as one run would; `$reprocess` also keeps the unmapped counters from growing. Order is kept per
  * source by the overlap guard only while one worker serves the queue: a released message goes to the back.
  */
-final class ProcessMachineMessageJob implements ShouldQueue
+final class ProcessMachineMessageJob implements ShouldBeUnique, ShouldQueue
 {
     use Dispatchable;
     use InteractsWithQueue;
@@ -41,6 +41,12 @@ final class ProcessMachineMessageJob implements ShouldQueue
     public int $tries = 0;
 
     public int $maxExceptions = 3;
+
+    /**
+     * Seconds the per-message unique lock outlives a crashed worker. A released job keeps the lock until it
+     * completes or fails, so the watchdog cannot stack a second job for the same message.
+     */
+    public int $uniqueFor = 300;
 
     public function __construct(
         public int $machine_message_id,
@@ -59,9 +65,9 @@ final class ProcessMachineMessageJob implements ShouldQueue
         return [new WithoutOverlapping((string) $this->source_id)->releaseAfter(30)->expireAfter(300)];
     }
 
-    public function retryUntil(): DateTimeInterface
+    public function uniqueId(): string
     {
-        return now()->addHours(2);
+        return (string) $this->machine_message_id;
     }
 
     /**
@@ -78,6 +84,10 @@ final class ProcessMachineMessageJob implements ShouldQueue
         $source = MachineSource::query()->withoutGlobalScopes()->find($this->source_id);
 
         if (! $message instanceof MachineMessage || ! $source instanceof MachineSource) {
+            return;
+        }
+
+        if ($message->status === MachineMessageStatus::Processed && ! $this->reprocess) {
             return;
         }
 

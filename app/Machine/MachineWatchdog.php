@@ -175,6 +175,7 @@ final class MachineWatchdog
             ->withoutGlobalScopes()
             ->where('status', MachineMessageStatus::Pending->value)
             ->where('received_at', '<', $now->subMinutes(self::STALE_PENDING_MINUTES))
+            ->select(['id', 'source_id'])
             ->each(static fn (MachineMessage $message) => ProcessMachineMessageJob::dispatch($message->id, $message->source_id));
     }
 }
