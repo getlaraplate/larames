@@ -196,6 +196,7 @@ return [
         'measurementAssigned' => 'Misura assegnata',
         'messageQueuedForReprocessing' => 'Messaggio in coda per la rielaborazione',
         'messagesQueuedForReprocessing' => 'Messaggi in coda per la rielaborazione: :count',
+        'reprocessingAlreadyRunning' => 'La rielaborazione di questo intervallo è già in coda o in esecuzione.',
         'operationCompleteFailed' => 'Impossibile completare la lavorazione.',
         'operationSkipped' => 'Lavorazione saltata.',
         'operationStarted' => 'Lavorazione avviata.',

@@ -196,6 +196,7 @@ return [
         'measurementAssigned' => 'Messung zugeordnet',
         'messageQueuedForReprocessing' => 'Nachricht zur Neuverarbeitung eingereiht',
         'messagesQueuedForReprocessing' => 'Zur Neuverarbeitung eingereihte Nachrichten: :count',
+        'reprocessingAlreadyRunning' => 'Die Neuverarbeitung dieses Zeitraums ist bereits eingeplant oder läuft.',
         'operationCompleteFailed' => 'Der Arbeitsgang konnte nicht abgeschlossen werden.',
         'operationSkipped' => 'Arbeitsgang übersprungen.',
         'operationStarted' => 'Arbeitsgang gestartet.',

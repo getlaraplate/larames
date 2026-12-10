@@ -196,6 +196,7 @@ return [
         'measurementAssigned' => 'Medición asignada',
         'messageQueuedForReprocessing' => 'Mensaje en cola para reprocesar',
         'messagesQueuedForReprocessing' => 'Mensajes en cola para reprocesar: :count',
+        'reprocessingAlreadyRunning' => 'El reprocesamiento de este rango ya está en cola o en curso.',
         'operationCompleteFailed' => 'No se pudo completar la operación.',
         'operationSkipped' => 'Operación omitida.',
         'operationStarted' => 'Operación iniciada.',

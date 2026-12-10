@@ -6,11 +6,13 @@ namespace Modules\MES\Jobs;
 
 use DateTimeInterface;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldBeUnique;
+use Illuminate\Bus\UniqueLock;
+use Illuminate\Contracts\Queue\ShouldBeUniqueUntilProcessing;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Queue\Middleware\WithoutOverlapping;
 use Illuminate\Support\Facades\Cache;
 use Modules\MES\Enums\MachineMessageStatus;
 use Modules\MES\Models\MachineMessage;
@@ -19,18 +21,25 @@ use Modules\MES\Models\MachineMessage;
  * Puts the stored messages of a source received in a range back to pending and queues one
  * {@see ProcessMachineMessageJob} per message, oldest first, as the request used to do inline.
  *
- * Reads `chunkSize` messages at a time by keyset on `(received_at, id)`, so the order is exact across chunks. The
- * cursor is cached after each chunk is committed and dispatched: a retry resumes after it and never redoes a
- * finished chunk, and a chunk interrupted midway is redone whole, which is harmless since each message has its own
- * unique reprocess job. One at a time per source and range. The timeout stays below the MES supervisor one.
+ * Reads `chunkSize` messages at a time by keyset on `(received_at, id)`, so the order is exact across chunks. A run
+ * stops after `maxChunks` chunks or `TIME_BUDGET_SECONDS` seconds, under the MES supervisor timeout, and queues the
+ * next run with the keyset cursor in its payload: a retry resumes from the cursor it was given and no finished chunk
+ * is redone, and nothing is cached, so reprocessing the same range again starts from the beginning. A chunk
+ * interrupted midway is redone whole, which is harmless since each message has its own unique reprocess job.
+ *
+ * The runs of a source and range never overlap (`WithoutOverlapping`, released and retried, never dropped) and a
+ * second request for the same range while one is queued or running queues nothing: the unique lock is held until a
+ * run starts and the overlap lock while it runs.
  */
-final class ReprocessMachineMessagesJob implements ShouldBeUnique, ShouldQueue
+final class ReprocessMachineMessagesJob implements ShouldBeUniqueUntilProcessing, ShouldQueue
 {
     use Dispatchable;
     use InteractsWithQueue;
     use Queueable;
 
     public const int CHUNK_SIZE = 500;
+
+    public const int TIME_BUDGET_SECONDS = 60;
 
     public int $tries = 0;
 
@@ -39,7 +48,7 @@ final class ReprocessMachineMessagesJob implements ShouldBeUnique, ShouldQueue
     public int $timeout = 100;
 
     /**
-     * Seconds the per-range lock outlives a crashed worker.
+     * Seconds the per-range unique lock outlives a crashed worker.
      */
     public int $uniqueFor = 3600;
 
@@ -47,9 +56,42 @@ final class ReprocessMachineMessagesJob implements ShouldBeUnique, ShouldQueue
         public readonly int $sourceId,
         public readonly string $from,
         public readonly string $to,
+        public readonly ?string $afterReceivedAt = null,
+        public readonly int $afterId = 0,
+        public readonly int $maxChunks = 40,
+        public readonly int $chunkSize = self::CHUNK_SIZE,
     ) {
         $this->onConnection(config()->string('mes.queue.connection'));
         $this->onQueue(config()->string('mes.queue.name'));
+    }
+
+    /**
+     * Whether a run of the source and range is queued or running, read from the two locks that guard it.
+     */
+    public static function isActiveFor(int $sourceId, string $from, string $to): bool
+    {
+        $job = new self($sourceId, $from, $to);
+        $overlap_key = new WithoutOverlapping($job->uniqueId())->getLockKey($job);
+
+        foreach ([$overlap_key, UniqueLock::getKey($job)] as $key) {
+            $lock = Cache::lock($key, 1);
+
+            if (! $lock->get()) {
+                return true;
+            }
+
+            $lock->release();
+        }
+
+        return false;
+    }
+
+    /**
+     * @return list<WithoutOverlapping>
+     */
+    public function middleware(): array
+    {
+        return [new WithoutOverlapping($this->uniqueId())->releaseAfter(10)->expireAfter(self::TIME_BUDGET_SECONDS + 60)];
     }
 
     public function uniqueId(): string
@@ -59,19 +101,19 @@ final class ReprocessMachineMessagesJob implements ShouldBeUnique, ShouldQueue
 
     public function retryUntil(): DateTimeInterface
     {
-        return now()->addHour();
+        return now()->addHours(6);
     }
 
     public function handle(): void
     {
-        $cursor = Cache::get($this->cursorKey());
-        $cursor = is_array($cursor) && isset($cursor[0], $cursor[1]) ? [(string) $cursor[0], (int) $cursor[1]] : null;
+        $cursor = $this->afterReceivedAt === null ? null : [$this->afterReceivedAt, $this->afterId];
+        $deadline = microtime(true) + self::TIME_BUDGET_SECONDS;
 
-        while (true) {
+        for ($chunks = 0; $chunks < $this->maxChunks; $chunks++) {
             $messages = $this->chunkAfter($cursor);
 
             if ($messages === []) {
-                break;
+                return;
             }
 
             $ids = array_map(static fn (array $message): int => $message['id'], $messages);
@@ -85,16 +127,19 @@ final class ReprocessMachineMessagesJob implements ShouldBeUnique, ShouldQueue
                 ProcessMachineMessageJob::dispatch($message['id'], $message['source_id'], true);
             }
 
+            if ($this->chunkSize > count($messages)) {
+                return;
+            }
+
             $last = $messages[array_key_last($messages)];
             $cursor = [$last['received_at'], $last['id']];
-            Cache::put($this->cursorKey(), $cursor, now()->addDay());
 
-            if (count($messages) < self::CHUNK_SIZE) {
+            if ($deadline <= microtime(true)) {
                 break;
             }
         }
 
-        Cache::forget($this->cursorKey());
+        self::dispatch($this->sourceId, $this->from, $this->to, $cursor[0], $cursor[1], $this->maxChunks, $this->chunkSize);
     }
 
     /**
@@ -119,7 +164,7 @@ final class ReprocessMachineMessagesJob implements ShouldBeUnique, ShouldQueue
             })
             ->orderBy('received_at')
             ->orderBy('id')
-            ->limit(self::CHUNK_SIZE)
+            ->limit($this->chunkSize)
             ->toBase()
             ->get(['id', 'source_id', 'received_at'])
             ->map(static fn (object $row): array => [
@@ -129,10 +174,5 @@ final class ReprocessMachineMessagesJob implements ShouldBeUnique, ShouldQueue
             ])
             ->values()
             ->all();
-    }
-
-    private function cursorKey(): string
-    {
-        return 'mes.reprocess_range.cursor:' . $this->uniqueId();
     }
 }

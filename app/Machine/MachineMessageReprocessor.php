@@ -26,6 +26,14 @@ final class MachineMessageReprocessor
     }
 
     /**
+     * Whether the reprocessing of this source and range is already queued or running.
+     */
+    public function isReprocessingRange(MachineSource $source, CarbonInterface $from, CarbonInterface $to): bool
+    {
+        return ReprocessMachineMessagesJob::isActiveFor($source->id, $from->toDateTimeString(), $to->toDateTimeString());
+    }
+
+    /**
      * Queues the reprocessing of the messages of a source received in a range, oldest first, in
      * {@see ReprocessMachineMessagesJob}: one job per message, so the per-source serialisation keeps their order.
      *
