@@ -411,7 +411,8 @@ the application built on the services and domain actions.
 ## Configuration
 
 - `mes.queue.connection` / `mes.queue.name` — queue for backflush and PO jobs.
-- `mes.lots.number_format` — lot code tokens `{YEAR}{MONTH}{DAY}{SEQ}`.
+- `mes.lots.number_format` — lot code tokens `{YEAR}{MONTH}{DAY}{SEQ}`. The `{SEQ}` number comes from the
+  `mes_lot_sequences` table (`LotSequence`), one locked counter per company and day.
 - `mes.production.default_warehouse` — `[company_id => warehouse_id]` map for
   sales-order-driven PO creation (falls back to the company's sole warehouse).
 - `mes.production.daily_minutes` (`480`) / `mes.production.default_lead_time_days` (`5`) —

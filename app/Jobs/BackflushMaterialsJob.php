@@ -68,10 +68,6 @@ final class BackflushMaterialsJob implements ShouldQueue
                 continue;
             }
 
-            if ($this->alreadyConsumed($operation->id, (int) $line['item_id'])) {
-                continue;
-            }
-
             $this->consume($recorder, $reader, $reservations, $order, $operation, $line, $basis);
         }
     }

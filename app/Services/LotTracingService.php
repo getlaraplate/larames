@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\MES\Services;
 
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\QueryException;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Carbon;
 use Modules\MES\Models\LotLineage;
 use Modules\MES\Models\LotNumber;
@@ -130,8 +130,8 @@ final class LotTracingService
                             ]);
                         },
                     );
-                } catch (QueryException $exception) {
-                    throw_unless($this->isUniqueConstraintViolation($exception), $exception);
+                } catch (UniqueConstraintViolationException) {
+                    // A concurrent creation won the unique key: the row is locked below.
                 }
 
                 $row = $this->lockedSequence($company_id, $day);
@@ -157,16 +157,6 @@ final class LotTracingService
             ->where('day', $day)
             ->lockForUpdate()
             ->first();
-    }
-
-    private function isUniqueConstraintViolation(QueryException $exception): bool
-    {
-        $sql_state = (string) ($exception->errorInfo[0] ?? '');
-        $message = $exception->getMessage();
-
-        return in_array($sql_state, ['23000', '23505'], true)
-            || str_contains($message, 'UNIQUE constraint failed')
-            || str_contains($message, 'duplicate key value violates unique constraint');
     }
 
     /**

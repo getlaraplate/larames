@@ -66,12 +66,14 @@ it('leaves no consumption row when the stock movement fails', function (): void 
     $recorder = Mockery::mock(StockMovementRecorder::class);
     $recorder->shouldReceive('record')->andThrow(new RuntimeException('stock exploded'));
 
-    expect(fn () => (new BackflushMaterialsJob($operation->id))->handle($recorder, atomicBackflushReader(1_000_000.0)))
+    expect(static function () use ($operation, $recorder): void {
+        (new BackflushMaterialsJob($operation->id))->handle($recorder, atomicBackflushReader(1_000_000.0));
+    })
         ->toThrow(RuntimeException::class, 'stock exploded')
         ->and(MaterialConsumption::query()->count())->toBe(0);
 });
 
-it('announces a shortage only after the line is committed', function (): void {
+it('records a short line as a stock shortage and dispatches the shortage event', function (): void {
     Event::fake([MaterialShortageDetected::class]);
     $operation = atomicBackflushOperation();
 
