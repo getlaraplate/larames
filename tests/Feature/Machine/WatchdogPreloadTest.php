@@ -1,0 +1,102 @@
+<?php
+
+declare(strict_types=1);
+
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
+use Modules\MES\Enums\MachineState;
+use Modules\MES\Enums\SignalRole;
+use Modules\MES\Machine\MachineWatchdog;
+use Modules\MES\Models\MachineDevice;
+use Modules\MES\Models\MachineIncident;
+use Modules\MES\Models\MachineSignal;
+use Modules\MES\Models\MachineSource;
+use Modules\MES\Models\MachineStateInterval;
+use Modules\MES\Tests\Support\MesTestHelpers;
+
+uses(RefreshDatabase::class);
+
+beforeEach(function (): void {
+    MesTestHelpers::makeCompany();
+    Carbon::setTestNow('2026-10-05 12:00:00');
+});
+
+afterEach(function (): void {
+    Carbon::setTestNow();
+});
+
+/**
+ * @return list<MachineDevice> the silent devices
+ */
+function fleetOf(int $devices, int $silent): array
+{
+    $source = MachineSource::factory()->create(['heartbeat_timeout_seconds' => 120]);
+    $silent_devices = [];
+
+    foreach (range(1, $devices) as $index) {
+        $is_silent = $index <= $silent;
+        $device = MachineDevice::factory()->create(['source_id' => $source->id, 'last_seen_at' => $is_silent ? '2026-10-05 11:00:00' : '2026-10-05 11:59:30']);
+        MachineSignal::factory()->create(['device_id' => $device->id, 'key' => 'state', 'role' => SignalRole::State->value, 'config' => ['map' => ['RUN' => 'running']]]);
+
+        if ($is_silent) {
+            $silent_devices[] = $device;
+        }
+    }
+
+    return $silent_devices;
+}
+
+/**
+ * @return list<string> the SQL of the queries the callback ran
+ */
+function sweepQueries(Closure $callback): array
+{
+    $queries = [];
+    DB::listen(static function ($query) use (&$queries): void {
+        $queries[] = $query->sql;
+    });
+    $callback();
+
+    return $queries;
+}
+
+it('sweeps 200 devices of which 5 are silent in under 15 queries and writes nothing once they are settled', function (): void {
+    $silent = fleetOf(200, 5);
+    $watchdog = resolve(MachineWatchdog::class);
+
+    expect($watchdog->sweep())->toBe(5)
+        ->and(MachineStateInterval::query()->where('state', MachineState::Offline->value)->whereNull('ended_at')->pluck('device_id')->sort()->values()->all())
+        ->toBe(collect($silent)->pluck('id')->sort()->values()->all());
+
+    $queries = sweepQueries(static fn (): int => $watchdog->sweep());
+    $writes = array_filter($queries, static fn (string $sql): bool => preg_match('/^(insert|update|delete)/i', $sql) === 1);
+
+    expect(count($queries))->toBeLessThan(15)
+        ->and($writes)->toBe([])
+        ->and(MachineIncident::query()->count())->toBe(5);
+});
+
+it('reads the signals and the open intervals once per chunk of devices, not once per device', function (): void {
+    fleetOf(200, 5);
+    $watchdog = resolve(MachineWatchdog::class);
+    $watchdog->sweep();
+
+    $queries = sweepQueries(static fn (): int => $watchdog->sweep());
+
+    expect(count(array_filter($queries, static fn (string $sql): bool => str_contains($sql, 'mes_machine_signals'))))->toBeLessThanOrEqual(2)
+        ->and(count(array_filter($queries, static fn (string $sql): bool => str_contains($sql, 'mes_machine_state_intervals'))))->toBeLessThanOrEqual(2);
+});
+
+it('closes the Offline interval of only the devices heard again', function (): void {
+    $silent = fleetOf(20, 3);
+    $watchdog = resolve(MachineWatchdog::class);
+    $watchdog->sweep();
+
+    $silent[0]->update(['last_seen_at' => '2026-10-05 11:59:45']);
+    $silent[1]->update(['last_seen_at' => '2026-10-05 11:59:50']);
+
+    expect($watchdog->sweep())->toBe(0)
+        ->and(MachineStateInterval::query()->where('state', MachineState::Offline->value)->whereNull('ended_at')->pluck('device_id')->all())->toBe([$silent[2]->id])
+        ->and(MachineIncident::query()->unresolved()->pluck('device_id')->all())->toBe([$silent[2]->id]);
+});

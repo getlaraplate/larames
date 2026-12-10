@@ -104,6 +104,20 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Quality
+    |--------------------------------------------------------------------------
+    |
+    | - out_of_tolerance_notify_seconds: a signal that keeps measuring out of
+    |   tolerance notifies once per characteristic in this window, not once
+    |   per measurement.
+    |
+    */
+    'quality' => [
+        'out_of_tolerance_notify_seconds' => (int) env('MES_QUALITY_OUT_OF_TOLERANCE_NOTIFY_SECONDS', 600),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Machine connectivity
     |--------------------------------------------------------------------------
     |

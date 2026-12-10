@@ -31,6 +31,8 @@ final class RelationalProcessValueStore implements ProcessValueStore
 
     private const int PRUNE_CHUNK = 2000;
 
+    private const int CLAIM_BATCH = 50;
+
     public function __construct(
         private readonly IdempotentWriter $writer,
     ) {}
@@ -104,48 +106,34 @@ final class RelationalProcessValueStore implements ProcessValueStore
     #[Override]
     public function rollup(int $limit = 500): int
     {
-        // The marks are claimed (read and deleted) before the buckets are rebuilt, all in one transaction: a sample
+        // The minute still open is left alone (it keeps receiving samples and its mark stays for a later run). Marks
+        // are claimed (read and deleted) a small batch at a time, each batch rebuilt and committed on its own: a sample
         // stored from now on marks its minute again and survives for the next run, one stored before is seen by the
-        // rebuild, and a failure puts the marks back. No timestamp comparison is needed to tell a new mark apart.
-        return $this->db()->transaction(function () use ($limit): int {
-            $table = MESTables::ProcessDirtyBuckets->value;
-            $marks = $this->db()->table($table)->orderBy('id')->limit($limit)->lockForUpdate()->get();
+        // rebuild, and a failure puts back only the batch in flight. No timestamp comparison tells a new mark apart.
+        $cutoff = $this->openMinute();
+        // Only the marks present now: one set while the run goes on waits for the next run, so a run always ends.
+        $ceiling = $this->db()->table(MESTables::ProcessDirtyBuckets->value)->where('bucket_start', '<', $cutoff)->max('id');
+        $rebuilt = 0;
+        $remaining = $limit;
 
-            if ($marks->isEmpty()) {
-                return 0;
+        while ($ceiling !== null && $remaining > 0) {
+            [$claimed, $done] = $this->rollupBatch(min(self::CLAIM_BATCH, $remaining), $cutoff, (int) $ceiling);
+
+            if ($claimed === 0) {
+                break;
             }
 
-            foreach ($marks->pluck('id')->chunk(self::CHUNK) as $ids) {
-                $this->db()->table($table)->whereIn('id', $ids->all())->delete();
-            }
+            $rebuilt += $done;
+            $remaining -= $claimed;
+        }
 
-            $raw_cutoff = MachineTime::db(CarbonImmutable::now()->subDays(config()->integer('mes.machine.raw_retention_days'))->startOfMinute());
-            $rebuilt = 0;
-            $hours = [];
-
-            foreach ($marks as $mark) {
-                $bucket = $this->moment($mark->bucket_start)->format('Y-m-d H:i:s.v');
-
-                if ($bucket >= $raw_cutoff && $this->rebuildMinute((int) $mark->company_id, (int) $mark->signal_id, $bucket)) {
-                    $rebuilt++;
-                }
-
-                $hour = $this->moment($bucket)->startOfHour()->format('Y-m-d H:i:s.v');
-                $hours["{$mark->signal_id}|{$hour}"] = [(int) $mark->company_id, (int) $mark->signal_id, $hour];
-            }
-
-            foreach ($hours as [$company_id, $signal_id, $hour]) {
-                $this->rebuildHour($company_id, $signal_id, $hour);
-            }
-
-            return $rebuilt;
-        });
+        return $rebuilt;
     }
 
     #[Override]
     public function hasPendingRollup(): bool
     {
-        return $this->db()->table(MESTables::ProcessDirtyBuckets->value)->exists();
+        return $this->db()->table(MESTables::ProcessDirtyBuckets->value)->where('bucket_start', '<', $this->openMinute())->exists();
     }
 
     #[Override]
@@ -262,33 +250,116 @@ final class RelationalProcessValueStore implements ProcessValueStore
     }
 
     /**
-     * Rebuilds one minute from its raw samples.
-     *
-     * @return bool whether the minute was rebuilt (false: its raw samples are gone, the aggregate stays)
+     * The start of the minute in progress: a mark at or after it is not rolled up yet.
      */
-    private function rebuildMinute(int $company_id, int $signal_id, string $bucket): bool
+    private function openMinute(): string
     {
-        $end = $this->moment($bucket)->addMinute()->format('Y-m-d H:i:s.v');
-        $minute = fn (): Builder => $this->samples()->where('signal_id', $signal_id)->where('ts', '>=', $bucket)->where('ts', '<', $end);
+        return MachineTime::db(CarbonImmutable::now()->startOfMinute());
+    }
 
-        if (! $minute()->exists()) {
-            return false;
+    /**
+     * Claims, deletes and rebuilds one batch of marks in its own transaction.
+     *
+     * @return array{int, int} marks claimed, minute buckets rebuilt
+     */
+    private function rollupBatch(int $size, string $cutoff, int $ceiling): array
+    {
+        return $this->db()->transaction(function () use ($size, $cutoff, $ceiling): array {
+            $table = MESTables::ProcessDirtyBuckets->value;
+            $marks = $this->db()->table($table)->where('bucket_start', '<', $cutoff)->where('id', '<=', $ceiling)->orderBy('id')->limit($size)->lockForUpdate()->get();
+
+            if ($marks->isEmpty()) {
+                return [0, 0];
+            }
+
+            $this->db()->table($table)->whereIn('id', $marks->pluck('id')->all())->delete();
+
+            $raw_cutoff = MachineTime::db(CarbonImmutable::now()->subDays(config()->integer('mes.machine.raw_retention_days'))->startOfMinute());
+            $minutes = [];
+            $hours = [];
+
+            foreach ($marks as $mark) {
+                $bucket = $this->moment($mark->bucket_start)->format('Y-m-d H:i:s.v');
+
+                if ($bucket >= $raw_cutoff) {
+                    $minutes["{$mark->signal_id}|{$bucket}"] = [(int) $mark->company_id, (int) $mark->signal_id, $bucket];
+                }
+
+                $hour = $this->moment($bucket)->startOfHour()->format('Y-m-d H:i:s.v');
+                $hours["{$mark->signal_id}|{$hour}"] = [(int) $mark->company_id, (int) $mark->signal_id, $hour];
+            }
+
+            $rebuilt = $this->rebuildMinutes(array_values($minutes));
+
+            foreach ($hours as [$company_id, $signal_id, $hour]) {
+                $this->rebuildHour($company_id, $signal_id, $hour);
+            }
+
+            return [$marks->count(), $rebuilt];
+        });
+    }
+
+    /**
+     * Rebuilds a set of minutes from their raw samples with one read and one upsert, whatever their number.
+     *
+     * @param  list<array{int, int, string}>  $minutes  company, signal and bucket start of each minute
+     * @return int how many minutes were rebuilt (the ones whose raw samples are gone keep their aggregate)
+     */
+    private function rebuildMinutes(array $minutes): int
+    {
+        if ($minutes === []) {
+            return 0;
         }
 
-        $good = $minute()->where('quality', '!=', SampleQuality::Bad->value);
-        $stats = $good->selectRaw(self::sampleStatistics($good))->first();
+        $rows = $this->samples()
+            ->select(['id', 'signal_id', 'ts', 'value', 'quality'])
+            ->where(function (Builder $query) use ($minutes): void {
+                foreach ($minutes as [, $signal_id, $bucket]) {
+                    $end = $this->moment($bucket)->addMinute()->format('Y-m-d H:i:s.v');
+                    $query->orWhere(static fn (Builder $minute): Builder => $minute->where('signal_id', $signal_id)->where('ts', '>=', $bucket)->where('ts', '<', $end));
+                }
+            })
+            ->orderBy('ts')
+            ->orderBy('id')
+            ->get();
 
-        if ($stats === null || (int) $this->number($stats->samples) === 0) {
-            $this->aggregateRows()->where('signal_id', $signal_id)->where('resolution', '1m')->where('bucket_start', $bucket)->delete();
+        $grouped = [];
 
-            return true;
+        foreach ($rows as $row) {
+            $grouped[$row->signal_id . '|' . mb_substr((string) $row->ts, 0, 16)][] = $row;
         }
 
-        $last = $minute()->where('quality', '!=', SampleQuality::Bad->value)->orderByDesc('ts')->value('value');
+        $rebuilt = 0;
+        $aggregates = [];
 
-        $this->upsertAggregate($company_id, $signal_id, '1m', $bucket, $this->number($stats->min_value), $this->number($stats->max_value), $this->number($stats->avg_value), $this->number($last), (int) $this->number($stats->samples));
+        foreach ($minutes as [$company_id, $signal_id, $bucket]) {
+            $samples = $grouped["{$signal_id}|" . mb_substr($bucket, 0, 16)] ?? [];
 
-        return true;
+            if ($samples === []) {
+                continue;
+            }
+
+            $rebuilt++;
+            $values = [];
+
+            foreach ($samples as $sample) {
+                if (SampleQuality::Bad->value !== (string) $sample->quality) {
+                    $values[] = $this->number($sample->value);
+                }
+            }
+
+            if ($values === []) {
+                $this->aggregateRows()->where('signal_id', $signal_id)->where('resolution', '1m')->where('bucket_start', $bucket)->delete();
+
+                continue;
+            }
+
+            $aggregates[] = $this->aggregateRow($company_id, $signal_id, '1m', $bucket, min($values), max($values), array_sum($values) / count($values), $values[array_key_last($values)], count($values));
+        }
+
+        $this->upsertAggregates($aggregates);
+
+        return $rebuilt;
     }
 
     /**
@@ -323,13 +394,29 @@ final class RelationalProcessValueStore implements ProcessValueStore
 
     private function upsertAggregate(int $company_id, int $signal_id, string $resolution, string $bucket, float $min, float $max, float $avg, float $last, int $count): void
     {
+        $this->upsertAggregates([$this->aggregateRow($company_id, $signal_id, $resolution, $bucket, $min, $max, $avg, $last, $count)]);
+    }
+
+    /**
+     * @return array<string, int|float|string>
+     */
+    private function aggregateRow(int $company_id, int $signal_id, string $resolution, string $bucket, float $min, float $max, float $avg, float $last, int $count): array
+    {
         $now = now()->format('Y-m-d H:i:s');
 
-        $this->db()->table(MESTables::ProcessAggregates->value)->upsert(
-            [['company_id' => $company_id, 'signal_id' => $signal_id, 'resolution' => $resolution, 'bucket_start' => $bucket, 'min' => $min, 'max' => $max, 'avg' => $avg, 'last' => $last, 'count' => $count, 'created_at' => $now, 'updated_at' => $now]],
-            ['signal_id', 'resolution', 'bucket_start'],
-            ['min', 'max', 'avg', 'last', 'count', 'updated_at'],
-        );
+        return ['company_id' => $company_id, 'signal_id' => $signal_id, 'resolution' => $resolution, 'bucket_start' => $bucket, 'min' => $min, 'max' => $max, 'avg' => $avg, 'last' => $last, 'count' => $count, 'created_at' => $now, 'updated_at' => $now];
+    }
+
+    /**
+     * @param  list<array<string, int|float|string>>  $rows
+     */
+    private function upsertAggregates(array $rows): void
+    {
+        if ($rows === []) {
+            return;
+        }
+
+        $this->db()->table(MESTables::ProcessAggregates->value)->upsert($rows, ['signal_id', 'resolution', 'bucket_start'], ['min', 'max', 'avg', 'last', 'count', 'updated_at']);
     }
 
     /**

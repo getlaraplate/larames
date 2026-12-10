@@ -6,6 +6,7 @@ namespace Modules\MES\Console;
 
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Modules\MES\Machine\States\MachineDowntimeDeriver;
 use Modules\MES\Models\MachineStateInterval;
@@ -30,13 +31,15 @@ final class MachineOpenStopsCommand extends Command
         MachineStateInterval::query()
             ->open()
             ->whereHas('device', static fn (Builder $devices): Builder => $devices->where('is_active', true)->whereHas('source', static fn (Builder $sources): Builder => $sources->where('is_active', true)))
-            ->each(function (MachineStateInterval $interval) use ($deriver, &$synced): void {
-                try {
-                    if ($deriver->sync($interval) !== null) {
-                        $synced++;
+            ->chunkById(200, function (Collection $intervals) use ($deriver, &$synced): void {
+                foreach ($intervals as $interval) {
+                    try {
+                        if ($deriver->sync($interval) !== null) {
+                            $synced++;
+                        }
+                    } catch (UniqueConstraintViolationException) {
+                        // The processing job opened the same downtime a moment earlier: nothing left to do.
                     }
-                } catch (UniqueConstraintViolationException) {
-                    // The processing job opened the same downtime a moment earlier: nothing left to do.
                 }
             });
 

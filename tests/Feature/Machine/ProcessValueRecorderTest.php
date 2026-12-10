@@ -209,7 +209,7 @@ it('rolls up a backlog bigger than one batch in a single run of the command', fu
     $rows = [];
 
     for ($i = 0; $i < 1100; $i++) {
-        $rows[] = ['company_id' => $rig['signal']->company_id, 'signal_id' => $rig['signal']->id, 'bucket_start' => CarbonImmutable::parse('2026-10-05 00:00:00', config()->string('app.timezone'))->addMinutes($i)->format('Y-m-d H:i:s.v'), 'marked_at' => '2026-10-05 12:00:00.000'];
+        $rows[] = ['company_id' => $rig['signal']->company_id, 'signal_id' => $rig['signal']->id, 'bucket_start' => CarbonImmutable::parse('2026-10-04 06:00:00', config()->string('app.timezone'))->addMinutes($i)->format('Y-m-d H:i:s.v'), 'marked_at' => '2026-10-05 12:00:00.000'];
     }
 
     foreach (array_chunk($rows, 200) as $chunk) {

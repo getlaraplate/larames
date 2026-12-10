@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Modules\MES\Services;
 
 use DateTimeInterface;
-use Carbon\CarbonInterface;
 use Illuminate\Support\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Modules\MES\Enums\MachineState;
@@ -67,7 +66,7 @@ final class OeeCalculatorService
     {
         if ($this->connectivity->isConnected($work_center_id)) {
             // Only the working time of a stop counts: a machine stopped overnight is not a loss.
-            $measure = fn (CarbonInterface $start, CarbonInterface $end): float => $this->workCalendar->workingMinutesBetween($work_center_id, $start, $end);
+            $measure = $this->workCalendar->measureFor($work_center_id);
             $busy = $planned_minutes - $this->downtimeService->plannedMaintenanceMinutesWithin($work_center_id, $from, $to, $measure);
 
             if ($busy <= 0.0) {
@@ -227,7 +226,7 @@ final class OeeCalculatorService
             return max(0.0, $planned - $this->downtimeService->unplannedMinutesWithin($work_center_id, $from, $to));
         }
 
-        $measure = fn (CarbonInterface $start, CarbonInterface $end): float => $this->workCalendar->workingMinutesBetween($work_center_id, $start, $end);
+        $measure = $this->workCalendar->measureFor($work_center_id);
         $busy = $planned - $this->downtimeService->plannedMaintenanceMinutesWithin($work_center_id, $from, $to, $measure);
 
         return max(0.0, $busy - $this->downtimeService->unplannedMinutesWithin($work_center_id, $from, $to, $measure));

@@ -6,6 +6,7 @@ namespace Modules\MES\Machine;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Cache;
 use Modules\MES\Enums\MachineIncidentType;
 use Modules\MES\Enums\MachineMessageStatus;
@@ -37,6 +38,8 @@ final class MachineWatchdog
 
     private const int BRIDGE_STALE_SECONDS = 60;
 
+    private const int DEVICE_CHUNK = 200;
+
     public function __construct(
         private readonly MachineIncidentRecorder $incidents,
         private readonly MachineStateIntervals $intervals,
@@ -49,62 +52,76 @@ final class MachineWatchdog
     public function sweep(?CarbonImmutable $now = null): int
     {
         $now ??= CarbonImmutable::now();
-        $open = MachineIncident::query()
+        $open = array_flip(MachineIncident::query()
             ->withoutGlobalScopes()
             ->unresolved()
             ->where('type', MachineIncidentType::DeviceSilent->value)
             ->pluck('device_id')
-            ->all();
+            ->all());
         $opened = 0;
 
-        $devices = MachineDevice::query()
+        MachineDevice::query()
             ->where('is_active', true)
             ->whereHas('source', static fn (Builder $sources): Builder => $sources->where('is_active', true))
             ->with('source')
-            ->get();
+            ->chunkById(self::DEVICE_CHUNK, function (Collection $devices) use ($open, $now, &$opened): void {
+                $ids = $devices->modelKeys();
+                // One read each per chunk, whatever the number of devices: who has a state signal, who is Offline now.
+                $with_state = array_flip(MachineSignal::query()->withoutGlobalScopes()->whereIn('device_id', $ids)->where('role', SignalRole::State->value)->distinct()->pluck('device_id')->all());
+                $offline = MachineStateInterval::query()->open()->whereIn('device_id', $ids)->where('state', MachineState::Offline->value)->get()->keyBy('device_id');
 
-        foreach ($devices as $device) {
-            $source = $device->source;
-
-            if (! $source instanceof MachineSource) {
-                continue;
-            }
-
-            $seen = CarbonImmutable::instance($device->last_seen_at ?? $device->created_at);
-            $silent_seconds = (int) $seen->diffInSeconds($now, true);
-            $is_silent = $silent_seconds > $source->heartbeat_timeout_seconds;
-            $has_incident = in_array($device->id, $open, true);
-
-            if ($is_silent) {
-                $this->markOffline($device, $seen);
-            } else {
-                $this->markOnline($device, $seen);
-            }
-
-            if ($is_silent && ! $has_incident) {
-                $this->incidents->record($source, MachineIncidentType::DeviceSilent, [
-                    'device' => $device->external_id,
-                    'silent_seconds' => $silent_seconds,
-                ], $device, $now);
-                $opened++;
-            } elseif (! $is_silent && $has_incident) {
-                $this->incidents->resolve($source, MachineIncidentType::DeviceSilent, $device);
-            }
-        }
+                foreach ($devices as $device) {
+                    $opened += $this->check($device, $now, isset($open[$device->id]), isset($with_state[$device->id]), $offline->get($device->id));
+                }
+            });
 
         $this->requeueStalePending($now);
 
         return $opened + $this->checkBridge($now);
     }
 
-    private function markOffline(MachineDevice $device, CarbonImmutable $seen): void
+    /**
+     * Touches the device only when its state changes: a silent device already Offline and a heard one with no open
+     * Offline interval need no write.
+     *
+     * @return int 1 when a silent incident was opened, 0 otherwise
+     */
+    private function check(MachineDevice $device, CarbonImmutable $now, bool $has_incident, bool $has_state, ?MachineStateInterval $offline): int
     {
-        $has_state = MachineSignal::query()->withoutGlobalScopes()->where('device_id', $device->id)->where('role', SignalRole::State->value)->exists();
+        $source = $device->source;
 
-        if (! $has_state) {
-            return;
+        if (! $source instanceof MachineSource) {
+            return 0;
         }
 
+        $seen = CarbonImmutable::instance($device->last_seen_at ?? $device->created_at);
+        $silent_seconds = (int) $seen->diffInSeconds($now, true);
+        $is_silent = $silent_seconds > $source->heartbeat_timeout_seconds;
+
+        if ($is_silent && $has_state && ! $offline instanceof MachineStateInterval) {
+            $this->markOffline($device, $seen);
+        } elseif (! $is_silent && $offline instanceof MachineStateInterval) {
+            $this->markOnline($device, $seen, $offline);
+        }
+
+        if ($is_silent && ! $has_incident) {
+            $this->incidents->record($source, MachineIncidentType::DeviceSilent, [
+                'device' => $device->external_id,
+                'silent_seconds' => $silent_seconds,
+            ], $device, $now);
+
+            return 1;
+        }
+
+        if (! $is_silent && $has_incident) {
+            $this->incidents->resolve($source, MachineIncidentType::DeviceSilent, $device);
+        }
+
+        return 0;
+    }
+
+    private function markOffline(MachineDevice $device, CarbonImmutable $seen): void
+    {
         // A device clock ahead of the server leaves its last interval starting after `$seen`: Offline follows that interval.
         $latest = MachineStateInterval::query()->where('device_id', $device->id)->max('started_at');
         $at = is_string($latest) && CarbonImmutable::parse($latest, config()->string('app.timezone'))->greaterThanOrEqualTo($seen)
@@ -114,11 +131,9 @@ final class MachineWatchdog
         $this->states->settle($this->intervals->observe($device, MachineState::Offline, $at), [], (int) $device->work_center_id);
     }
 
-    private function markOnline(MachineDevice $device, CarbonImmutable $seen): void
+    private function markOnline(MachineDevice $device, CarbonImmutable $seen, MachineStateInterval $offline): void
     {
-        $offline = MachineStateInterval::query()->open()->where('device_id', $device->id)->where('state', MachineState::Offline->value)->first();
-
-        if ($offline instanceof MachineStateInterval && $seen->greaterThan($offline->started_at)) {
+        if ($seen->greaterThan($offline->started_at)) {
             $offline->update(['ended_at' => MachineTime::local($seen)]);
             $this->states->settle(new MachineStateChange([$offline]), [], (int) $device->work_center_id);
         }
