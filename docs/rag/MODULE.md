@@ -410,7 +410,9 @@ the application built on the services and domain actions.
 
 ## Configuration
 
-- `mes.queue.connection` / `mes.queue.name` — queue for backflush and PO jobs.
+- `mes.queue.connection` / `mes.queue.name` — queue for backflush and PO jobs. The connection defaults to `redis`
+  (`MES_QUEUE_CONNECTION`), supervised by Horizon's `supervisor-mes` on the `mes` and `mes-machine` queues; the
+  `database` value needs its own `queue:work database --queue=mes,mes-machine` process outside Horizon.
 - `mes.lots.number_format` — lot code tokens `{YEAR}{MONTH}{DAY}{SEQ}`. The `{SEQ}` number comes from the
   `mes_lot_sequences` table (`LotSequence`), one locked counter per company and day.
 - `mes.production.default_warehouse` — `[company_id => warehouse_id]` map for
