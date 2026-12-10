@@ -40,6 +40,8 @@ return new class extends Migration
             $table->unique(['signal_id', 'ts'], "{$table_name}_signal_ts_UN");
             $table->index(['production_order_operation_id', 'assigned_at'], "{$table_name}_operation_assigned_IDX");
             MigrateUtils::prefixIndex($table, 'company_id');
+
+            $table->index('ts', "{$table_name}_ts_idx");
         });
     }
 

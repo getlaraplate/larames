@@ -39,6 +39,7 @@ return new class extends Migration
             $table->timestamps();
 
             $table->unique(['company_id', 'code'], "{$table_name}_company_code_UNIQUE");
+            $table->index(['company_id', 'created_at'], "{$table_name}_company_created_at_idx");
         });
     }
 

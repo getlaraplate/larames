@@ -33,6 +33,8 @@ return new class extends Migration
             $table->unique(['device_id', 'started_at'], "{$table_name}_device_started_UN");
             $table->index(['work_center_id', 'started_at'], "{$table_name}_work_center_started_IDX");
             MigrateUtils::prefixIndex($table, 'company_id');
+
+            $table->index(['ended_at', 'work_center_id'], "{$table_name}_ended_wc_idx");
         });
     }
 

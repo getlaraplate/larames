@@ -34,6 +34,8 @@ return new class extends Migration
             $table->index(['source_id', 'type', 'resolved_at'], "{$table_name}_source_type_resolved_IDX");
             $table->index(['source_id', 'type', 'occurred_at'], "{$table_name}_source_type_occurred_IDX");
             MigrateUtils::prefixIndex($table, 'company_id');
+
+            $table->index('occurred_at', "{$table_name}_occurred_at_idx");
         });
     }
 

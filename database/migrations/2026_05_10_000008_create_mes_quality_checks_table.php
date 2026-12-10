@@ -46,6 +46,8 @@ return new class extends Migration
             $table->text('notes')->nullable();
             $table->dateTime('checked_at')->nullable();
             $table->timestamps();
+
+            $table->index('checked_at', "{$table_name}_checked_at_idx");
         });
     }
 

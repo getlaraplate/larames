@@ -46,6 +46,8 @@ return new class extends Migration
             $table->timestamps();
 
             $table->index(['production_order_id', 'sequence'], "{$table_name}_order_sequence_IDX");
+            $table->index(['work_center_id', 'actual_end_at'], "{$table_name}_wc_actual_end_idx");
+            $table->index(['work_center_id', 'planned_start_at'], "{$table_name}_wc_planned_start_idx");
         });
     }
 

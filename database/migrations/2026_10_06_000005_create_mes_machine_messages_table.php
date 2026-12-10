@@ -7,9 +7,9 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 use Modules\Core\Helpers\MigrateUtils;
 use Modules\ERP\Enums\ERPTables;
-use Modules\MES\Enums\MESTables;
 use Modules\MES\Enums\MachineMessageStatus;
 use Modules\MES\Enums\MachineTransport;
+use Modules\MES\Enums\MESTables;
 
 return new class extends Migration
 {
@@ -38,6 +38,8 @@ return new class extends Migration
             $table->index(['source_id', 'received_at'], "{$table_name}_source_received_IDX");
             $table->index(['status', 'received_at'], "{$table_name}_status_received_IDX");
             MigrateUtils::prefixIndex($table, 'company_id');
+
+            $table->index('received_at', "{$table_name}_received_at_idx");
         });
     }
 
