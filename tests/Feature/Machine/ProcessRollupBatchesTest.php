@@ -12,6 +12,7 @@ use Modules\MES\Enums\SampleQuality;
 use Modules\MES\Enums\SignalRole;
 use Modules\MES\Machine\Process\ProcessSample as ProcessSampleData;
 use Modules\MES\Machine\Process\ProcessValueStore;
+use Modules\MES\Machine\Process\RelationalProcessValueStore;
 use Modules\MES\Models\MachineDevice;
 use Modules\MES\Models\MachineSignal;
 use Modules\MES\Models\ProcessAggregate;
@@ -80,7 +81,7 @@ it('claims 500 dirty minutes in committed batches of 50 and rebuilds the same va
         ->and(ProcessAggregate::query()->where('resolution', '1h')->count())->toBe(9);
 });
 
-it('reads the raw samples of a batch once, not once per minute', function (): void {
+it('reads the raw samples of a batch with two statements, not three per minute', function (): void {
     $signal = batchSignal();
     $store = resolve(ProcessValueStore::class);
     $store->write(array_map(static fn (int $minute): ProcessSampleData => batchSample($signal, sprintf('08:%02d:10', $minute), (float) $minute), range(0, 29)));
@@ -94,7 +95,7 @@ it('reads the raw samples of a batch once, not once per minute', function (): vo
 
     $store->rollup();
 
-    expect($reads)->toBe(1);
+    expect($reads)->toBe(2);
 });
 
 it('leaves the minute still open to a later run without losing its samples', function (): void {
@@ -123,3 +124,58 @@ it('leaves the minute still open to a later run without losing its samples', fun
         ->and((float) $minute->last)->toBe(30.0)
         ->and($minute->count)->toBe(2);
 });
+
+it('aggregates multi-sample minutes with bad samples in the database: min, max, avg, last, bad excluded, all-bad minute dropped', function (): void {
+    $signal = batchSignal();
+    $store = resolve(ProcessValueStore::class);
+    $bad = static function (MachineSignal $signal, string $time, float $value): ProcessSampleData {
+        $sample = batchSample($signal, $time, $value);
+
+        return new ProcessSampleData($sample->company_id, $sample->signal_id, $sample->device_id, $sample->work_center_id, null, $sample->ts, $value, SampleQuality::Bad);
+    };
+
+    $store->write([
+        batchSample($signal, '08:00:10', 10), batchSample($signal, '08:00:20', 30), $bad($signal, '08:00:30', 999), batchSample($signal, '08:00:40', 20), $bad($signal, '08:00:50', -999),
+        $bad($signal, '08:01:10', 7), $bad($signal, '08:01:20', 8),
+        batchSample($signal, '08:02:05', 4),
+    ]);
+    $store->rollup();
+
+    $minutes = ProcessAggregate::query()->where('resolution', '1m')->orderBy('bucket_start')->get();
+    expect($minutes)->toHaveCount(2);
+
+    $first = $minutes[0];
+    expect($first->bucket_start->format('H:i:s'))->toBe('08:00:00')
+        ->and((float) $first->min)->toBe(10.0)
+        ->and((float) $first->max)->toBe(30.0)
+        ->and((float) $first->avg)->toBe(20.0)
+        ->and((float) $first->last)->toBe(20.0)
+        ->and($first->count)->toBe(3)
+        ->and($minutes[1]->bucket_start->format('H:i:s'))->toBe('08:02:00')
+        ->and((float) $minutes[1]->last)->toBe(4.0);
+
+    $hour = ProcessAggregate::query()->where('resolution', '1h')->sole();
+    expect($hour->count)->toBe(4)
+        ->and((float) $hour->min)->toBe(4.0)
+        ->and((float) $hour->last)->toBe(4.0);
+});
+
+it('drops the aggregate of a minute that has only bad samples left', function (): void {
+    $signal = batchSignal();
+    $store = resolve(ProcessValueStore::class);
+    $store->write([batchSample($signal, '08:00:10', 10)]);
+    $store->rollup();
+    expect(ProcessAggregate::query()->where('resolution', '1m')->count())->toBe(1);
+
+    DB::table('mes_process_samples')->update(['quality' => SampleQuality::Bad->value]);
+    DB::table('mes_process_dirty_buckets')->insert(['company_id' => $signal->company_id, 'signal_id' => $signal->id, 'bucket_start' => '2026-10-05 08:00:00.000', 'marked_at' => '2026-10-05 12:00:00.000']);
+
+    expect($store->rollup())->toBe(1)
+        ->and(ProcessAggregate::query()->where('resolution', '1m')->count())->toBe(0);
+});
+
+it('places a timestamp in its minute whatever form the driver gives it back in', function (string $timestamp): void {
+    $store = resolve(RelationalProcessValueStore::class);
+
+    expect(new ReflectionMethod($store, 'bucketOf')->invoke($store, $timestamp))->toBe('2026-10-05 08:00:00.000');
+})->with(['2026-10-05 08:00:10', '2026-10-05 08:00:10.000', '2026-10-05 08:00:10.123456', '2026-10-05T08:00:59']);

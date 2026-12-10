@@ -10,6 +10,7 @@ use DateTimeInterface;
 use Illuminate\Database\Connection;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Modules\MES\Enums\MESTables;
 use Modules\MES\Enums\SampleQuality;
 use Modules\MES\Machine\States\MachineTime;
@@ -300,7 +301,9 @@ final class RelationalProcessValueStore implements ProcessValueStore
     }
 
     /**
-     * Rebuilds a set of minutes from their raw samples with one read and one upsert, whatever their number.
+     * Rebuilds a set of minutes from their raw samples. The database aggregates them: one statement (a UNION ALL, one
+     * grouped branch per minute, so no vendor date function is needed) returns the statistics of the good samples,
+     * and one bounded lookup returns the last value of each minute. Nothing but one row per minute reaches PHP.
      *
      * @param  list<array{int, int, string}>  $minutes  company, signal and bucket start of each minute
      * @return int how many minutes were rebuilt (the ones whose raw samples are gone keep their aggregate)
@@ -311,55 +314,113 @@ final class RelationalProcessValueStore implements ProcessValueStore
             return 0;
         }
 
-        $rows = $this->samples()
-            ->select(['id', 'signal_id', 'ts', 'value', 'quality'])
-            ->where(function (Builder $query) use ($minutes): void {
-                foreach ($minutes as [, $signal_id, $bucket]) {
-                    $end = $this->moment($bucket)->addMinute()->format('Y-m-d H:i:s.v');
-                    $query->orWhere(static fn (Builder $minute): Builder => $minute->where('signal_id', $signal_id)->where('ts', '>=', $bucket)->where('ts', '<', $end));
-                }
-            })
-            ->orderBy('ts')
-            ->orderBy('id')
-            ->get();
+        $stats = [];
 
-        $grouped = [];
-
-        foreach ($rows as $row) {
-            $grouped[$row->signal_id . '|' . mb_substr((string) $row->ts, 0, 16)][] = $row;
+        foreach ($this->minuteStatistics($minutes) as $row) {
+            $stats[$row->signal_id . '|' . $this->bucketOf($row->first_ts)] = $row;
         }
 
+        $lasts = $this->lastValues($stats);
         $rebuilt = 0;
         $aggregates = [];
 
         foreach ($minutes as [$company_id, $signal_id, $bucket]) {
-            $samples = $grouped["{$signal_id}|" . mb_substr($bucket, 0, 16)] ?? [];
+            $row = $stats["{$signal_id}|{$bucket}"] ?? null;
 
-            if ($samples === []) {
+            if ($row === null) {
                 continue;
             }
 
             $rebuilt++;
-            $values = [];
+            $good = (int) $this->number($row->good);
 
-            foreach ($samples as $sample) {
-                if (SampleQuality::Bad->value !== (string) $sample->quality) {
-                    $values[] = $this->number($sample->value);
-                }
-            }
-
-            if ($values === []) {
+            if ($good === 0) {
                 $this->aggregateRows()->where('signal_id', $signal_id)->where('resolution', '1m')->where('bucket_start', $bucket)->delete();
 
                 continue;
             }
 
-            $aggregates[] = $this->aggregateRow($company_id, $signal_id, '1m', $bucket, min($values), max($values), array_sum($values) / count($values), $values[array_key_last($values)], count($values));
+            $aggregates[] = $this->aggregateRow($company_id, $signal_id, '1m', $bucket, $this->number($row->min_value), $this->number($row->max_value), $this->number($row->sum_value) / $good, $lasts["{$signal_id}|{$bucket}"] ?? 0.0, $good);
         }
 
         $this->upsertAggregates($aggregates);
 
         return $rebuilt;
+    }
+
+    /**
+     * One row per minute that still has raw samples: all samples seen, the good ones counted, their min, max and sum,
+     * and the instant of the last good one (unique per signal, so it names that sample).
+     *
+     * @param  list<array{int, int, string}>  $minutes
+     * @return Collection<int, object>
+     */
+    private function minuteStatistics(array $minutes): Collection
+    {
+        $query = null;
+
+        foreach ($minutes as [, $signal_id, $bucket]) {
+            $end = $this->moment($bucket)->addMinute()->format('Y-m-d H:i:s.v');
+            $samples = $this->samples();
+            $grammar = $samples->getGrammar();
+            [$value, $quality, $ts] = [$grammar->wrap('value'), $grammar->wrap('quality'), $grammar->wrap('ts')];
+            $good = "CASE WHEN {$quality} <> ? THEN 1 ELSE 0 END";
+            $branch = $samples
+                ->where('signal_id', $signal_id)->where('ts', '>=', $bucket)->where('ts', '<', $end)
+                ->groupBy('signal_id')
+                ->select('signal_id')
+                ->selectRaw(sprintf(
+                    'MIN(%1$s) as first_ts, MAX(CASE WHEN %2$s <> ? THEN %1$s END) as last_ts, SUM(%3$s) as good, MIN(CASE WHEN %2$s <> ? THEN %4$s END) as min_value, MAX(CASE WHEN %2$s <> ? THEN %4$s END) as max_value, SUM(CASE WHEN %2$s <> ? THEN %4$s ELSE 0 END) as sum_value',
+                    $ts,
+                    $quality,
+                    $good,
+                    $value,
+                ), array_fill(0, 5, SampleQuality::Bad->value));
+
+            $query = $query === null ? $branch : $query->unionAll($branch);
+        }
+
+        return $query?->get() ?? new Collection();
+    }
+
+    /**
+     * The value of the last good sample of each minute, one bounded lookup.
+     *
+     * @param  array<string, object>  $stats
+     * @return array<string, float> by signal and minute
+     */
+    private function lastValues(array $stats): array
+    {
+        $wanted = array_filter($stats, static fn (object $row): bool => $row->last_ts !== null);
+
+        if ($wanted === []) {
+            return [];
+        }
+
+        $rows = $this->samples()
+            ->select(['signal_id', 'ts', 'value'])
+            ->where(static function (Builder $query) use ($wanted): void {
+                foreach ($wanted as $row) {
+                    $query->orWhere(static fn (Builder $sample): Builder => $sample->where('signal_id', $row->signal_id)->where('ts', $row->last_ts));
+                }
+            })
+            ->get();
+
+        $lasts = [];
+
+        foreach ($rows as $row) {
+            $lasts[$row->signal_id . '|' . $this->bucketOf($row->ts)] = $this->number($row->value);
+        }
+
+        return $lasts;
+    }
+
+    /**
+     * The minute a timestamp read back from the driver falls in, in the store's own format.
+     */
+    private function bucketOf(mixed $timestamp): string
+    {
+        return $this->moment($timestamp)->startOfMinute()->format('Y-m-d H:i:s.v');
     }
 
     /**

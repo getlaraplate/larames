@@ -133,9 +133,15 @@ final class MachineWatchdog
 
     private function markOnline(MachineDevice $device, CarbonImmutable $seen, MachineStateInterval $offline): void
     {
-        if ($seen->greaterThan($offline->started_at)) {
-            $offline->update(['ended_at' => MachineTime::local($seen)]);
-            $this->states->settle(new MachineStateChange([$offline]), [], (int) $device->work_center_id);
+        if (! $seen->greaterThan($offline->started_at)) {
+            return;
+        }
+
+        // Another writer may have closed the interval since it was read: only the one that closes it settles.
+        $closed = MachineStateInterval::query()->whereKey($offline->id)->whereNull('ended_at')->update(['ended_at' => MachineTime::local($seen)]);
+
+        if ($closed === 1) {
+            $this->states->settle(new MachineStateChange([$offline->refresh()]), [], (int) $device->work_center_id);
         }
     }
 

@@ -388,7 +388,7 @@ the foundation, with no consumer of the machine data yet.
   samples (numeric, not older than the raw retention) to the `ProcessValueStore` bound by
   `mes.machine.process_store`; `RelationalProcessValueStore` writes `mes_process_samples` in batches through
   `IdempotentWriter::insertMany()`, marks minutes in `mes_process_dirty_buckets` (upsert, so a re-mark changes
-  `marked_at`), `rollup()` rebuilds `1m` aggregates from raw and `1h` from the minutes (bad samples excluded,
+  `marked_at`), `rollup()` (marks claimed 50 per transaction; minutes still open or ahead of the clock wait for a later run; `1m` statistics aggregated in the database) rebuilds `1m` aggregates from raw and `1h` from the minutes (bad samples excluded,
   never from pruned raw), `prune()`/`pruneAggregates()` apply the retentions. `mes:machine-rollup` (every
   minute) and `mes:machine-prune-process-values` (daily). `ProcessSummarizer::summarize()` upserts
   `mes_operation_process_summaries` (only with a count not below the stored one) from the unique queued

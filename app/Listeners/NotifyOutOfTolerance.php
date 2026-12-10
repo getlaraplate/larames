@@ -40,8 +40,10 @@ final class NotifyOutOfTolerance implements ShouldQueue
             return;
         }
 
-        // A drifting process measures out of tolerance every few seconds: one notification per signal and characteristic per window.
-        if (! Cache::add("mes:oot:{$event->signal_id}:{$event->characteristic}", 1, config()->integer('mes.quality.out_of_tolerance_notify_seconds'))) {
+        // A drifting process measures out of tolerance every few seconds: one notification per signal and characteristic per window (a window of 0 or less turns the throttle off).
+        $window = config()->integer('mes.quality.out_of_tolerance_notify_seconds');
+
+        if ($window > 0 && ! Cache::add("mes:oot:{$event->signal_id}:{$event->characteristic}", 1, $window)) {
             return;
         }
 

@@ -62,3 +62,13 @@ it('does not take the window when nobody would be notified', function (): void {
 
     Notification::assertSentTimes(OutOfToleranceNotification::class, 1);
 });
+
+it('notifies every time when the window is 0 or less', function (): void {
+    config(['mes.quality.out_of_tolerance_notify_seconds' => 0]);
+    $listener = new NotifyOutOfTolerance();
+
+    $listener->handle(outOfTolerance());
+    $listener->handle(outOfTolerance());
+
+    Notification::assertSentTimes(OutOfToleranceNotification::class, 2);
+});

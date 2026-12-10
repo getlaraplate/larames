@@ -92,7 +92,7 @@ MES_MACHINE_RAW_RETENTION_DAYS=30
 MES_MACHINE_MINUTE_AGGREGATE_RETENTION_DAYS=90
 MES_MACHINE_PROCESS_STORE=database
 
-# Out-of-tolerance notifications: one per signal and characteristic in this window (seconds)
+# Out-of-tolerance notifications: one per signal and characteristic in this window (seconds, 0 = no throttle)
 MES_QUALITY_OUT_OF_TOLERANCE_NOTIFY_SECONDS=600
 
 # MQTT broker of the bridge (`php artisan mes:machine-bridge`), one per installation
@@ -108,7 +108,7 @@ MES_MACHINE_MQTT_TOPIC_PREFIX=laraplate
 The machine variables set the config keys `mes.machine.queue`, `mes.machine.max_samples`,
 `mes.machine.max_body_kb`, `mes.machine.clock_skew_seconds`, `mes.machine.inbox_retention_days`,
 `mes.machine.rate_limit_per_minute`, `mes.machine.config_rate_limit_per_minute` (configuration polls and apply reports of the edge agent, per source and minute), `mes.machine.retry_until_minutes` (how long a machine message job may be released or retried before the queue gives up, 24h by default), `mes.machine.raw_retention_days`, `mes.machine.minute_aggregate_retention_days` and `mes.machine.process_store`; the MQTT ones set `mes.machine.mqtt.host`, `mes.machine.mqtt.port`, `mes.machine.mqtt.username`, `mes.machine.mqtt.password`, `mes.machine.mqtt.tls`, `mes.machine.mqtt.client_id` and `mes.machine.mqtt.topic_prefix`. The machine queue (`mes-machine`) needs its own Horizon supervisor;
-incident notifications go to the roles under `mes.notifications.machine_incident`. `MES_QUALITY_OUT_OF_TOLERANCE_NOTIFY_SECONDS` sets `mes.quality.out_of_tolerance_notify_seconds` (10 minutes by default): a signal that keeps measuring out of tolerance notifies once per characteristic in that window.
+incident notifications go to the roles under `mes.notifications.machine_incident`. `MES_QUALITY_OUT_OF_TOLERANCE_NOTIFY_SECONDS` sets `mes.quality.out_of_tolerance_notify_seconds` (10 minutes by default): a signal that keeps measuring out of tolerance notifies once per characteristic in that window (`0` turns the throttle off: every measurement notifies).
 
 The receiving warehouse for auto-created production orders is resolved per company.
 Set it explicitly through the `mes.production.default_warehouse` config map

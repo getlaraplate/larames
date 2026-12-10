@@ -470,11 +470,12 @@ row only for a batch that holds a duplicate), so the number of queries does not 
 
 **Aggregates.** Each stored sample marks its minute as dirty (`mes_process_dirty_buckets`). `mes:machine-rollup`
 runs every minute (`withoutOverlapping()->onOneServer()`) and rebuilds the marked minutes, 500 at a time and
-batch after batch until none waits or 50 seconds have passed, from the raw samples into `mes_process_aggregates` (resolution `1m`: min, max, average, last value, count), then the hours they
+batch after batch until none waits or 50 seconds have passed (marks are claimed 50 at a time, each batch committed on its own, and the database aggregates the minutes: one statement per batch, whatever the sampling rate), from the raw samples into `mes_process_aggregates` (resolution `1m`: min, max, average, last value, count), then the hours they
 touch (`1h`). A rollup claims its marks (reads and deletes them, in one transaction) before it rebuilds, so a sample stored
 from then on marks its minute again for the next run and one stored before is seen by the rebuild: a late sample
 or a reprocessed message is always absorbed, whatever the clock says, and a failed run puts its marks back. The hour is rebuilt from the minute aggregates (min of mins, max of maxes, counts added, the
 average weighted by the counts, the last value of the last minute), because raw samples are pruned long before.
+The minute still in progress, and any minute ahead of the server clock (a device clock running fast), is not rolled up: its mark stays and a later run rebuilds it once the minute has closed, so nothing is lost, only delayed.
 A minute whose raw samples are gone is never recomputed, so an aggregate is never replaced by an empty one.
 Buckets follow the application timezone (keep it free of daylight saving time, as for the other machine data).
 
