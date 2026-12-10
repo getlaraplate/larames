@@ -11,6 +11,7 @@ use Illuminate\Database\Connection;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Log;
 use Modules\MES\Enums\MESTables;
 use Modules\MES\Enums\SampleQuality;
 use Modules\MES\Machine\States\MachineTime;
@@ -340,7 +341,15 @@ final class RelationalProcessValueStore implements ProcessValueStore
                 continue;
             }
 
-            $aggregates[] = $this->aggregateRow($company_id, $signal_id, '1m', $bucket, $this->number($row->min_value), $this->number($row->max_value), $this->number($row->sum_value) / $good, $lasts["{$signal_id}|{$bucket}"] ?? 0.0, $good);
+            if (! isset($lasts["{$signal_id}|{$bucket}"])) {
+                // Never write an invented last value: the minute is skipped and its existing aggregate stays as it is.
+                Log::warning('Process rollup: the last good sample of a minute could not be read, the minute was not rebuilt.', ['signal_id' => $signal_id, 'bucket_start' => $bucket]);
+                $rebuilt--;
+
+                continue;
+            }
+
+            $aggregates[] = $this->aggregateRow($company_id, $signal_id, '1m', $bucket, $this->number($row->min_value), $this->number($row->max_value), $this->number($row->sum_value) / $good, $lasts["{$signal_id}|{$bucket}"], $good);
         }
 
         $this->upsertAggregates($aggregates);

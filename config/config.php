@@ -109,7 +109,7 @@ return [
     |
     | - out_of_tolerance_notify_seconds: a signal that keeps measuring out of
     |   tolerance notifies once per characteristic in this window, not once
-    |   per measurement. 0 turns the throttle off: every measurement notifies.
+    |   per measurement. 0 or less turns the throttle off: every measurement notifies.
     |
     */
     'quality' => [

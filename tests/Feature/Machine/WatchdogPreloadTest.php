@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -99,4 +100,16 @@ it('closes the Offline interval of only the devices heard again', function (): v
     expect($watchdog->sweep())->toBe(0)
         ->and(MachineStateInterval::query()->where('state', MachineState::Offline->value)->whereNull('ended_at')->pluck('device_id')->all())->toBe([$silent[2]->id])
         ->and(MachineIncident::query()->unresolved()->pluck('device_id')->all())->toBe([$silent[2]->id]);
+});
+
+it('keeps the milliseconds of the instant an Offline interval is closed at', function (): void {
+    $device = fleetOf(1, 1)[0];
+    $watchdog = resolve(MachineWatchdog::class);
+    $watchdog->sweep();
+    $offline = MachineStateInterval::query()->open()->where('device_id', $device->id)->sole();
+
+    $seen = CarbonImmutable::parse('2026-10-05 11:00:00', config()->string('app.timezone'))->addMilliseconds(250)->addSeconds(5);
+    new ReflectionMethod($watchdog, 'markOnline')->invoke($watchdog, $device, $seen, $offline);
+
+    expect(DB::table('mes_machine_state_intervals')->where('id', $offline->id)->value('ended_at'))->toBe('2026-10-05 11:00:05.250');
 });

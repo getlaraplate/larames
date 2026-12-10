@@ -135,7 +135,7 @@ it('aggregates multi-sample minutes with bad samples in the database: min, max, 
     };
 
     $store->write([
-        batchSample($signal, '08:00:10', 10), batchSample($signal, '08:00:20', 30), $bad($signal, '08:00:30', 999), batchSample($signal, '08:00:40', 20), $bad($signal, '08:00:50', -999),
+        batchSample($signal, '08:00:10', 10), batchSample($signal, '08:00:20', 30), $bad($signal, '08:00:30', 999), batchSample($signal, '08:00:40', 11), $bad($signal, '08:00:50', -999),
         $bad($signal, '08:01:10', 7), $bad($signal, '08:01:20', 8),
         batchSample($signal, '08:02:05', 4),
     ]);
@@ -148,8 +148,8 @@ it('aggregates multi-sample minutes with bad samples in the database: min, max, 
     expect($first->bucket_start->format('H:i:s'))->toBe('08:00:00')
         ->and((float) $first->min)->toBe(10.0)
         ->and((float) $first->max)->toBe(30.0)
-        ->and((float) $first->avg)->toBe(20.0)
-        ->and((float) $first->last)->toBe(20.0)
+        ->and((float) $first->avg)->toBe(17.0)
+        ->and((float) $first->last)->toBe(11.0)
         ->and($first->count)->toBe(3)
         ->and($minutes[1]->bucket_start->format('H:i:s'))->toBe('08:02:00')
         ->and((float) $minutes[1]->last)->toBe(4.0);

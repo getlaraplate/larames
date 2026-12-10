@@ -138,7 +138,7 @@ final class MachineWatchdog
         }
 
         // Another writer may have closed the interval since it was read: only the one that closes it settles.
-        $closed = MachineStateInterval::query()->whereKey($offline->id)->whereNull('ended_at')->update(['ended_at' => MachineTime::local($seen)]);
+        $closed = MachineStateInterval::query()->whereKey($offline->id)->whereNull('ended_at')->update(['ended_at' => MachineTime::db($seen)]);
 
         if ($closed === 1) {
             $this->states->settle(new MachineStateChange([$offline->refresh()]), [], (int) $device->work_center_id);
