@@ -21,7 +21,7 @@ uses(RefreshDatabase::class);
  * @param  list<array<string, mixed>>  $overrides
  * @return list<int>
  */
-function bulkCopyRows(string $model, object $template, array $overrides): array
+function oeeQualitySubqueryBulkCopyRows(string $model, object $template, array $overrides): array
 {
     $base = (array) $template;
     unset($base['id'], $base['is_deleted']);
@@ -50,11 +50,11 @@ it('computes the order-based quality of a work center with 3000 historical opera
         $order_overrides[] = ['number' => 'PO-H' . $i];
     }
     $order_ids = array_values(array_filter(
-        bulkCopyRows(ProductionOrder::class, ProductionOrder::query()->withoutGlobalScopes()->toBase()->find($template_order->id), $order_overrides),
+        oeeQualitySubqueryBulkCopyRows(ProductionOrder::class, ProductionOrder::query()->withoutGlobalScopes()->toBase()->find($template_order->id), $order_overrides),
         static fn (int $id): bool => $id !== $template_order->id,
     ));
 
-    bulkCopyRows(
+    oeeQualitySubqueryBulkCopyRows(
         ProductionOrderOperation::class,
         ProductionOrderOperation::query()->withoutGlobalScopes()->toBase()->find($template_operation->id),
         array_map(static fn (int $order_id): array => ['production_order_id' => $order_id, 'work_center_id' => $work_center->id], $order_ids),
