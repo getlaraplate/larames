@@ -114,45 +114,53 @@ final class BackflushMaterialsJob implements ShouldQueue
         $item_id = (int) $line['item_id'];
         $line_id = $line['material_line_id'] ?? null;
 
-        // The reader subtracts every warehouse-pinned hold, this order's own
-        // included. Add this order's own hold for the line back, so the order can
-        // consume the stock it reserved for itself; the ceiling stays
-        // `on hand − other orders' holds`.
-        $available = $reader->availableQuantity($item_id, (int) $order->warehouse_id, (int) $order->company_id);
-        $own_hold = $line_id === null ? 0.0 : (float) $reservations->reservedForLine($order, (int) $line_id);
-        $consumable = $available + $own_hold;
-        $consumed = max(0.0, min($planned, $consumable));
-        $short = $consumed < $planned;
+        /** @var array{planned: float, consumable: float, short: bool}|null $outcome */
+        $outcome = $operation->getConnection()->transaction(function () use ($recorder, $reader, $reservations, $order, $operation, $line, $planned, $item_id, $line_id): ?array {
+            if ($this->alreadyConsumed($operation->id, $item_id)) {
+                return null;
+            }
 
-        MaterialConsumption::query()->create([
-            'production_order_id' => $order->id,
-            'production_order_operation_id' => $operation->id,
-            'item_id' => $item_id,
-            'warehouse_id' => $order->warehouse_id,
-            'quantity_planned' => $planned,
-            'quantity_consumed' => $consumed,
-            'variance' => $consumed - $planned,
-            'uom' => $line['uom'] ?? $order->uom,
-            'is_backflush' => true,
-            'stock_shortage' => $short,
-            'recorded_at' => now(),
-        ]);
+            // The reader subtracts every warehouse-pinned hold, this order's own
+            // included. Add this order's own hold for the line back, so the order can
+            // consume the stock it reserved for itself; the ceiling stays
+            // `on hand − other orders' holds`.
+            $available = $reader->availableQuantity($item_id, (int) $order->warehouse_id, (int) $order->company_id);
+            $own_hold = $line_id === null ? 0.0 : (float) $reservations->reservedForLine($order, (int) $line_id);
+            $consumable = $available + $own_hold;
+            $consumed = max(0.0, min($planned, $consumable));
 
-        $this->recordConsumedStock($recorder, $order, $item_id, $consumed);
+            MaterialConsumption::query()->create([
+                'production_order_id' => $order->id,
+                'production_order_operation_id' => $operation->id,
+                'item_id' => $item_id,
+                'warehouse_id' => $order->warehouse_id,
+                'quantity_planned' => $planned,
+                'quantity_consumed' => $consumed,
+                'variance' => $consumed - $planned,
+                'uom' => $line['uom'] ?? $order->uom,
+                'is_backflush' => true,
+                'stock_shortage' => $consumed < $planned,
+                'recorded_at' => now(),
+            ]);
 
-        if ($line_id !== null) {
-            $reservations->consumeForLine($order, (int) $line_id, Decimal::format((string) $consumed));
-        }
+            $this->recordConsumedStock($recorder, $order, $item_id, $consumed);
 
-        if ($short) {
+            if ($line_id !== null) {
+                $reservations->consumeForLine($order, (int) $line_id, Decimal::format((string) $consumed));
+            }
+
+            return ['planned' => $planned, 'consumable' => $consumable, 'short' => $consumed < $planned];
+        }, 3);
+
+        if ($outcome !== null && $outcome['short']) {
             event(new MaterialShortageDetected(
                 company_id: (int) $order->company_id,
                 item_id: $item_id,
                 warehouse_id: (int) $order->warehouse_id,
                 production_order_id: (int) $order->id,
                 production_order_operation_id: (int) $operation->id,
-                required_quantity: $planned,
-                available_quantity: $consumable,
+                required_quantity: $outcome['planned'],
+                available_quantity: $outcome['consumable'],
                 is_backflush: true,
             ));
         }

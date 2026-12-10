@@ -5,12 +5,15 @@ declare(strict_types=1);
 namespace Modules\MES\Services;
 
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\QueryException;
 use Illuminate\Support\Carbon;
 use Modules\MES\Models\LotLineage;
 use Modules\MES\Models\LotNumber;
+use Modules\MES\Models\LotSequence;
 use Modules\MES\Models\OperationProcessSummary;
 use Modules\MES\Models\ProductionOrder;
 use Modules\MES\Models\ProductionOrderOperation;
+use RuntimeException;
 
 /**
  * Generates lot codes and walks the lot genealogy in both directions.
@@ -30,10 +33,7 @@ final class LotTracingService
         $date = $on_date ?? now();
         $format = (string) config('mes.lots.number_format', '{YEAR}{MONTH}{DAY}-{SEQ}');
 
-        $sequence = LotNumber::query()
-            ->where('company_id', $company_id)
-            ->whereDate('created_at', $date->toDateString())
-            ->count() + 1;
+        $sequence = $this->nextSequenceNumber($company_id, $date->toDateString());
 
         return str_replace(
             ['{YEAR}', '{MONTH}', '{DAY}', '{SEQ}'],
@@ -108,6 +108,65 @@ final class LotTracingService
     public function backwardTrace(int $lot_id): array
     {
         return $this->walk($lot_id, 'child_lot_id', 'parent_lot_id');
+    }
+
+    /**
+     * Increments the (company, day) counter under a row lock; the first use creates the row inside a savepoint, so
+     * a lost creation race is absorbed by the unique key without aborting the surrounding transaction.
+     */
+    private function nextSequenceNumber(int $company_id, string $day): int
+    {
+        return (new LotSequence)->getConnection()->transaction(function () use ($company_id, $day): int {
+            $row = $this->lockedSequence($company_id, $day);
+
+            if (! $row instanceof LotSequence) {
+                try {
+                    (new LotSequence)->getConnection()->transaction(
+                        static function () use ($company_id, $day): void {
+                            LotSequence::query()->create([
+                                'company_id' => $company_id,
+                                'day' => $day,
+                                'last_number' => 0,
+                            ]);
+                        },
+                    );
+                } catch (QueryException $exception) {
+                    throw_unless($this->isUniqueConstraintViolation($exception), $exception);
+                }
+
+                $row = $this->lockedSequence($company_id, $day);
+            }
+
+            throw_unless($row instanceof LotSequence, new RuntimeException('Unable to lock the lot sequence.'));
+
+            $next_number = $row->last_number + 1;
+
+            LotSequence::query()->whereKey($row->id)->update([
+                'last_number' => $next_number,
+                'updated_at' => now(),
+            ]);
+
+            return $next_number;
+        }, 3);
+    }
+
+    private function lockedSequence(int $company_id, string $day): ?LotSequence
+    {
+        return LotSequence::query()
+            ->where('company_id', $company_id)
+            ->where('day', $day)
+            ->lockForUpdate()
+            ->first();
+    }
+
+    private function isUniqueConstraintViolation(QueryException $exception): bool
+    {
+        $sql_state = (string) ($exception->errorInfo[0] ?? '');
+        $message = $exception->getMessage();
+
+        return in_array($sql_state, ['23000', '23505'], true)
+            || str_contains($message, 'UNIQUE constraint failed')
+            || str_contains($message, 'duplicate key value violates unique constraint');
     }
 
     /**
