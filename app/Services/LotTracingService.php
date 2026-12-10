@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\MES\Services;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Carbon;
@@ -136,7 +137,9 @@ final class LotTracingService
                     // A concurrent creation won the unique key: the row is locked below.
                 }
 
-                $existing_id = $this->sequenceId($company_id, $day);
+                // The row exists now, so a locking read takes a record lock, not a gap lock, and sees the winner's
+                // committed row, which a plain select inside a REPEATABLE READ snapshot would not.
+                $existing_id = $this->sequenceId($company_id, $day, locking: true);
             }
 
             $row = $existing_id === null ? null : LotSequence::query()->whereKey($existing_id)->lockForUpdate()->first();
@@ -154,11 +157,12 @@ final class LotTracingService
         }, 3);
     }
 
-    private function sequenceId(int $company_id, string $day): ?int
+    private function sequenceId(int $company_id, string $day, bool $locking = false): ?int
     {
         $id = LotSequence::query()
             ->where('company_id', $company_id)
             ->where('day', $day)
+            ->when($locking, static fn (Builder $query): Builder => $query->lockForUpdate())
             ->value('id');
 
         return is_numeric($id) ? (int) $id : null;
