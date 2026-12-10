@@ -26,12 +26,19 @@ use RuntimeException;
  * The samples of one event (one message of one device) are written together, in one transaction: the rows around
  * them are read once, the deltas worked out in memory, the new rows inserted in one statement and the machine
  * quantities of their operations added to ({@see OperationCountTally::add()}). The transaction first locks the
- * batch's signal rows, as every count writer of a signal does here, so two batches of one signal (an overlapping job
- * once its overlap lock expired, a reprocessing) run one after the other and each reads what the other committed.
- * The insert count is checked as a last guard: fewer rows stored than planned fails the batch, and the retry reads them.
+ * batch's signal rows, so two batches of one signal (an overlapping job once its overlap lock expired, a
+ * reprocessing) run one after the other and each reads what the other committed. Only this recorder takes that lock:
+ * {@see \Modules\MES\Services\MachineCountAssigner::assign()} changes the operation of stored rows without it, which
+ * touches neither deltas nor raw values. The insert count is checked as a last guard: fewer rows stored than planned
+ * fails the batch, and the retry reads them.
  *
- * Quantities are rounded to the four decimals of the count columns before they are stored, compared or added up, so
- * every database holds, and every recount sums, what PostgreSQL and MySQL would store.
+ * The window read binds the batch's signal ids once in an `IN` list and has two `limit 1` arms per signal, so its
+ * size grows with the distinct count signals of one device's message (a handful in practice: good, scrap, total).
+ * Oracle caps an `IN` list at 1000 items, far above that.
+ *
+ * Sample values and quantities are rounded to the four decimals of the count columns before they are compared,
+ * stored or added up, so every database holds, and every recount sums, what PostgreSQL and MySQL would store, and the
+ * order the samples arrive in does not change the rows.
  */
 final class PartsCountRecorder
 {
@@ -86,7 +93,7 @@ final class PartsCountRecorder
             $config = is_array($signal->config) ? $signal->config : [];
             $mode = ($config['mode'] ?? 'cumulative') === 'delta' ? 'delta' : 'cumulative';
             $rollover = isset($config['rollover_max']) && is_numeric($config['rollover_max']) ? (float) $config['rollover_max'] : null;
-            $value = (float) $sample->sample->value;
+            $value = $this->quantity((float) $sample->sample->value);
             $moment = MachineTime::db($sample->sample->ts);
             $timeline = $timelines[$signal->id] ?? new CountTimeline();
             $timelines[$signal->id] = $timeline;
@@ -111,12 +118,12 @@ final class PartsCountRecorder
                 'good' => $column === 'good' ? $delta : 0.0,
                 'scrap' => $column === 'scrap' ? $delta : 0.0,
                 'total' => $column === 'total' ? $delta : 0.0,
-                'raw_value' => $this->quantity($value),
+                'raw_value' => $value,
                 'created_at' => $now,
                 'updated_at' => $now,
             ];
             $this->addDelta($deltas, $sample->production_order_operation_id, $column, $delta);
-            $timeline->put($moment, new CountPoint($this->quantity($value), row: array_key_last($rows)));
+            $timeline->put($moment, new CountPoint($value, row: array_key_last($rows)));
             $next = $timeline->after($moment);
 
             if (! $next instanceof CountPoint || $mode !== 'cumulative') {

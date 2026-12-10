@@ -129,7 +129,7 @@ it('adds each batch in SQL without summing the rows again, and equals a fresh re
     });
 
     $sums = array_filter($queries, static fn (string $sql): bool => str_contains(mb_strtolower($sql), 'sum('));
-    $increments = array_filter($queries, static fn (string $sql): bool => str_contains(str_replace(['"', '`', '[', ']'], '', $sql), 'machine_good_quantity = machine_good_quantity + '));
+    $increments = array_filter($queries, static fn (string $sql): bool => str_contains(mb_strtolower(str_replace(['"', '`', '[', ']'], '', $sql)), 'machine_good_quantity = machine_good_quantity + '));
 
     expect($sums)->toBe([])
         ->and($increments)->toHaveCount(2)
@@ -200,4 +200,35 @@ it('adds fractional pieces as the count columns store them, four decimals, so th
 
     expect(incrementalQuantities($operation))->toBe([0.0004, 0.6668])
         ->and(incrementalQuantities($operation))->toBe(incrementalRecounted($operation));
+});
+
+it('rounds a cumulative fractional sample before comparing it, so no false reset and the same rows in any order', function (): void {
+    $operation = incrementalOperation();
+    $rig = incrementalDevice($operation, [SignalRole::GoodCount->value => ['mode' => 'cumulative']]);
+
+    // 0.00005 is stored as 0.0001; 0.00007 is 0.0001 as well: no piece, not a reset that counts 0.0001 again.
+    incrementalFeed($rig, $operation, ['good_count=0@07:59:00', 'good_count=0.00005@08:00:00', 'good_count=0.00007@08:01:00']);
+
+    expect(Modules\MES\Models\MachineCount::query()->orderBy('ts')->pluck('good')->map(static fn (string $good): float => (float) $good)->all())->toBe([0.0, 0.0001, 0.0])
+        ->and(incrementalQuantities($operation))->toBe([0.0001, 0.0])
+        ->and(incrementalQuantities($operation))->toBe(incrementalRecounted($operation));
+
+    // A late 0.00005 between stored 0 and 0.0002 gives the same rows whether it arrives before or after them.
+    $stored = ['good_count=0@09:00:00', 'good_count=0.0002@09:02:00'];
+    $late = ['good_count=0.00005@09:01:00'];
+    $rows = [];
+
+    foreach ([[$stored, $late], [$late, $stored]] as $batches) {
+        Modules\MES\Models\MachineCount::query()->where('ts', '>=', '2026-10-05 09:00:00')->delete();
+
+        foreach ($batches as $batch) {
+            incrementalFeed($rig, $operation, $batch);
+        }
+
+        $rows[] = Modules\MES\Models\MachineCount::query()->where('ts', '>=', '2026-10-05 09:00:00')->orderBy('ts')->get()
+            ->map(static fn (Modules\MES\Models\MachineCount $row): array => [$row->ts->format('H:i:s'), (float) $row->good, (float) $row->raw_value])->all();
+    }
+
+    expect($rows[1])->toBe($rows[0])
+        ->and($rows[0])->toBe([['09:00:00', 0.0, 0.0], ['09:01:00', 0.0001, 0.0001], ['09:02:00', 0.0001, 0.0002]]);
 });
