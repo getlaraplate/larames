@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\MES\Services;
 
+use Modules\Core\Cache\Labels\CacheLabelInvalidator;
 use Modules\MES\Enums\ProductionOrderOperationStatus;
 use Modules\MES\Events\OperationTargetReached;
 use Modules\MES\Machine\Counts\CountTotals;
@@ -15,28 +16,124 @@ use Modules\MES\Models\ProductionOrderOperation;
  * be recomputed at any time. The first time the good pieces reach the order's planned quantity the
  * operation is stamped and {@see OperationTargetReached} is dispatched; a recount never clears the stamp.
  * Only an operation in progress is announced: late counts of a closed one still update its quantities.
+ *
+ * The recorder adds each batch to the quantities in SQL ({@see self::add()}); {@see self::refresh()} recounts them
+ * from the rows, for what an addition cannot express and to repair them.
  */
 final class OperationCountTally
 {
+    public function __construct(
+        private readonly CacheLabelInvalidator $invalidator,
+    ) {}
+
+    /**
+     * Recounts the machine quantities of the operation from its rows, then announces the target when it is reached.
+     * The operation is locked while its rows are summed: a batch adding to it meanwhile waits, or is waited for and
+     * counted, so a recount never overwrites an addition.
+     */
     public function refresh(int $operation_id): void
     {
-        $operation = ProductionOrderOperation::query()->with('productionOrder')->find($operation_id);
+        $recounted = new ProductionOrderOperation()->getConnection()->transaction(function () use ($operation_id): ?array {
+            $operation = ProductionOrderOperation::query()->with('productionOrder')->lockForUpdate()->find($operation_id);
 
-        if (! $operation instanceof ProductionOrderOperation) {
+            if (! $operation instanceof ProductionOrderOperation) {
+                return null;
+            }
+
+            $good = 0.0;
+            $scrap = 0.0;
+
+            foreach ($this->sumsByDevice($operation_id) as $device) {
+                $effective = CountTotals::effective($device['good'], $device['scrap'], $device['total']);
+                $good += $effective['good'];
+                $scrap += $device['scrap'];
+            }
+
+            $operation->forceFill(['machine_good_quantity' => $good, 'machine_scrap_quantity' => $scrap])->save();
+
+            return ['operation' => $operation, 'good' => $good];
+        });
+
+        if ($recounted !== null) {
+            $this->announceWhenReached($recounted['operation'], $recounted['good']);
+        }
+    }
+
+    /**
+     * Adds to the machine quantities, in SQL, what one batch of one device changed, so concurrent batches of other
+     * devices add up. Call it in the transaction that writes the batch, before its rows are written: it reads what the
+     * device had counted before. The good pieces of a device are the sum of its good counter once that is above
+     * zero ({@see CountTotals}), so an addition is exact only then: an operation the device has not counted a good
+     * piece for yet, or whose good pieces the batch lowers (a late sample), is left to {@see self::refresh()}.
+     *
+     * @param  array<int, array{good: float, scrap: float, total: float}>  $deltas  what the batch changed in the rows of each operation
+     * @return array{added: list<int>, recount: list<int>} the operations added to (announce them after the commit) and
+     *                                                     the ones to recount after the commit
+     */
+    public function add(int $device_id, array $deltas): array
+    {
+        $added = [];
+        $recount = [];
+        // Operations in key order: two batches adding to the same operations lock them in the same order.
+        ksort($deltas);
+
+        foreach ($deltas as $operation_id => $delta) {
+            if ($delta['good'] === 0.0 && $delta['scrap'] === 0.0 && $delta['total'] === 0.0) {
+                continue;
+            }
+
+            if ($delta['good'] < 0.0 || ! $this->hasCountedGood($operation_id, $device_id)) {
+                $recount[] = $operation_id;
+
+                continue;
+            }
+
+            // The good counter already counts: the total no longer decides the good pieces.
+            if ($delta['good'] === 0.0 && $delta['scrap'] === 0.0) {
+                continue;
+            }
+
+            $updated = ProductionOrderOperation::query()
+                ->whereKey($operation_id)
+                ->incrementEach(['machine_good_quantity' => $delta['good'], 'machine_scrap_quantity' => $delta['scrap']]);
+
+            if ($updated === 0) {
+                continue;
+            }
+
+            // The update fires no model event: the cached reads of the operation go as a save would make them go.
+            $this->invalidator->flushRecord(new ProductionOrderOperation()->newFromBuilder(['id' => $operation_id]));
+            $added[] = $operation_id;
+        }
+
+        return ['added' => $added, 'recount' => $recount];
+    }
+
+    /**
+     * Announces the target of the operations {@see self::add()} added to, once their batch is committed.
+     *
+     * @param  list<int>  $operation_ids
+     */
+    public function announce(array $operation_ids): void
+    {
+        if ($operation_ids === []) {
             return;
         }
 
-        $good = 0.0;
-        $scrap = 0.0;
+        $operations = ProductionOrderOperation::query()
+            ->with('productionOrder')
+            ->whereKey($operation_ids)
+            ->whereNull('target_reached_at')
+            ->where('status', ProductionOrderOperationStatus::InProgress->value)
+            ->get();
 
-        foreach ($this->sumsByDevice($operation_id) as $device) {
-            $effective = CountTotals::effective($device['good'], $device['scrap'], $device['total']);
-            $good += $effective['good'];
-            $scrap += $device['scrap'];
+        foreach ($operations as $operation) {
+            $this->announceWhenReached($operation, (float) $operation->machine_good_quantity);
         }
+    }
 
-        $operation->forceFill(['machine_good_quantity' => $good, 'machine_scrap_quantity' => $scrap])->save();
-
+    private function announceWhenReached(ProductionOrderOperation $operation, float $good): void
+    {
         $order = $operation->productionOrder;
         $planned = $order === null ? 0.0 : (float) $order->quantity_planned;
 
@@ -57,6 +154,19 @@ final class OperationCountTally
                 OperationTargetReached::dispatch((int) $order->company_id, $operation->production_order_id, $operation->id, $operation->work_center_id, $good, $planned);
             }
         });
+    }
+
+    /**
+     * Whether the device has counted a good piece for the operation: deltas are never negative, so one row above zero is enough.
+     */
+    private function hasCountedGood(int $operation_id, int $device_id): bool
+    {
+        return MachineCount::query()
+            ->withoutGlobalScopes()
+            ->where('production_order_operation_id', $operation_id)
+            ->where('device_id', $device_id)
+            ->where('good', '>', 0)
+            ->exists();
     }
 
     /**

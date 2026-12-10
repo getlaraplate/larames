@@ -30,9 +30,19 @@ final class OperationAttributor
     private ?array $prepared = null;
 
     /**
+     * The orders looked up by number, the ones that do not exist included.
+     *
      * @var array<string, ?ProductionOrder>
      */
     private array $orders = [];
+
+    /**
+     * The answers to an explicit operation reference, by company, order reference and operation reference; a
+     * reference that resolves to nothing included, so the samples of a message ask once.
+     *
+     * @var array<string, ?int>
+     */
+    private array $referenced_operations = [];
 
     /**
      * Loads, in one query, the operations that may attribute the samples of a message, so that
@@ -94,11 +104,7 @@ final class OperationAttributor
 
     private function explicit(ResolvedSignal $target, CarbonImmutable $ts, ?string $order_ref, ?string $operation_ref): ?int
     {
-        $order = $order_ref === null ? null : ($this->orders[$target->company_id . '|' . $order_ref] ??= ProductionOrder::query()
-            ->withoutGlobalScopes()
-            ->where('company_id', $target->company_id)
-            ->where('number', $order_ref)
-            ->first());
+        $order = $order_ref === null ? null : $this->order($target->company_id, $order_ref);
 
         if ($order_ref !== null && ! $order instanceof ProductionOrder) {
             return null;
@@ -108,6 +114,35 @@ final class OperationAttributor
             return $this->singleActive($target, $ts, $order?->id);
         }
 
+        $key = $target->company_id . '|' . $order_ref . '|' . $operation_ref;
+
+        if (! array_key_exists($key, $this->referenced_operations)) {
+            $this->referenced_operations[$key] = $this->referenced($target->company_id, $order, $operation_ref);
+        }
+
+        return $this->referenced_operations[$key];
+    }
+
+    private function order(int $company_id, string $order_ref): ?ProductionOrder
+    {
+        $key = $company_id . '|' . $order_ref;
+
+        if (! array_key_exists($key, $this->orders)) {
+            $this->orders[$key] = ProductionOrder::query()
+                ->withoutGlobalScopes()
+                ->where('company_id', $company_id)
+                ->where('number', $order_ref)
+                ->first();
+        }
+
+        return $this->orders[$key];
+    }
+
+    /**
+     * The operation an explicit reference names, when it is the company's and, with an order reference, of that order.
+     */
+    private function referenced(int $company_id, ?ProductionOrder $order, string $operation_ref): ?int
+    {
         if (! ctype_digit($operation_ref)) {
             return null;
         }
@@ -115,7 +150,7 @@ final class OperationAttributor
         $operation = ProductionOrderOperation::query()
             ->withoutGlobalScopes()
             ->whereKey((int) $operation_ref)
-            ->whereHas('productionOrder', static fn (Builder $orders): Builder => $orders->withoutGlobalScopes()->where('company_id', $target->company_id))
+            ->whereHas('productionOrder', static fn (Builder $orders): Builder => $orders->withoutGlobalScopes()->where('company_id', $company_id))
             ->first();
 
         if (! $operation instanceof ProductionOrderOperation || ($order instanceof ProductionOrder && $operation->production_order_id !== $order->id)) {

@@ -13,6 +13,7 @@ use Modules\MES\Models\MachineStateInterval;
 /**
  * Keeps the state history and the downtimes derived from it. Runs inside the processing job, on the
  * samples of one message in time order; it writes only what is new, so running it again changes nothing.
+ * The intervals of one message are written in one transaction; the downtimes are settled after it.
  */
 final class MachineStateRecorder
 {
@@ -23,27 +24,36 @@ final class MachineStateRecorder
 
     public function handle(MachineStateObserved $event): void
     {
-        $change = new MachineStateChange();
-        $tagged = [];
-
-        foreach ($event->samples as $sample) {
-            if ($sample->state !== null) {
-                $change = $change->merge($this->intervals->observe($sample->device, $sample->state, $sample->sample->ts));
-            }
+        if ($event->samples === []) {
+            return;
         }
 
-        // Alarms after every state of the message, so one that shares the timestamp of a state change lands in the new interval.
-        foreach ($event->samples as $sample) {
-            if ($sample->alarm_code !== null) {
-                $interval = $this->intervals->tagAlarm($sample->device, $sample->alarm_code, $sample->sample->ts);
+        // One transaction for the batch: each state still locks the device, the lock is held until the batch is stored.
+        $recorded = $event->samples[0]->device->getConnection()->transaction(function () use ($event): array {
+            $change = new MachineStateChange();
+            $tagged = [];
 
-                if ($interval instanceof MachineStateInterval) {
-                    $tagged[] = $interval;
+            foreach ($event->samples as $sample) {
+                if ($sample->state !== null) {
+                    $change = $change->merge($this->intervals->observe($sample->device, $sample->state, $sample->sample->ts));
                 }
             }
-        }
 
-        $this->settle($change, $tagged, $event->work_center_id);
+            // Alarms after every state of the message, so one that shares the timestamp of a state change lands in the new interval.
+            foreach ($event->samples as $sample) {
+                if ($sample->alarm_code !== null) {
+                    $interval = $this->intervals->tagAlarm($sample->device, $sample->alarm_code, $sample->sample->ts);
+
+                    if ($interval instanceof MachineStateInterval) {
+                        $tagged[] = $interval;
+                    }
+                }
+            }
+
+            return [$change, $tagged];
+        });
+
+        $this->settle($recorded[0], $recorded[1], $event->work_center_id);
     }
 
     /**

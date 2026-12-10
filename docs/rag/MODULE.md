@@ -357,8 +357,15 @@ the foundation, with no consumer of the machine data yet.
 - **Counts (step 4).** `PartsCountRecorder` (listener of `PartsCounted`) writes `mes_machine_counts` rows
   (`MachineCount`, delta in the column of the signal's role, `raw_value`, unique `(signal_id, ts)`) through
   `IdempotentWriter`, with `CounterDelta::between()` (cumulative/delta mode, rollover, reset) and recomputes the
-  row after a late insert. `OperationCountTally::refresh()` sums rows into `machine_good_quantity` and
-  `machine_scrap_quantity` and fires `OperationTargetReached` once (`target_reached_at`).
+  row after a late insert. One transaction per event (one message of one device): one window query reads the
+  rows of the batch's signals inside its time span plus the last before and first after it per signal
+  (`CountTimeline`, `CountPoint`), deltas are worked out in memory, new rows go in one `insertMany()`, a row that
+  appears meanwhile fails the batch for a retry. `OperationCountTally::add()` (inside that transaction, before
+  the insert) adds the batch's good and scrap deltas with an SQL `incrementEach()` when the device has already
+  counted a good piece for the operation and the batch does not lower it; otherwise, and for samples already
+  stored (reprocessing, retry), `OperationCountTally::refresh()` recounts after the commit, holding the operation
+  row lock while it sums. `announce()` then fires `OperationTargetReached` once (`target_reached_at`).
+  `OperationAttributor` memoizes explicit order and operation references per message, misses included.
   `ProductionOrderOperationService::complete()` prefills `declared_*`; `OperationQuantityDeclarer::declare()`
   is the audited writer (`mes_operation_quantity_audits`); `MachineCountAssigner::assign()` attributes
   unattributed counts by time range. `OeeCalculatorService::performance()` and `quality()` use the counts when
@@ -367,8 +374,12 @@ the foundation, with no consumer of the machine data yet.
 - **Probe measurements (step 5).** `ProbeMeasurementRecorder` (listener of `ProbeMeasured`) takes a sample to the
   check of its operation whose plan holds the signal's characteristic (`QualityCheckService::record()`, then
   `isComplete()` and `resolve()` when pending), or to `mes_machine_unattributed_measurements`
-  (`UnattributedMeasurement`); an out-of-limit value dispatches `OutOfToleranceMeasured` once. Idempotency by an
-  existence check under `lockForUpdate` on the signal row (no unique index on measurements).
+  (`UnattributedMeasurement`); an out-of-limit value dispatches `OutOfToleranceMeasured` once, after the commit.
+  Idempotency by an existence check under `lockForUpdate` on the signal rows (no unique index on measurements).
+  One transaction per event: signals locked, stored moments, characteristics and checks read once; waiting
+  measurements go in one insert (cache table label flushed explicitly), then their check is looked for once more
+  per operation and plan; a measurement a check takes is still recorded and resolved sample by sample.
+  `MachineStateRecorder` writes the intervals of one event in one transaction and settles downtimes after it.
   `QualityCheckPlanner::createCheck()` calls `UnattributedMeasurementAttacher::attachFor()`;
   `UnattributedMeasurementAssigner::assign()` is the manual path (Filament "Unattributed measurements").
   `QualityCheckService::execute()` = `record()` + `resolve()`. User guide: `docs/MACHINE_CONNECTIVITY.md`.
