@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -54,7 +55,7 @@ function fleetOf(int $devices, int $silent): array
 function sweepQueries(Closure $callback): array
 {
     $queries = [];
-    DB::listen(static function ($query) use (&$queries): void {
+    DB::listen(static function (QueryExecuted $query) use (&$queries): void {
         $queries[] = $query->sql;
     });
     $callback();

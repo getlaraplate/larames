@@ -111,15 +111,17 @@ final class LotTracingService
     }
 
     /**
-     * Increments the (company, day) counter under a row lock; the first use creates the row inside a savepoint, so
-     * a lost creation race is absorbed by the unique key without aborting the surrounding transaction.
+     * Increments the (company, day) counter under a row lock. The row is read with a plain select first and locked by
+     * its primary key: locking a lookup that may match nothing takes a gap lock on InnoDB, and two first lots of the
+     * day deadlock. The first use creates the row inside a savepoint, so a lost creation race is absorbed by the
+     * unique key without aborting the surrounding transaction.
      */
     private function nextSequenceNumber(int $company_id, string $day): int
     {
         return (new LotSequence)->getConnection()->transaction(function () use ($company_id, $day): int {
-            $row = $this->lockedSequence($company_id, $day);
+            $existing_id = $this->sequenceId($company_id, $day);
 
-            if (! $row instanceof LotSequence) {
+            if ($existing_id === null) {
                 try {
                     (new LotSequence)->getConnection()->transaction(
                         static function () use ($company_id, $day): void {
@@ -134,8 +136,10 @@ final class LotTracingService
                     // A concurrent creation won the unique key: the row is locked below.
                 }
 
-                $row = $this->lockedSequence($company_id, $day);
+                $existing_id = $this->sequenceId($company_id, $day);
             }
+
+            $row = $existing_id === null ? null : LotSequence::query()->whereKey($existing_id)->lockForUpdate()->first();
 
             throw_unless($row instanceof LotSequence, new RuntimeException('Unable to lock the lot sequence.'));
 
@@ -150,13 +154,14 @@ final class LotTracingService
         }, 3);
     }
 
-    private function lockedSequence(int $company_id, string $day): ?LotSequence
+    private function sequenceId(int $company_id, string $day): ?int
     {
-        return LotSequence::query()
+        $id = LotSequence::query()
             ->where('company_id', $company_id)
             ->where('day', $day)
-            ->lockForUpdate()
-            ->first();
+            ->value('id');
+
+        return is_numeric($id) ? (int) $id : null;
     }
 
     /**

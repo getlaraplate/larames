@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Database\Events\TransactionBeginning;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
@@ -87,7 +88,7 @@ it('reads the raw samples of a batch with two statements, not three per minute',
     $store->write(array_map(static fn (int $minute): ProcessSampleData => batchSample($signal, sprintf('08:%02d:10', $minute), (float) $minute), range(0, 29)));
 
     $reads = 0;
-    DB::listen(static function ($query) use (&$reads): void {
+    DB::listen(static function (QueryExecuted $query) use (&$reads): void {
         if (str_starts_with($query->sql, 'select') && str_contains($query->sql, 'mes_process_samples')) {
             $reads++;
         }

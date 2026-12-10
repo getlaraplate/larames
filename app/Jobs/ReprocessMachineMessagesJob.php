@@ -39,13 +39,16 @@ final class ReprocessMachineMessagesJob implements ShouldBeUniqueUntilProcessing
 
     public const int CHUNK_SIZE = 500;
 
-    public const int TIME_BUDGET_SECONDS = 60;
+    public const int TIME_BUDGET_SECONDS = 50;
 
     public int $tries = 0;
 
     public int $maxExceptions = 3;
 
-    public int $timeout = 100;
+    /**
+     * Below the 90 s `retry_after` of the database queue, so a run is never picked up again while it still runs.
+     */
+    public int $timeout = 85;
 
     /**
      * Seconds the per-range unique lock outlives a crashed worker.

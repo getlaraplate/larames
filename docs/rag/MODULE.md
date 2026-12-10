@@ -292,7 +292,7 @@ the foundation, with no consumer of the machine data yet.
 - **Tables.** Configuration tables (`mes_machine_sources/profiles/devices/signals`) extend Core's model with
   soft delete; pipeline tables (`mes_machine_messages`, `mes_unmapped_signals`, `mes_machine_incidents`) are
   plain Eloquent models. Messages are `MassPrunable` (processed ones past `inbox_retention_days`).
-- **Operations.** `MachineMessageReprocessor` (per message, per source range), `MachineWatchdog` and
+- **Operations.** `MachineMessageReprocessor` (per message, per source range; a range reprocess is queued as `ReprocessMachineMessagesJob`, chunked by keyset, continued by follow-up runs and deduplicated per source and range, so a repeated request while one is queued or running queues nothing and shows "already running"), `MachineWatchdog` and
   `mes:machine-watchdog` (every minute: `device_silent` incidents), `MachineIncidentRecorder` and the
   `NotifyMachineIncident` listener (`mes.notifications.machine_incident`), `MachineProfileService` (apply,
   import, export; `MachineSignal::rulesForRole()` validates a signal's config by role),

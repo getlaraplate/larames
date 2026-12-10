@@ -589,22 +589,19 @@ update the source. **Agent reports** is read-only: version, outcome, errors and 
 
 ## Operations
 
-- Queue: `mes.machine.queue` (default `mes-machine`) on the `mes.queue.connection` connection. Give it its
-  own Horizon supervisor so machine traffic never delays other work, for example in `config/horizon.php`:
-
-```php
-'supervisor-mes-machine' => [
-    'connection' => 'redis',
-    'queue' => ['mes-machine'],
-    'balance' => 'auto',
-    'maxProcesses' => 4,
-],
-```
+- Queue: `mes.machine.queue` (default `mes-machine`) on the `mes.queue.connection` connection. Horizon's
+  `supervisor-mes` serves it together with the `mes` queue (`'queue' => ['mes', 'mes-machine']` in
+  `config/horizon.php`); no separate supervisor is needed. With `MES_QUEUE_CONNECTION=database`, run
+  `queue:work database --queue=mes,mes-machine` outside Horizon.
 
 - Retention: processed raw messages older than `mes.machine.inbox_retention_days` are pruned daily
   (`model:prune`); failed ones are kept.
-- Reprocessing: per message, or for a range of a source, from the backoffice. A reprocess never inflates
-  the unmapped signal counters.
+- Reprocessing: per message, or for a range of a source, from the backoffice. A range reprocess is queued, not run
+  in the request: `ReprocessMachineMessagesJob` reads the range in chunks (keyset on `(received_at, id)`, oldest first),
+  puts each message back to pending and queues one reprocess job per message, continuing in a follow-up run when a run
+  reaches its chunk or time budget. It is deduplicated per source and range: asking again while a run is queued or
+  running queues nothing and the backoffice answers "already running". A reprocess never inflates the unmapped
+  signal counters.
 - Permissions: the CRUD permissions of the machine tables, plus the domain actions `reprocess` (messages),
   `reprocess_range` (sources), `apply_profile` (devices) and `export`
   (profiles).

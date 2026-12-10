@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\MES\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Modules\MES\Enums\MESTables;
 use Override;
 
 /**
@@ -23,7 +24,7 @@ final class LotSequence extends Model
      * @var string
      */
     #[Override]
-    protected $table = 'mes_lot_sequences';
+    protected $table = MESTables::LotSequences->value;
 
     /**
      * @var list<string>

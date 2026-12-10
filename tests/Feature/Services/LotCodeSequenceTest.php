@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -104,4 +105,66 @@ it('counts a manual code as one lot and skips lots without a creation date', fun
 
     expect($sequence->last_number)->toBe(1)
         ->and(Carbon::parse((string) $sequence->day)->toDateString())->toBe('2026-12-10');
+});
+
+/**
+ * The selects the service runs on the sequence table while it allocates one code.
+ *
+ * @return list<string>
+ */
+function lotSequenceSelects(Closure $allocation): array
+{
+    $selects = [];
+
+    DB::listen(static function (QueryExecuted $query) use (&$selects): void {
+        if (str_starts_with(mb_strtolower($query->sql), 'select') && str_contains($query->sql, MESTables::LotSequences->value)) {
+            $selects[] = $query->sql;
+        }
+    });
+
+    $allocation();
+
+    return $selects;
+}
+
+it('locks an existing sequence row by its primary key, never by a lookup that may match nothing', function (): void {
+    $company = MesTestHelpers::makeCompany();
+    $day = Carbon::parse('2026-12-10');
+    $service = resolve(LotTracingService::class);
+    $service->generateLotCode($company->id, $day);
+
+    $selects = lotSequenceSelects(static fn (): string => $service->generateLotCode($company->id, $day));
+
+    expect($selects)->toHaveCount(2)
+        ->and($selects[0])->toContain('company_id')
+        ->and($selects[1])->toContain('"id" = ?')
+        ->and($selects[1])->not->toContain('company_id');
+});
+
+it('absorbs a lost creation race on the first lot of the day and still counts from one', function (): void {
+    $company = MesTestHelpers::makeCompany();
+    $day = Carbon::parse('2026-12-10');
+    $raced = false;
+
+    DB::listen(static function (QueryExecuted $query) use (&$raced, $company, $day): void {
+        if ($raced || ! str_starts_with(mb_strtolower($query->sql), 'select') || ! str_contains($query->sql, MESTables::LotSequences->value)) {
+            return;
+        }
+
+        // Another request creates the row right after this lookup found nothing.
+        $raced = true;
+        DB::table(MESTables::LotSequences->value)->insert([
+            'company_id' => $company->id,
+            'day' => $day->toDateString(),
+            'last_number' => 0,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+    });
+
+    $code = resolve(LotTracingService::class)->generateLotCode($company->id, $day);
+
+    expect($raced)->toBeTrue()
+        ->and(LotSequence::query()->where('company_id', $company->id)->sole()->last_number)->toBe(1)
+        ->and($code)->toEndWith('0001');
 });
