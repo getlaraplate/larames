@@ -87,7 +87,7 @@ it('reprocesses a range of messages from the source page', function (): void {
         ->callAction('reprocess_range', ['from' => '2026-10-05 00:00:00', 'to' => '2026-10-05 23:59:59'])
         ->assertNotified();
 
-    Illuminate\Support\Facades\Queue::assertPushed(Modules\MES\Jobs\ProcessMachineMessageJob::class, 1);
+    Illuminate\Support\Facades\Queue::assertPushed(Modules\MES\Jobs\ReprocessMachineMessagesJob::class, 1);
 });
 
 it('applies a profile to a device from its page', function (): void {

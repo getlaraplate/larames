@@ -10,6 +10,7 @@ use Modules\MES\Enums\MachineMessageStatus;
 use Modules\MES\Enums\SignalRole;
 use Modules\MES\Events\ProcessValuesSampled;
 use Modules\MES\Jobs\ProcessMachineMessageJob;
+use Modules\MES\Jobs\ReprocessMachineMessagesJob;
 use Modules\MES\Machine\MachineMessageReprocessor;
 use Modules\MES\Models\MachineDevice;
 use Modules\MES\Models\MachineMessage;
@@ -45,6 +46,8 @@ it('reprocesses a range of one source, oldest first', function (): void {
     $count = resolve(MachineMessageReprocessor::class)->reprocessRange($source, Carbon::parse('2026-10-05 00:00:00'), Carbon::parse('2026-10-05 23:59:59'));
 
     expect($count)->toBe(2);
+    Queue::assertPushed(ReprocessMachineMessagesJob::class);
+    (new ReprocessMachineMessagesJob($source->id, '2026-10-05 00:00:00', '2026-10-05 23:59:59'))->handle();
     $order = [];
     Queue::assertPushed(ProcessMachineMessageJob::class, static function (ProcessMachineMessageJob $job) use (&$order): bool {
         $order[] = $job->machine_message_id;
