@@ -171,9 +171,8 @@ final class OeeCalculatorService
         }
 
         $order_ids = ProductionOrderOperation::query()
-            ->where('work_center_id', $work_center_id)
-            ->pluck('production_order_id')
-            ->unique();
+            ->select('production_order_id')
+            ->where('work_center_id', $work_center_id);
 
         $checks = QualityCheck::query()
             ->whereIn('production_order_id', $order_ids)
