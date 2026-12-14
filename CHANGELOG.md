@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.5.2] - 2026-12-14
+
+### 🚜 Refactor
+
+- *(mes)* Fold the time window indexes into the create migrations
+
 ## [1.5.1] - 2026-12-10
 
 ### 🐛 Bug Fixes
