@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\MachineDevices\Tables;
+namespace Laraplate\MES\Filament\Resources\MachineDevices\Tables;
 
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Collection;
-use Modules\Core\Filament\Utils\HasTable;
+use Laraplate\Core\Filament\Utils\HasTable;
 
 final class MachineDevicesTable
 {

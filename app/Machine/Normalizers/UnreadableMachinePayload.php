@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\Normalizers;
+namespace Laraplate\MES\Machine\Normalizers;
 
 use RuntimeException;
 

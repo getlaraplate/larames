@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\States;
+namespace Laraplate\MES\Machine\States;
 
-use Modules\MES\Models\MachineStateInterval;
+use Laraplate\MES\Models\MachineStateInterval;
 
 /**
  * What recording a state did to the history of a device: the intervals it created or changed, and the

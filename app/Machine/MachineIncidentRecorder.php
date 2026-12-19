@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine;
+namespace Laraplate\MES\Machine;
 
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\MES\Enums\MachineIncidentType;
-use Modules\MES\Events\MachineIncidentRecorded;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineIncident;
-use Modules\MES\Models\MachineSource;
+use Laraplate\MES\Enums\MachineIncidentType;
+use Laraplate\MES\Events\MachineIncidentRecorded;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineIncident;
+use Laraplate\MES\Models\MachineSource;
 
 /**
  * Opens, deduplicates and closes machine incidents.

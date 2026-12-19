@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Models;
+namespace Laraplate\MES\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Modules\MES\Enums\MESTables;
+use Laraplate\MES\Enums\MESTables;
 use Override;
 
 /**

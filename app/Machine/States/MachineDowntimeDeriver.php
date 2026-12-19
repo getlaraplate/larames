@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\States;
+namespace Laraplate\MES\Machine\States;
 
-use Modules\MES\Enums\DowntimeCause;
-use Modules\MES\Enums\DowntimeSource;
-use Modules\MES\Events\DowntimeDiscarded;
-use Modules\MES\Models\Downtime;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineStateInterval;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Services\DowntimeService;
+use Laraplate\MES\Enums\DowntimeCause;
+use Laraplate\MES\Enums\DowntimeSource;
+use Laraplate\MES\Events\DowntimeDiscarded;
+use Laraplate\MES\Models\Downtime;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineStateInterval;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Services\DowntimeService;
 
 /**
  * Turns the state history into downtimes. A stop is a downtime when its state is one of the work

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Modules\MES\Enums\MESTables;
-use Modules\MES\Machine\Mqtt\MachineMessageSubscriber;
-use Modules\MES\Machine\Mqtt\MqttConnectionSettings;
+use Laraplate\MES\Enums\MESTables;
+use Laraplate\MES\Machine\Mqtt\MachineMessageSubscriber;
+use Laraplate\MES\Machine\Mqtt\MqttConnectionSettings;
 
 it('ships the MQTT defaults', function (): void {
     expect(config()->string('mes.machine.mqtt.host'))->toBe('127.0.0.1')

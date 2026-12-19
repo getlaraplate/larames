@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
-use Modules\Core\Models\Role;
-use Modules\MES\Events\MaterialShortageDetected;
-use Modules\MES\Listeners\NotifyMaterialShortage;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Notifications\MaterialShortageNotification;
-use Modules\MES\Services\MaterialConsumptionService;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\Core\Models\Role;
+use Laraplate\MES\Events\MaterialShortageDetected;
+use Laraplate\MES\Listeners\NotifyMaterialShortage;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Notifications\MaterialShortageNotification;
+use Laraplate\MES\Services\MaterialConsumptionService;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 

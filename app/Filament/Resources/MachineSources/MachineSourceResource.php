@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\MachineSources;
+namespace Laraplate\MES\Filament\Resources\MachineSources;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -10,15 +10,15 @@ use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\MES\Filament\Resources\MachineSources\Pages\CreateMachineSource;
-use Modules\MES\Filament\Resources\MachineSources\Pages\EditMachineSource;
-use Modules\MES\Filament\Resources\MachineSources\Pages\ListMachineSources;
-use Modules\MES\Filament\Resources\MachineSources\RelationManagers\AgentConfigReportsRelationManager;
-use Modules\MES\Filament\Resources\MachineSources\RelationManagers\AgentConfigsRelationManager;
-use Modules\MES\Filament\Resources\MachineSources\Schemas\MachineSourceForm;
-use Modules\MES\Filament\Resources\MachineSources\Tables\MachineSourcesTable;
-use Modules\MES\Models\MachineSource;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\MES\Filament\Resources\MachineSources\Pages\CreateMachineSource;
+use Laraplate\MES\Filament\Resources\MachineSources\Pages\EditMachineSource;
+use Laraplate\MES\Filament\Resources\MachineSources\Pages\ListMachineSources;
+use Laraplate\MES\Filament\Resources\MachineSources\RelationManagers\AgentConfigReportsRelationManager;
+use Laraplate\MES\Filament\Resources\MachineSources\RelationManagers\AgentConfigsRelationManager;
+use Laraplate\MES\Filament\Resources\MachineSources\Schemas\MachineSourceForm;
+use Laraplate\MES\Filament\Resources\MachineSources\Tables\MachineSourcesTable;
+use Laraplate\MES\Models\MachineSource;
 use Override;
 use UnitEnum;
 

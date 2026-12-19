@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Tests\Support;
+namespace Laraplate\MES\Tests\Support;
 
-use Modules\MES\Machine\Mqtt\MqttMessage;
-use Modules\MES\Machine\Mqtt\MqttMessageHandler;
+use Laraplate\MES\Machine\Mqtt\MqttMessage;
+use Laraplate\MES\Machine\Mqtt\MqttMessageHandler;
 use PDOException;
 use RuntimeException;
 

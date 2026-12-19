@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Database\Factories;
+namespace Laraplate\MES\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Modules\MES\Database\Factories\Concerns\UsesDefaultCompany;
-use Modules\MES\Enums\MachineAgentConfigOutcome;
-use Modules\MES\Models\MachineAgentConfigReport;
-use Modules\MES\Models\MachineSource;
+use Laraplate\MES\Database\Factories\Concerns\UsesDefaultCompany;
+use Laraplate\MES\Enums\MachineAgentConfigOutcome;
+use Laraplate\MES\Models\MachineAgentConfigReport;
+use Laraplate\MES\Models\MachineSource;
 use Override;
 
 /**

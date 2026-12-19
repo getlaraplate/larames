@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\QualityPlans\Pages;
+namespace Laraplate\MES\Filament\Resources\QualityPlans\Pages;
 
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
-use Modules\MES\Filament\Resources\QualityPlans\QualityPlanResource;
+use Laraplate\MES\Filament\Resources\QualityPlans\QualityPlanResource;
 use Override;
 
 final class ListQualityPlans extends ListRecords

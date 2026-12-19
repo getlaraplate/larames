@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\Normalizers;
+namespace Laraplate\MES\Machine\Normalizers;
 
 use InvalidArgumentException;
-use Modules\MES\Models\MachineSource;
+use Laraplate\MES\Models\MachineSource;
 
 /**
  * The normalisers a source can name. New ones register here without touching the pipeline.

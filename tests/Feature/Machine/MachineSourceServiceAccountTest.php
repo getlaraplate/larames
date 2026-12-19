@@ -7,14 +7,14 @@ use Filament\Forms\Components\Select;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Models\User;
+use Laraplate\MES\Filament\Resources\MachineSources\Pages\CreateMachineSource;
+use Laraplate\MES\Filament\Resources\MachineSources\Pages\EditMachineSource;
+use Laraplate\MES\Machine\MachineSourceResolver;
+use Laraplate\MES\Models\MachineSource;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 use Livewire\Livewire;
-use Modules\Core\Models\Role;
-use Modules\Core\Models\User;
-use Modules\MES\Filament\Resources\MachineSources\Pages\CreateMachineSource;
-use Modules\MES\Filament\Resources\MachineSources\Pages\EditMachineSource;
-use Modules\MES\Machine\MachineSourceResolver;
-use Modules\MES\Models\MachineSource;
-use Modules\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 

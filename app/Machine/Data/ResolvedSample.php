@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\Data;
+namespace Laraplate\MES\Machine\Data;
 
-use Modules\MES\Enums\MachineState;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineSignal;
+use Laraplate\MES\Enums\MachineState;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineSignal;
 
 /**
  * A sample matched to its configured signal and, when possible, to the operation it belongs to.

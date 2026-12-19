@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\MachineDevices\RelationManagers;
+namespace Laraplate\MES\Filament\Resources\MachineDevices\RelationManagers;
 
 use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
@@ -14,9 +14,9 @@ use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
-use Modules\MES\Enums\SignalRole;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\QualityPlanCharacteristic;
+use Laraplate\MES\Enums\SignalRole;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\QualityPlanCharacteristic;
 use Override;
 
 /**

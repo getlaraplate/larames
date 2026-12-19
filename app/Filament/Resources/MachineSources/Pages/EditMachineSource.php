@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\MachineSources\Pages;
+namespace Laraplate\MES\Filament\Resources\MachineSources\Pages;
 
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
@@ -11,11 +11,11 @@ use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Carbon;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\MES\Filament\Concerns\ChecksMesPolicy;
-use Modules\MES\Filament\Resources\MachineSources\MachineSourceResource;
-use Modules\MES\Machine\MachineMessageReprocessor;
-use Modules\MES\Models\MachineSource;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\MES\Filament\Concerns\ChecksMesPolicy;
+use Laraplate\MES\Filament\Resources\MachineSources\MachineSourceResource;
+use Laraplate\MES\Machine\MachineMessageReprocessor;
+use Laraplate\MES\Models\MachineSource;
 use Override;
 
 final class EditMachineSource extends EditRecord

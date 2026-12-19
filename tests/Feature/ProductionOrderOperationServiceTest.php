@@ -3,11 +3,11 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\MES\Enums\ProductionOrderOperationStatus;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\ProductionOrderOperation;
-use Modules\MES\Services\ProductionOrderOperationService;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Enums\ProductionOrderOperationStatus;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Services\ProductionOrderOperationService;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 
@@ -17,7 +17,7 @@ uses(RefreshDatabase::class);
 function orderWithSnapshotOperation(int $setup = 10, float $cycle = 2, float $quantity = 5): ProductionOrder
 {
     $company = MesTestHelpers::makeCompany();
-    $work_center = Modules\MES\Models\WorkCenter::factory()->create(['company_id' => $company->id]);
+    $work_center = Laraplate\MES\Models\WorkCenter::factory()->create(['company_id' => $company->id]);
 
     return ProductionOrder::factory()->create([
         'company_id' => $company->id,

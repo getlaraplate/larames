@@ -12,7 +12,7 @@
     ],
     "priority": 30,
     "providers": [
-        "Modules\\MES\\Providers\\MESServiceProvider"
+        "Laraplate\\MES\\Providers\\MESServiceProvider"
     ],
     "aliases": {},
     "files": [],

@@ -3,10 +3,10 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\ERP\Services\Inventory\StockMovementService;
-use Modules\MES\Data\StockMovementData;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Services\ErpStockMovementRecorder;
+use Laraplate\ERP\Services\Inventory\StockMovementService;
+use Laraplate\MES\Data\StockMovementData;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Services\ErpStockMovementRecorder;
 
 uses(RefreshDatabase::class);
 

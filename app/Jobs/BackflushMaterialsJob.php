@@ -2,23 +2,23 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Jobs;
+namespace Laraplate\MES\Jobs;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
-use Modules\ERP\Support\Decimal;
-use Modules\MES\Contracts\StockMovementRecorder;
-use Modules\MES\Contracts\StockReader;
-use Modules\MES\Data\StockMovementData;
-use Modules\MES\Enums\ConsumptionMethod;
-use Modules\MES\Enums\MESTables;
-use Modules\MES\Events\MaterialShortageDetected;
-use Modules\MES\Models\MaterialConsumption;
-use Modules\MES\Models\ProductionOrderOperation;
-use Modules\MES\Services\ComponentReservationService;
+use Laraplate\ERP\Support\Decimal;
+use Laraplate\MES\Contracts\StockMovementRecorder;
+use Laraplate\MES\Contracts\StockReader;
+use Laraplate\MES\Data\StockMovementData;
+use Laraplate\MES\Enums\ConsumptionMethod;
+use Laraplate\MES\Enums\MESTables;
+use Laraplate\MES\Events\MaterialShortageDetected;
+use Laraplate\MES\Models\MaterialConsumption;
+use Laraplate\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Services\ComponentReservationService;
 
 /**
  * Backflushes the components tied to a completed operation.
@@ -29,7 +29,7 @@ use Modules\MES\Services\ComponentReservationService;
  * D5). The job is idempotent per (operation, item): a unique constraint and a
  * pre-check prevent double consumption on retry.
  *
- * @phpstan-import-type BomSnapshotLine from \Modules\MES\Models\ProductionOrder
+ * @phpstan-import-type BomSnapshotLine from \Laraplate\MES\Models\ProductionOrder
  */
 final class BackflushMaterialsJob implements ShouldQueue
 {
@@ -101,7 +101,7 @@ final class BackflushMaterialsJob implements ShouldQueue
         StockMovementRecorder $recorder,
         StockReader $reader,
         ComponentReservationService $reservations,
-        \Modules\MES\Models\ProductionOrder $order,
+        \Laraplate\MES\Models\ProductionOrder $order,
         ProductionOrderOperation $operation,
         array $line,
         float $basis,
@@ -168,7 +168,7 @@ final class BackflushMaterialsJob implements ShouldQueue
      */
     private function recordConsumedStock(
         StockMovementRecorder $recorder,
-        \Modules\MES\Models\ProductionOrder $order,
+        \Laraplate\MES\Models\ProductionOrder $order,
         int $item_id,
         float $consumed,
     ): void {

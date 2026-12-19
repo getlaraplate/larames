@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Services;
+namespace Laraplate\MES\Services;
 
 use DomainException;
-use Modules\MES\Models\OperationQuantityAudit;
-use Modules\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Models\OperationQuantityAudit;
+use Laraplate\MES\Models\ProductionOrderOperation;
 
 /**
  * The one place that corrects the declared quantities of an operation: every change leaves an audit row

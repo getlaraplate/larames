@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Console;
+namespace Laraplate\MES\Console;
 
 use Illuminate\Console\Command;
-use Modules\MES\Machine\Mqtt\MachineBridge;
-use Modules\MES\Machine\Mqtt\MqttConnectionSettings;
+use Laraplate\MES\Machine\Mqtt\MachineBridge;
+use Laraplate\MES\Machine\Mqtt\MqttConnectionSettings;
 use Override;
 
 /**
@@ -19,7 +19,7 @@ final class MachineBridgeCommand extends Command
     protected $signature = 'mes:machine-bridge';
 
     #[Override]
-    protected $description = 'Subscribe to the MQTT broker and feed the machine message inbox <fg=magenta>(✨ Modules\MES)</fg=magenta>';
+    protected $description = 'Subscribe to the MQTT broker and feed the machine message inbox <fg=magenta>(✨ Laraplate\MES)</fg=magenta>';
 
     public function handle(MachineBridge $bridge): int
     {

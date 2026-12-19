@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\Sparkplug;
+namespace Laraplate\MES\Machine\Sparkplug;
 
 use Carbon\CarbonImmutable;
-use Modules\MES\Models\MachineSource;
-use Modules\MES\Models\SparkplugAlias;
+use Laraplate\MES\Models\MachineSource;
+use Laraplate\MES\Models\SparkplugAlias;
 
 /**
  * The alias-to-name maps that Sparkplug B births declare and later data messages rely on. Nothing is

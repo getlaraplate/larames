@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Notifications;
+namespace Laraplate\MES\Notifications;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
-use Modules\MES\Events\OutOfToleranceMeasured;
+use Laraplate\MES\Events\OutOfToleranceMeasured;
 
 /**
  * Tells the quality people that a probe measured a value outside the limits of its characteristic.

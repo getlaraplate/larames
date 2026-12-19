@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\Counts;
+namespace Laraplate\MES\Machine\Counts;
 
 /**
  * What one device counted, reduced to good and total pieces. A device that sends a total counter has its

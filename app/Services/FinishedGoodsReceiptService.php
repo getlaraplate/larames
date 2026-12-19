@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Services;
+namespace Laraplate\MES\Services;
 
-use Modules\MES\Contracts\ProductionCostReader;
-use Modules\MES\Contracts\StockMovementRecorder;
-use Modules\MES\Data\StockMovementData;
-use Modules\MES\Enums\MESTables;
-use Modules\MES\Models\ProductionOrder;
+use Laraplate\MES\Contracts\ProductionCostReader;
+use Laraplate\MES\Contracts\StockMovementRecorder;
+use Laraplate\MES\Data\StockMovementData;
+use Laraplate\MES\Enums\MESTables;
+use Laraplate\MES\Models\ProductionOrder;
 
 /**
  * Receives the finished goods of a completed production order into the order's

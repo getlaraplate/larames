@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
-use Modules\MES\Enums\SignalRole;
-use Modules\MES\Machine\MachineProfileService;
-use Modules\MES\Machine\SignalResolver;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineProfile;
-use Modules\MES\Models\MachineSignal;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Enums\SignalRole;
+use Laraplate\MES\Machine\MachineProfileService;
+use Laraplate\MES\Machine\SignalResolver;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineProfile;
+use Laraplate\MES\Models\MachineSignal;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 

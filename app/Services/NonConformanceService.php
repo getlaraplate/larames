@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Services;
+namespace Laraplate\MES\Services;
 
 use DomainException;
-use Modules\MES\Enums\NonConformanceDisposition;
-use Modules\MES\Enums\NonConformanceStatus;
-use Modules\MES\Models\NonConformance;
+use Laraplate\MES\Enums\NonConformanceDisposition;
+use Laraplate\MES\Enums\NonConformanceStatus;
+use Laraplate\MES\Models\NonConformance;
 
 /**
  * Drives the non-conformance lifecycle, creating a rework production order when

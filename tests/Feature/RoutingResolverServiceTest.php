@@ -3,10 +3,10 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\MES\Models\Routing;
-use Modules\MES\Models\RoutingOperation;
-use Modules\MES\Services\RoutingResolverService;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Models\Routing;
+use Laraplate\MES\Models\RoutingOperation;
+use Laraplate\MES\Services\RoutingResolverService;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 
@@ -69,7 +69,7 @@ it('ignores inactive routings', function (): void {
 it('orders routing operations by sequence', function (): void {
     $company = MesTestHelpers::makeCompany();
     $item = MesTestHelpers::makeItem($company->id);
-    $work_center = Modules\MES\Models\WorkCenter::factory()->create(['company_id' => $company->id]);
+    $work_center = Laraplate\MES\Models\WorkCenter::factory()->create(['company_id' => $company->id]);
 
     $routing = Routing::factory()->create([
         'company_id' => $company->id,
@@ -99,7 +99,7 @@ it('orders routing operations by sequence', function (): void {
 it('rejects duplicate sequence within the same routing', function (): void {
     $company = MesTestHelpers::makeCompany();
     $item = MesTestHelpers::makeItem($company->id);
-    $work_center = Modules\MES\Models\WorkCenter::factory()->create(['company_id' => $company->id]);
+    $work_center = Laraplate\MES\Models\WorkCenter::factory()->create(['company_id' => $company->id]);
 
     $routing = Routing::factory()->create([
         'company_id' => $company->id,

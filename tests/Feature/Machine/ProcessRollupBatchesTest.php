@@ -9,15 +9,15 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
-use Modules\MES\Enums\SampleQuality;
-use Modules\MES\Enums\SignalRole;
-use Modules\MES\Machine\Process\ProcessSample as ProcessSampleData;
-use Modules\MES\Machine\Process\ProcessValueStore;
-use Modules\MES\Machine\Process\RelationalProcessValueStore;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineSignal;
-use Modules\MES\Models\ProcessAggregate;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Enums\SampleQuality;
+use Laraplate\MES\Enums\SignalRole;
+use Laraplate\MES\Machine\Process\ProcessSample as ProcessSampleData;
+use Laraplate\MES\Machine\Process\ProcessValueStore;
+use Laraplate\MES\Machine\Process\RelationalProcessValueStore;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineSignal;
+use Laraplate\MES\Models\ProcessAggregate;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 

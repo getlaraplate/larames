@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\States;
+namespace Laraplate\MES\Machine\States;
 
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;

@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\UnattributedMeasurements;
+namespace Laraplate\MES\Filament\Resources\UnattributedMeasurements;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
 use Filament\Panel;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\MES\Filament\Resources\UnattributedMeasurements\Pages\ListUnattributedMeasurements;
-use Modules\MES\Filament\Resources\UnattributedMeasurements\Tables\UnattributedMeasurementsTable;
-use Modules\MES\Models\UnattributedMeasurement;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\MES\Filament\Resources\UnattributedMeasurements\Pages\ListUnattributedMeasurements;
+use Laraplate\MES\Filament\Resources\UnattributedMeasurements\Tables\UnattributedMeasurementsTable;
+use Laraplate\MES\Models\UnattributedMeasurement;
 use Override;
 use UnitEnum;
 

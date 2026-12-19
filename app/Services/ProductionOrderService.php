@@ -2,26 +2,26 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Services;
+namespace Laraplate\MES\Services;
 
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use DateTimeInterface;
 use DomainException;
-use Modules\ERP\Casts\DocumentType;
-use Modules\ERP\Casts\TracingType;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Services\Accounting\DocumentNumberAllocator;
-use Modules\MES\Enums\ProductionOrderOperationStatus;
-use Modules\MES\Enums\ProductionOrderStatus;
-use Modules\MES\Events\ProductionOrderCancelled;
-use Modules\MES\Events\ProductionOrderCompleted;
-use Modules\MES\Events\ProductionOrderReleased;
-use Modules\MES\Models\Bom;
-use Modules\MES\Models\BomLine;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\Routing;
-use Modules\MES\Models\RoutingOperation;
+use Laraplate\ERP\Casts\DocumentType;
+use Laraplate\ERP\Casts\TracingType;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Services\Accounting\DocumentNumberAllocator;
+use Laraplate\MES\Enums\ProductionOrderOperationStatus;
+use Laraplate\MES\Enums\ProductionOrderStatus;
+use Laraplate\MES\Events\ProductionOrderCancelled;
+use Laraplate\MES\Events\ProductionOrderCompleted;
+use Laraplate\MES\Events\ProductionOrderReleased;
+use Laraplate\MES\Models\Bom;
+use Laraplate\MES\Models\BomLine;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\Routing;
+use Laraplate\MES\Models\RoutingOperation;
 
 /**
  * Orchestrates the production order lifecycle: allocation of the document
@@ -29,8 +29,8 @@ use Modules\MES\Models\RoutingOperation;
  * the draft -> released -> completed / cancelled state transitions. Releasing
  * also plans the generated operations on their work center calendars.
  *
- * @phpstan-import-type BomSnapshotLine from \Modules\MES\Models\ProductionOrder
- * @phpstan-import-type RoutingSnapshotOperation from \Modules\MES\Models\ProductionOrder
+ * @phpstan-import-type BomSnapshotLine from \Laraplate\MES\Models\ProductionOrder
+ * @phpstan-import-type RoutingSnapshotOperation from \Laraplate\MES\Models\ProductionOrder
  */
 final class ProductionOrderService
 {

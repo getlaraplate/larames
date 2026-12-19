@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Models;
+namespace Laraplate\MES\Models;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Modules\Core\Contracts\IsPartOfParent;
-use Modules\Core\Contracts\IVersionedModel;
-use Modules\Core\Models\Concerns\HasPrefixedTableName;
-use Modules\Core\Models\Concerns\HasValidations;
-use Modules\Core\Models\Concerns\HasVersions;
-use Modules\MES\Database\Factories\RoutingOperationFactory;
-use Modules\MES\Enums\MESTables;
+use Laraplate\Core\Contracts\IsPartOfParent;
+use Laraplate\Core\Contracts\IVersionedModel;
+use Laraplate\Core\Models\Concerns\HasPrefixedTableName;
+use Laraplate\Core\Models\Concerns\HasValidations;
+use Laraplate\Core\Models\Concerns\HasVersions;
+use Laraplate\MES\Database\Factories\RoutingOperationFactory;
+use Laraplate\MES\Enums\MESTables;
 use Override;
 
 /**

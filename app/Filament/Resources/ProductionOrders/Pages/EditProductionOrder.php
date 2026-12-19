@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\ProductionOrders\Pages;
+namespace Laraplate\MES\Filament\Resources\ProductionOrders\Pages;
 
 use Closure;
 use DomainException;
@@ -11,13 +11,13 @@ use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 use Filament\Support\Icons\Heroicon;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\Core\Models\User;
-use Modules\MES\Filament\Resources\ProductionOrders\ProductionOrderResource;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\ProductionOrderOperation;
-use Modules\MES\Policies\MesModelPolicy;
-use Modules\MES\Services\ProductionOrderService;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\Core\Models\User;
+use Laraplate\MES\Filament\Resources\ProductionOrders\ProductionOrderResource;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Policies\MesModelPolicy;
+use Laraplate\MES\Services\ProductionOrderService;
 use Override;
 
 final class EditProductionOrder extends EditRecord

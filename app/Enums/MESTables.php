@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Enums;
+namespace Laraplate\MES\Enums;
 
-use Modules\Core\Enums\Concerns\HasModuleTablesUtils;
+use Laraplate\Core\Enums\Concerns\HasModuleTablesUtils;
 
 enum MESTables: string
 {

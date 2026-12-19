@@ -3,24 +3,24 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\MES\Enums\ConsumptionMethod;
-use Modules\MES\Enums\DowntimeCause;
-use Modules\MES\Enums\ProductionOrderOperationStatus;
-use Modules\MES\Enums\ProductionOrderStatus;
-use Modules\MES\Models\Bom;
-use Modules\MES\Models\BomLine;
-use Modules\MES\Models\Downtime;
-use Modules\MES\Models\LotNumber;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\Routing;
-use Modules\MES\Models\RoutingOperation;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Services\CapacityService;
-use Modules\MES\Services\LotTracingService;
-use Modules\MES\Services\OeeCalculatorService;
-use Modules\MES\Services\ProductionOrderOperationService;
-use Modules\MES\Services\ProductionOrderService;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Enums\ConsumptionMethod;
+use Laraplate\MES\Enums\DowntimeCause;
+use Laraplate\MES\Enums\ProductionOrderOperationStatus;
+use Laraplate\MES\Enums\ProductionOrderStatus;
+use Laraplate\MES\Models\Bom;
+use Laraplate\MES\Models\BomLine;
+use Laraplate\MES\Models\Downtime;
+use Laraplate\MES\Models\LotNumber;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\Routing;
+use Laraplate\MES\Models\RoutingOperation;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Services\CapacityService;
+use Laraplate\MES\Services\LotTracingService;
+use Laraplate\MES\Services\OeeCalculatorService;
+use Laraplate\MES\Services\ProductionOrderOperationService;
+use Laraplate\MES\Services\ProductionOrderService;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 /*
  * Invariants of the production order domain, each checked over several inputs:

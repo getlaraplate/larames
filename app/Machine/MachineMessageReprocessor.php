@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine;
+namespace Laraplate\MES\Machine;
 
 use Carbon\CarbonInterface;
-use Modules\MES\Enums\MachineMessageStatus;
-use Modules\MES\Jobs\ProcessMachineMessageJob;
-use Modules\MES\Jobs\ReprocessMachineMessagesJob;
-use Modules\MES\Models\MachineMessage;
-use Modules\MES\Models\MachineSource;
+use Laraplate\MES\Enums\MachineMessageStatus;
+use Laraplate\MES\Jobs\ProcessMachineMessageJob;
+use Laraplate\MES\Jobs\ReprocessMachineMessagesJob;
+use Laraplate\MES\Models\MachineMessage;
+use Laraplate\MES\Models\MachineSource;
 
 /**
  * Runs stored messages through the pipeline again, typically after a mapping fix.

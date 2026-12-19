@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\Data;
+namespace Laraplate\MES\Machine\Data;
 
 /**
  * The operation a sample belongs to, and why.

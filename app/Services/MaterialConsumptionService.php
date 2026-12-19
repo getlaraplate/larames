@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Services;
+namespace Laraplate\MES\Services;
 
-use Modules\MES\Contracts\StockMovementRecorder;
-use Modules\MES\Contracts\StockReader;
-use Modules\MES\Data\StockMovementData;
-use Modules\MES\Enums\MESTables;
-use Modules\MES\Events\MaterialShortageDetected;
-use Modules\MES\Models\MaterialConsumption;
-use Modules\MES\Models\ProductionOrder;
+use Laraplate\MES\Contracts\StockMovementRecorder;
+use Laraplate\MES\Contracts\StockReader;
+use Laraplate\MES\Data\StockMovementData;
+use Laraplate\MES\Enums\MESTables;
+use Laraplate\MES\Events\MaterialShortageDetected;
+use Laraplate\MES\Models\MaterialConsumption;
+use Laraplate\MES\Models\ProductionOrder;
 
 /**
  * Records operator-driven (manual) material consumption against a production

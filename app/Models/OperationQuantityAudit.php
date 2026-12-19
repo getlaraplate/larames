@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Models;
+namespace Laraplate\MES\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Modules\Core\Contracts\IsPartOfParent;
+use Laraplate\Core\Contracts\IsPartOfParent;
 use Override;
 
 /**

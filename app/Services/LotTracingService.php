@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Services;
+namespace Laraplate\MES\Services;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Carbon;
-use Modules\MES\Models\LotLineage;
-use Modules\MES\Models\LotNumber;
-use Modules\MES\Models\LotSequence;
-use Modules\MES\Models\OperationProcessSummary;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Models\LotLineage;
+use Laraplate\MES\Models\LotNumber;
+use Laraplate\MES\Models\LotSequence;
+use Laraplate\MES\Models\OperationProcessSummary;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\ProductionOrderOperation;
 use RuntimeException;
 
 /**

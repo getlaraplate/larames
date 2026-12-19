@@ -7,11 +7,11 @@ use function Pest\Laravel\travel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Notification;
-use Modules\Core\Models\Role;
-use Modules\MES\Events\OutOfToleranceMeasured;
-use Modules\MES\Listeners\NotifyOutOfTolerance;
-use Modules\MES\Notifications\OutOfToleranceNotification;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\Core\Models\Role;
+use Laraplate\MES\Events\OutOfToleranceMeasured;
+use Laraplate\MES\Listeners\NotifyOutOfTolerance;
+use Laraplate\MES\Notifications\OutOfToleranceNotification;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 

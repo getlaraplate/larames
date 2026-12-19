@@ -5,15 +5,15 @@ declare(strict_types=1);
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Queue;
-use Modules\MES\Console\MaterializeKpisCommand;
-use Modules\MES\Data\WorkCenterKpis;
-use Modules\MES\Enums\DowntimeCause;
-use Modules\MES\Jobs\MaterializeWorkCenterKpisJob;
-use Modules\MES\Models\Downtime;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Services\WorkCenterKpiMaterializer;
-use Modules\MES\Services\WorkCenterKpiStore;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Console\MaterializeKpisCommand;
+use Laraplate\MES\Data\WorkCenterKpis;
+use Laraplate\MES\Enums\DowntimeCause;
+use Laraplate\MES\Jobs\MaterializeWorkCenterKpisJob;
+use Laraplate\MES\Models\Downtime;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Services\WorkCenterKpiMaterializer;
+use Laraplate\MES\Services\WorkCenterKpiStore;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 
@@ -94,8 +94,8 @@ it('dispatches one job per active work center from the command', function (): vo
 it('stores the incomplete-data flag and does not read a figure cached under the old key', function (): void {
     $company = MesTestHelpers::makeCompany();
     $work_center = WorkCenter::factory()->create(['company_id' => $company->id]);
-    $device = Modules\MES\Models\MachineDevice::factory()->create(['work_center_id' => $work_center->id, 'company_id' => $company->id]);
-    Modules\MES\Models\MachineStateInterval::factory()->create(['company_id' => $company->id, 'device_id' => $device->id, 'work_center_id' => $work_center->id, 'state' => 'offline', 'started_at' => now()->startOfDay()->addHour(), 'ended_at' => now()->startOfDay()->addHours(2)]);
+    $device = Laraplate\MES\Models\MachineDevice::factory()->create(['work_center_id' => $work_center->id, 'company_id' => $company->id]);
+    Laraplate\MES\Models\MachineStateInterval::factory()->create(['company_id' => $company->id, 'device_id' => $device->id, 'work_center_id' => $work_center->id, 'state' => 'offline', 'started_at' => now()->startOfDay()->addHour(), 'ended_at' => now()->startOfDay()->addHours(2)]);
     Cache::put(sprintf('mes:kpi:%d:%s', $work_center->id, now()->toDateString()), 'stale', 60);
     Cache::put(sprintf('mes:kpi:v2:%d:%s', $work_center->id, now()->toDateString()), 'stale', 60);
 

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Modules\Core\Tests\Stubs\Database\Db2PretendConnection;
+use Laraplate\Core\Tests\Stubs\Database\Db2PretendConnection;
 
 it('sets the active configuration of a source to null when it is deleted, on both Db2 variants', function (string $driver): void {
     $sql = Db2PretendConnection::capture(static function (): void {

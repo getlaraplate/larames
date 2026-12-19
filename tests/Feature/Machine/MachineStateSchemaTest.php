@@ -5,14 +5,14 @@ declare(strict_types=1);
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
-use Modules\MES\Enums\DowntimeCause;
-use Modules\MES\Enums\DowntimeSource;
-use Modules\MES\Enums\MachineState;
-use Modules\MES\Models\Downtime;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineStateInterval;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Enums\DowntimeCause;
+use Laraplate\MES\Enums\DowntimeSource;
+use Laraplate\MES\Enums\MachineState;
+use Laraplate\MES\Models\Downtime;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineStateInterval;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 

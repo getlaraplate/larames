@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Jobs;
+namespace Laraplate\MES\Jobs;
 
 use DateTimeInterface;
 use Illuminate\Bus\Queueable;
@@ -12,14 +12,14 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\Middleware\WithoutOverlapping;
 use Illuminate\Queue\SerializesModels;
-use Modules\MES\Enums\MachineIncidentType;
-use Modules\MES\Enums\MachineMessageStatus;
-use Modules\MES\Machine\MachineIncidentRecorder;
-use Modules\MES\Machine\MachineMessageProcessor;
-use Modules\MES\Machine\Normalizers\NormalizerRegistry;
-use Modules\MES\Machine\Normalizers\UnreadableMachinePayload;
-use Modules\MES\Models\MachineMessage;
-use Modules\MES\Models\MachineSource;
+use Laraplate\MES\Enums\MachineIncidentType;
+use Laraplate\MES\Enums\MachineMessageStatus;
+use Laraplate\MES\Machine\MachineIncidentRecorder;
+use Laraplate\MES\Machine\MachineMessageProcessor;
+use Laraplate\MES\Machine\Normalizers\NormalizerRegistry;
+use Laraplate\MES\Machine\Normalizers\UnreadableMachinePayload;
+use Laraplate\MES\Models\MachineMessage;
+use Laraplate\MES\Models\MachineSource;
 use Throwable;
 
 /**

@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine;
+namespace Laraplate\MES\Machine;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\MES\Machine\Data\Attribution;
-use Modules\MES\Machine\Data\NormalizedSample;
-use Modules\MES\Machine\Data\ResolvedSignal;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Machine\Data\Attribution;
+use Laraplate\MES\Machine\Data\NormalizedSample;
+use Laraplate\MES\Machine\Data\ResolvedSignal;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\ProductionOrderOperation;
 
 /**
  * Decides which production order operation a sample belongs to, by the sample time and never by

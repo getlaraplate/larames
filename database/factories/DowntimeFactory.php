@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Database\Factories;
+namespace Laraplate\MES\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Modules\MES\Enums\DowntimeCause;
-use Modules\MES\Models\Downtime;
-use Modules\MES\Models\WorkCenter;
+use Laraplate\MES\Enums\DowntimeCause;
+use Laraplate\MES\Models\Downtime;
+use Laraplate\MES\Models\WorkCenter;
 use Override;
 
 /**

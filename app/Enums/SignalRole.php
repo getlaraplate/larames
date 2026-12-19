@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Enums;
+namespace Laraplate\MES\Enums;
 
 enum SignalRole: string
 {

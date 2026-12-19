@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Services;
+namespace Laraplate\MES\Services;
 
 use DateTimeInterface;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
-use Modules\MES\Machine\States\MachineTime;
-use Modules\MES\Models\MachineCount;
-use Modules\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Machine\States\MachineTime;
+use Laraplate\MES\Models\MachineCount;
+use Laraplate\MES\Models\ProductionOrderOperation;
 
 /**
  * Gives an operation the counts its work center reported with nobody to attribute them to, by time range.

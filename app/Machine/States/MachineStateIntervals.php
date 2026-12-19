@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\States;
+namespace Laraplate\MES\Machine\States;
 
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\MES\Enums\MachineState;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineStateInterval;
+use Laraplate\MES\Enums\MachineState;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineStateInterval;
 
 /**
  * The state history of a device. Recording a state at a moment is idempotent: the same state at the same

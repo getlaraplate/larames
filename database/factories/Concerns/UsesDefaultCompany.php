@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Database\Factories\Concerns;
+namespace Laraplate\MES\Database\Factories\Concerns;
 
 use Illuminate\Support\Str;
-use Modules\ERP\Models\Company;
+use Laraplate\ERP\Models\Company;
 
 trait UsesDefaultCompany
 {

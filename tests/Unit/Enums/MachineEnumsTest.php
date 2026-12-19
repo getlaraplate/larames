@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-use Modules\MES\Enums\MachineIncidentType;
-use Modules\MES\Enums\MachineMessageStatus;
-use Modules\MES\Enums\MachineState;
-use Modules\MES\Enums\MachineTransport;
-use Modules\MES\Enums\SampleQuality;
-use Modules\MES\Enums\SignalRole;
+use Laraplate\MES\Enums\MachineIncidentType;
+use Laraplate\MES\Enums\MachineMessageStatus;
+use Laraplate\MES\Enums\MachineState;
+use Laraplate\MES\Enums\MachineTransport;
+use Laraplate\MES\Enums\SampleQuality;
+use Laraplate\MES\Enums\SignalRole;
 
 it('defines the machine value sets', function (string $enum, array $values): void {
     expect($enum::values())->toBe($values)

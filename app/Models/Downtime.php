@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Models;
+namespace Laraplate\MES\Models;
 
 use Closure;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -11,12 +11,12 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Modules\ERP\Models\Company;
-use Modules\MES\Database\Factories\DowntimeFactory;
-use Modules\MES\Enums\DowntimeCause;
 use Illuminate\Validation\ValidationException;
-use Modules\MES\Enums\DowntimeSource;
-use Modules\MES\Machine\MachineConnectivity;
+use Laraplate\ERP\Models\Company;
+use Laraplate\MES\Database\Factories\DowntimeFactory;
+use Laraplate\MES\Enums\DowntimeCause;
+use Laraplate\MES\Enums\DowntimeSource;
+use Laraplate\MES\Machine\MachineConnectivity;
 use Override;
 
 /**

@@ -3,14 +3,14 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\MES\Enums\DowntimeCause;
-use Modules\MES\Models\Downtime;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\ProductionOrderOperation;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Services\CapacityService;
-use Modules\MES\Services\DowntimeService;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Enums\DowntimeCause;
+use Laraplate\MES\Models\Downtime;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Services\CapacityService;
+use Laraplate\MES\Services\DowntimeService;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use Modules\MES\Machine\Mqtt\MqttConnectionLost;
-use Modules\MES\Machine\Mqtt\MqttConnectionSettings;
-use Modules\MES\Machine\Mqtt\MqttMessage;
-use Modules\MES\Machine\Mqtt\PhpMqttSubscriber;
+use Laraplate\MES\Machine\Mqtt\MqttConnectionLost;
+use Laraplate\MES\Machine\Mqtt\MqttConnectionSettings;
+use Laraplate\MES\Machine\Mqtt\MqttMessage;
+use Laraplate\MES\Machine\Mqtt\PhpMqttSubscriber;
 use PhpMqtt\Client\MqttClient;
 
 function brokerSettings(int $port = 1, ?string $password = 'p4ssw0rd-secret', bool $tls = false): MqttConnectionSettings

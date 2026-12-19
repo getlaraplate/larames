@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\MachineSources\Pages;
+namespace Laraplate\MES\Filament\Resources\MachineSources\Pages;
 
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
-use Modules\MES\Filament\Resources\MachineSources\MachineSourceResource;
+use Laraplate\MES\Filament\Resources\MachineSources\MachineSourceResource;
 use Override;
 
 final class ListMachineSources extends ListRecords

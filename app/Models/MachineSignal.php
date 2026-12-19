@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Models;
+namespace Laraplate\MES\Models;
 
 use Closure;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Validation\Rule;
-use Modules\Core\Contracts\IsPartOfParent;
-use Modules\Core\Overrides\Model;
-use Modules\ERP\Concerns\BelongsToCompany;
-use Modules\ERP\Enums\ERPTables;
-use Modules\MES\Database\Factories\MachineSignalFactory;
-use Modules\MES\Enums\DowntimeCause;
-use Modules\MES\Enums\MachineState;
-use Modules\MES\Enums\MESTables;
-use Modules\MES\Enums\SignalRole;
+use Laraplate\Core\Contracts\IsPartOfParent;
+use Laraplate\Core\Overrides\Model;
+use Laraplate\ERP\Concerns\BelongsToCompany;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\MES\Database\Factories\MachineSignalFactory;
+use Laraplate\MES\Enums\DowntimeCause;
+use Laraplate\MES\Enums\MachineState;
+use Laraplate\MES\Enums\MESTables;
+use Laraplate\MES\Enums\SignalRole;
 use Override;
 
 /**

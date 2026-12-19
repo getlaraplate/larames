@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\Protocol;
+namespace Laraplate\MES\Machine\Protocol;
 
 use Carbon\CarbonImmutable;
 use Closure;

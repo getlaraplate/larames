@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Models;
+namespace Laraplate\MES\Models;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Modules\Core\Contracts\IActivatableModel;
-use Modules\Core\Models\Concerns\HasActivation;
-use Modules\MES\Database\Factories\ShiftFactory;
+use Laraplate\Core\Contracts\IActivatableModel;
+use Laraplate\Core\Models\Concerns\HasActivation;
+use Laraplate\MES\Database\Factories\ShiftFactory;
 use Override;
 
 /**

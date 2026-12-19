@@ -2,29 +2,29 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine;
+namespace Laraplate\MES\Machine;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Cache;
-use Modules\MES\Enums\MachineIncidentType;
-use Modules\MES\Enums\MachineMessageStatus;
-use Modules\MES\Enums\MachineState;
-use Modules\MES\Enums\MachineTransport;
-use Modules\MES\Enums\SignalRole;
-use Modules\MES\Jobs\ProcessMachineMessageJob;
-use Modules\MES\Listeners\MachineStateRecorder;
-use Modules\MES\Machine\Mqtt\MachineBridge;
-use Modules\MES\Machine\States\MachineStateChange;
-use Modules\MES\Machine\States\MachineStateIntervals;
-use Modules\MES\Machine\States\MachineTime;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineIncident;
-use Modules\MES\Models\MachineMessage;
-use Modules\MES\Models\MachineSignal;
-use Modules\MES\Models\MachineSource;
-use Modules\MES\Models\MachineStateInterval;
+use Laraplate\MES\Enums\MachineIncidentType;
+use Laraplate\MES\Enums\MachineMessageStatus;
+use Laraplate\MES\Enums\MachineState;
+use Laraplate\MES\Enums\MachineTransport;
+use Laraplate\MES\Enums\SignalRole;
+use Laraplate\MES\Jobs\ProcessMachineMessageJob;
+use Laraplate\MES\Listeners\MachineStateRecorder;
+use Laraplate\MES\Machine\Mqtt\MachineBridge;
+use Laraplate\MES\Machine\States\MachineStateChange;
+use Laraplate\MES\Machine\States\MachineStateIntervals;
+use Laraplate\MES\Machine\States\MachineTime;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineIncident;
+use Laraplate\MES\Models\MachineMessage;
+use Laraplate\MES\Models\MachineSignal;
+use Laraplate\MES\Models\MachineSource;
+use Laraplate\MES\Models\MachineStateInterval;
 
 /**
  * Notices what stopped sending. A device silent for longer than its source's `heartbeat_timeout_seconds`

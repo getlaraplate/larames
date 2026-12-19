@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-use Modules\MES\Machine\Data\MessageMeta;
-use Modules\MES\Machine\Normalizers\CanonicalNormalizer;
-use Modules\MES\Machine\Normalizers\MappedJsonNormalizer;
-use Modules\MES\Machine\Normalizers\NormalizerRegistry;
-use Modules\MES\Machine\Normalizers\UnreadableMachinePayload;
-use Modules\MES\Models\MachineSource;
-use Modules\MES\Tests\Support\StubNormalizer;
+use Laraplate\MES\Machine\Data\MessageMeta;
+use Laraplate\MES\Machine\Normalizers\CanonicalNormalizer;
+use Laraplate\MES\Machine\Normalizers\MappedJsonNormalizer;
+use Laraplate\MES\Machine\Normalizers\NormalizerRegistry;
+use Laraplate\MES\Machine\Normalizers\UnreadableMachinePayload;
+use Laraplate\MES\Models\MachineSource;
+use Laraplate\MES\Tests\Support\StubNormalizer;
 
 /**
  * @return array<string, array{string, string}> fixture name => [normaliser key, base path without suffix]
@@ -35,7 +35,7 @@ function fixtureJson(string $path): array
 /**
  * @return array{samples: list<array<string, mixed>>, notices: list<array<string, mixed>>}
  */
-function describeNormalized(Modules\MES\Machine\Data\NormalizedMessage $message): array
+function describeNormalized(Laraplate\MES\Machine\Data\NormalizedMessage $message): array
 {
     return [
         'samples' => array_map(static fn ($sample): array => [

@@ -2,35 +2,35 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Policies;
+namespace Laraplate\MES\Policies;
 
 use Illuminate\Database\Eloquent\Model;
-use Modules\Core\Models\Permission;
-use Modules\Core\Models\User;
-use Modules\Core\Support\PermissionName;
-use Modules\MES\Enums\DowntimeSource;
-use Modules\MES\Enums\NonConformanceStatus;
-use Modules\MES\Enums\ProductionOrderOperationStatus;
-use Modules\MES\Models\Bom;
-use Modules\MES\Models\Downtime;
-use Modules\MES\Models\LotNumber;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineMessage;
-use Modules\MES\Models\MachineProfile;
-use Modules\MES\Models\MachineSource;
-use Modules\MES\Models\NonConformance;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\ProductionOrderOperation;
-use Modules\MES\Models\QualityCheck;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Services\DowntimeService;
+use Laraplate\Core\Models\Permission;
+use Laraplate\Core\Models\User;
+use Laraplate\Core\Support\PermissionName;
+use Laraplate\MES\Enums\DowntimeSource;
+use Laraplate\MES\Enums\NonConformanceStatus;
+use Laraplate\MES\Enums\ProductionOrderOperationStatus;
+use Laraplate\MES\Models\Bom;
+use Laraplate\MES\Models\Downtime;
+use Laraplate\MES\Models\LotNumber;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineMessage;
+use Laraplate\MES\Models\MachineProfile;
+use Laraplate\MES\Models\MachineSource;
+use Laraplate\MES\Models\NonConformance;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Models\QualityCheck;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Services\DowntimeService;
 
 /**
  * Authorizes MES domain actions on the internal `/app` surface.
  *
  * Each method pairs an intrinsic state guard with the seeded
  * `{connection}.{table}.{action}` permission, mirroring
- * {@see \Modules\ERP\Policies\ERPModelPolicy}. Generic CRUD verbs keep going
+ * {@see \Laraplate\ERP\Policies\ERPModelPolicy}. Generic CRUD verbs keep going
  * through the authorization service, not this policy.
  */
 final class MesModelPolicy

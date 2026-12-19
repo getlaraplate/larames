@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Database\Factories;
+namespace Laraplate\MES\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Modules\MES\Database\Factories\Concerns\UsesDefaultCompany;
-use Modules\MES\Models\MachineSource;
-use Modules\MES\Models\SparkplugAlias;
+use Laraplate\MES\Database\Factories\Concerns\UsesDefaultCompany;
+use Laraplate\MES\Models\MachineSource;
+use Laraplate\MES\Models\SparkplugAlias;
 use Override;
 
 /**

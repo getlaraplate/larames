@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\WorkCenters\Tables;
+namespace Laraplate\MES\Filament\Resources\WorkCenters\Tables;
 
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Collection;
-use Modules\Core\Filament\Utils\HasTable;
-use Modules\MES\Data\WorkCenterKpis;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Services\WorkCenterKpiStore;
+use Laraplate\Core\Filament\Utils\HasTable;
+use Laraplate\MES\Data\WorkCenterKpis;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Services\WorkCenterKpiStore;
 
 final class WorkCentersTable
 {

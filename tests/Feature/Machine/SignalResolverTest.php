@@ -5,13 +5,13 @@ declare(strict_types=1);
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
-use Modules\MES\Machine\SignalResolver;
-use Modules\MES\Machine\UnmappedSignalRecorder;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineSignal;
-use Modules\MES\Models\MachineSource;
-use Modules\MES\Models\UnmappedSignal;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Machine\SignalResolver;
+use Laraplate\MES\Machine\UnmappedSignalRecorder;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineSignal;
+use Laraplate\MES\Models\MachineSource;
+use Laraplate\MES\Models\UnmappedSignal;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 

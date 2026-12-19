@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\Sparkplug;
+namespace Laraplate\MES\Machine\Sparkplug;
 
-use Modules\MES\Machine\Normalizers\UnreadableMachinePayload;
+use Laraplate\MES\Machine\Normalizers\UnreadableMachinePayload;
 
 /**
  * Reads the protobuf wire format from a byte string: just enough of it for Sparkplug B. Anything

@@ -10,13 +10,13 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
-use Modules\MES\Enums\MachineMessageStatus;
-use Modules\MES\Jobs\ProcessMachineMessageJob;
-use Modules\MES\Jobs\ReprocessMachineMessagesJob;
-use Modules\MES\Machine\MachineMessageReprocessor;
-use Modules\MES\Models\MachineMessage;
-use Modules\MES\Models\MachineSource;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Enums\MachineMessageStatus;
+use Laraplate\MES\Jobs\ProcessMachineMessageJob;
+use Laraplate\MES\Jobs\ReprocessMachineMessagesJob;
+use Laraplate\MES\Machine\MachineMessageReprocessor;
+use Laraplate\MES\Models\MachineMessage;
+use Laraplate\MES\Models\MachineSource;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 

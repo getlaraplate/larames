@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Database\Seeders;
+namespace Laraplate\MES\Database\Seeders;
 
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Hash;
-use Modules\Core\Models\Permission;
-use Modules\Core\Models\Role;
-use Modules\Core\Overrides\Seeder;
-use Modules\Core\Support\PermissionName;
-use Modules\MES\Enums\ProductionOrderOperationStatus as OpStatus;
-use Modules\MES\Enums\ProductionOrderStatus as OrderStatus;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\ProductionOrderOperation;
-use Modules\MES\Models\WorkCenter;
+use Laraplate\Core\Models\Permission;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Overrides\Seeder;
+use Laraplate\Core\Support\PermissionName;
+use Laraplate\MES\Enums\ProductionOrderOperationStatus as OpStatus;
+use Laraplate\MES\Enums\ProductionOrderStatus as OrderStatus;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Models\WorkCenter;
 use Spatie\Permission\PermissionRegistrar;
 
 /**

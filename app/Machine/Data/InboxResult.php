@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\Data;
+namespace Laraplate\MES\Machine\Data;
 
-use Modules\MES\Models\MachineMessage;
+use Laraplate\MES\Models\MachineMessage;
 
 final readonly class InboxResult
 {

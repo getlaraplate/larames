@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Models;
+namespace Laraplate\MES\Models;
 
 use DomainException;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -10,15 +10,15 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Modules\Core\Overrides\Model;
-use Modules\ERP\Concerns\BelongsToCompany;
-use Modules\ERP\Enums\ERPTables;
-use Modules\ERP\Models\Item;
-use Modules\ERP\Models\SalesOrder;
-use Modules\ERP\Models\SalesOrderLine;
-use Modules\ERP\Models\Warehouse;
-use Modules\MES\Database\Factories\ProductionOrderFactory;
-use Modules\MES\Enums\ProductionOrderStatus;
+use Laraplate\Core\Overrides\Model;
+use Laraplate\ERP\Concerns\BelongsToCompany;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\ERP\Models\Item;
+use Laraplate\ERP\Models\SalesOrder;
+use Laraplate\ERP\Models\SalesOrderLine;
+use Laraplate\ERP\Models\Warehouse;
+use Laraplate\MES\Database\Factories\ProductionOrderFactory;
+use Laraplate\MES\Enums\ProductionOrderStatus;
 use Override;
 
 /**

@@ -5,26 +5,26 @@ declare(strict_types=1);
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
-use Modules\MES\Enums\ProductionOrderOperationStatus;
-use Modules\MES\Enums\SampleQuality;
-use Modules\MES\Enums\SignalRole;
-use Modules\MES\Events\ProcessValuesSampled;
-use Modules\MES\Listeners\ProcessValueRecorder;
-use Modules\MES\Machine\Data\NormalizedSample;
-use Modules\MES\Machine\Data\ResolvedSample;
-use Modules\MES\Machine\Process\ProcessSample as ProcessSampleData;
-use Modules\MES\Machine\Process\ProcessValueStore;
-use Modules\MES\Models\LotNumber;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineSignal;
-use Modules\MES\Models\OperationProcessSummary;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\ProductionOrderOperation;
-use Modules\MES\Models\ProcessSample;
-use Modules\MES\Services\LotTracingService;
-use Modules\MES\Services\ProcessSummarizer;
-use Modules\MES\Services\ProductionOrderOperationService;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Enums\ProductionOrderOperationStatus;
+use Laraplate\MES\Enums\SampleQuality;
+use Laraplate\MES\Enums\SignalRole;
+use Laraplate\MES\Events\ProcessValuesSampled;
+use Laraplate\MES\Listeners\ProcessValueRecorder;
+use Laraplate\MES\Machine\Data\NormalizedSample;
+use Laraplate\MES\Machine\Data\ResolvedSample;
+use Laraplate\MES\Machine\Process\ProcessSample as ProcessSampleData;
+use Laraplate\MES\Machine\Process\ProcessValueStore;
+use Laraplate\MES\Models\LotNumber;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineSignal;
+use Laraplate\MES\Models\OperationProcessSummary;
+use Laraplate\MES\Models\ProcessSample;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Services\LotTracingService;
+use Laraplate\MES\Services\ProcessSummarizer;
+use Laraplate\MES\Services\ProductionOrderOperationService;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 
@@ -181,13 +181,13 @@ it('queues the summary of a completed operation for new samples, and not at all 
     $handle = static fn () => resolve(ProcessValueRecorder::class)->handle(new ProcessValuesSampled((int) $device->company_id, $device->id, (int) $device->work_center_id, $samples));
 
     $handle();
-    Illuminate\Support\Facades\Queue::assertPushed(Modules\MES\Jobs\SummarizeOperationProcessValuesJob::class, 1);
+    Illuminate\Support\Facades\Queue::assertPushed(Laraplate\MES\Jobs\SummarizeOperationProcessValuesJob::class, 1);
 
     // The uniqueness lock of the queued job is gone once it starts; a replay must still queue nothing.
     Illuminate\Support\Facades\Cache::flush();
     $handle();
 
-    Illuminate\Support\Facades\Queue::assertPushed(Modules\MES\Jobs\SummarizeOperationProcessValuesJob::class, 1);
+    Illuminate\Support\Facades\Queue::assertPushed(Laraplate\MES\Jobs\SummarizeOperationProcessValuesJob::class, 1);
 });
 
 it('queues the summary job when an operation completes', function (): void {
@@ -195,11 +195,11 @@ it('queues the summary job when an operation completes', function (): void {
 
     resolve(ProductionOrderOperationService::class)->complete(summaryOperation());
 
-    Illuminate\Support\Facades\Queue::assertPushed(Modules\MES\Jobs\SummarizeOperationProcessValuesJob::class, 1);
+    Illuminate\Support\Facades\Queue::assertPushed(Laraplate\MES\Jobs\SummarizeOperationProcessValuesJob::class, 1);
 });
 
 it('lets the queued summary job be unique per operation until it starts', function (): void {
-    $job = new Modules\MES\Jobs\SummarizeOperationProcessValuesJob(42);
+    $job = new Laraplate\MES\Jobs\SummarizeOperationProcessValuesJob(42);
 
     expect($job)->toBeInstanceOf(Illuminate\Contracts\Queue\ShouldBeUniqueUntilProcessing::class)
         ->and($job->uniqueId())->toBe('42');

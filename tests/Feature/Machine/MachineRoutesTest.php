@@ -7,15 +7,15 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Routing\Middleware\ThrottleRequestsWithRedis;
 use Illuminate\Support\Facades\Route;
-use Modules\Core\Http\Middleware\SelfAuthenticatedApiRoute;
-use Modules\Core\Support\CrudApiExposure;
-use Modules\MES\Http\Controllers\MachineAgentConfigController;
-use Modules\MES\Http\Controllers\MachineAgentConfigReportController;
-use Modules\MES\Http\Controllers\MachineDataIngestController;
-use Modules\MES\Http\Middleware\ResolveMachineSource;
-use Modules\MES\Models\MachineAgentConfig;
-use Modules\MES\Models\MachineAgentConfigReport;
-use Modules\MES\Models\MachineMessage;
+use Laraplate\Core\Http\Middleware\SelfAuthenticatedApiRoute;
+use Laraplate\Core\Support\CrudApiExposure;
+use Laraplate\MES\Http\Controllers\MachineAgentConfigController;
+use Laraplate\MES\Http\Controllers\MachineAgentConfigReportController;
+use Laraplate\MES\Http\Controllers\MachineDataIngestController;
+use Laraplate\MES\Http\Middleware\ResolveMachineSource;
+use Laraplate\MES\Models\MachineAgentConfig;
+use Laraplate\MES\Models\MachineAgentConfigReport;
+use Laraplate\MES\Models\MachineMessage;
 
 uses(RefreshDatabase::class);
 

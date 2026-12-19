@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Database\Factories;
+namespace Laraplate\MES\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Modules\MES\Database\Factories\Concerns\UsesDefaultCompany;
-use Modules\MES\Models\MachineAgentConfig;
-use Modules\MES\Models\MachineSource;
+use Laraplate\MES\Database\Factories\Concerns\UsesDefaultCompany;
+use Laraplate\MES\Models\MachineAgentConfig;
+use Laraplate\MES\Models\MachineSource;
 use Override;
 
 /**
  * A stored version as the service writes it. It does not activate the version: use
- * {@see \Modules\MES\Machine\MachineAgentConfigService::publish()} for that.
+ * {@see \Laraplate\MES\Machine\MachineAgentConfigService::publish()} for that.
  *
  * @extends Factory<MachineAgentConfig>
  */

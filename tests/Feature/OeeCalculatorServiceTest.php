@@ -3,12 +3,12 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\MES\Enums\DowntimeCause;
-use Modules\MES\Models\Downtime;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Services\DowntimeService;
-use Modules\MES\Services\OeeCalculatorService;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Enums\DowntimeCause;
+use Laraplate\MES\Models\Downtime;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Services\DowntimeService;
+use Laraplate\MES\Services\OeeCalculatorService;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 
@@ -114,19 +114,19 @@ function oeeConnectedWorkCenter(): array
 {
     $company = MesTestHelpers::makeCompany();
     $work_center = WorkCenter::factory()->create(['company_id' => $company->id]);
-    $device = Modules\MES\Models\MachineDevice::factory()->create(['work_center_id' => $work_center->id, 'company_id' => $company->id]);
-    Modules\MES\Models\MachineSignal::factory()->create(['device_id' => $device->id, 'key' => 'state', 'role' => Modules\MES\Enums\SignalRole::State->value, 'config' => ['map' => ['RUN' => 'running']]]);
+    $device = Laraplate\MES\Models\MachineDevice::factory()->create(['work_center_id' => $work_center->id, 'company_id' => $company->id]);
+    Laraplate\MES\Models\MachineSignal::factory()->create(['device_id' => $device->id, 'key' => 'state', 'role' => Laraplate\MES\Enums\SignalRole::State->value, 'config' => ['map' => ['RUN' => 'running']]]);
 
     return [$work_center, Carbon\CarbonImmutable::parse('2026-10-05 08:00:00')];
 }
 
 function oeeMachineDowntime(WorkCenter $work_center, DowntimeCause $cause, string $from, string $to): void
 {
-    $device = Modules\MES\Models\MachineDevice::query()->where('work_center_id', $work_center->id)->firstOrFail();
+    $device = Laraplate\MES\Models\MachineDevice::query()->where('work_center_id', $work_center->id)->firstOrFail();
     Downtime::writingAsMachine(static fn () => Downtime::factory()->create([
         'company_id' => $work_center->company_id,
         'work_center_id' => $work_center->id,
-        'source' => Modules\MES\Enums\DowntimeSource::Machine->value,
+        'source' => Laraplate\MES\Enums\DowntimeSource::Machine->value,
         'machine_device_id' => $device->id,
         'cause' => $cause->value,
         'started_at' => $from,
@@ -171,8 +171,8 @@ it('counts only the part of a breakdown inside the window, and is fully availabl
 
 it('flags offline stretches as incomplete data without counting them as downtime', function (): void {
     [$work_center, $day] = oeeConnectedWorkCenter();
-    $device = Modules\MES\Models\MachineDevice::query()->where('work_center_id', $work_center->id)->firstOrFail();
-    Modules\MES\Models\MachineStateInterval::factory()->create(['company_id' => $work_center->company_id, 'device_id' => $device->id, 'work_center_id' => $work_center->id, 'state' => 'offline', 'started_at' => '2026-10-05 09:00:00', 'ended_at' => '2026-10-05 10:00:00']);
+    $device = Laraplate\MES\Models\MachineDevice::query()->where('work_center_id', $work_center->id)->firstOrFail();
+    Laraplate\MES\Models\MachineStateInterval::factory()->create(['company_id' => $work_center->company_id, 'device_id' => $device->id, 'work_center_id' => $work_center->id, 'state' => 'offline', 'started_at' => '2026-10-05 09:00:00', 'ended_at' => '2026-10-05 10:00:00']);
     $service = resolve(OeeCalculatorService::class);
 
     expect($service->hasIncompleteData($work_center->id, $day, $day->addHours(8)))->toBeTrue()
@@ -185,18 +185,18 @@ it('does not count the hours a connected machine stands still outside the workin
     oeeMachineDowntime($work_center, DowntimeCause::Unclassified, '2026-10-04 16:00:00', '2026-10-05 08:00:00');
     oeeMachineDowntime($work_center, DowntimeCause::Unclassified, '2026-10-05 16:00:00', '2026-10-06 08:00:00');
 
-    $kpis = resolve(Modules\MES\Services\WorkCenterKpiMaterializer::class)->materialize($work_center, $day);
+    $kpis = resolve(Laraplate\MES\Services\WorkCenterKpiMaterializer::class)->materialize($work_center, $day);
 
     expect($kpis->availability)->toBe(1.0);
 
     oeeMachineDowntime($work_center, DowntimeCause::Breakdown, '2026-10-05 09:00:00', '2026-10-05 10:00:00');
 
-    expect(resolve(Modules\MES\Services\WorkCenterKpiMaterializer::class)->materialize($work_center, $day)->availability)->toBe(420.0 / 480.0);
+    expect(resolve(Laraplate\MES\Services\WorkCenterKpiMaterializer::class)->materialize($work_center, $day)->availability)->toBe(420.0 / 480.0);
 });
 
 function oeeCountRow(WorkCenter $work_center, string $time, array $quantities, ?int $operation_id = null): void
 {
-    Modules\MES\Models\MachineCount::factory()->create($quantities + [
+    Laraplate\MES\Models\MachineCount::factory()->create($quantities + [
         'work_center_id' => $work_center->id,
         'production_order_operation_id' => $operation_id,
         'ts' => "2026-10-05 {$time}",
@@ -206,7 +206,7 @@ function oeeCountRow(WorkCenter $work_center, string $time, array $quantities, ?
 it('computes performance from the counted pieces and the ideal cycle time over the run time', function (): void {
     [$work_center, $day] = oeeConnectedWorkCenter();
     oeeMachineDowntime($work_center, DowntimeCause::Breakdown, '2026-10-05 09:00:00', '2026-10-05 10:00:00');
-    $operation = Modules\MES\Models\ProductionOrderOperation::factory()->create(['work_center_id' => $work_center->id, 'cycle_time_minutes' => 0.5]);
+    $operation = Laraplate\MES\Models\ProductionOrderOperation::factory()->create(['work_center_id' => $work_center->id, 'cycle_time_minutes' => 0.5]);
     oeeCountRow($work_center, '10:30:00', ['total' => 400], $operation->id);
     oeeCountRow($work_center, '12:00:00', ['total' => 200], $operation->id);
     oeeCountRow($work_center, '16:00:00', ['total' => 999], $operation->id); // outside the window
@@ -252,7 +252,7 @@ it('keeps the order-based formulas for a work center that has no count rows in t
 
 it('computes quality per device, so a device without a total counter is not mixed into another one\'s total', function (): void {
     [$work_center, $day] = oeeConnectedWorkCenter();
-    $operation = Modules\MES\Models\ProductionOrderOperation::factory()->create(['work_center_id' => $work_center->id]);
+    $operation = Laraplate\MES\Models\ProductionOrderOperation::factory()->create(['work_center_id' => $work_center->id]);
     oeeCountRow($work_center, '10:00:00', ['good' => 90, 'total' => 100], $operation->id);
     oeeCountRow($work_center, '10:00:00', ['good' => 50], $operation->id);
     oeeCountRow($work_center, '10:00:00', ['scrap' => 50], $operation->id);
@@ -263,11 +263,11 @@ it('computes quality per device, so a device without a total counter is not mixe
 
 it('derives good pieces from total minus scrap in quality when the device sends no good counter', function (): void {
     [$work_center, $day] = oeeConnectedWorkCenter();
-    $device = Modules\MES\Models\MachineDevice::factory()->create(['work_center_id' => $work_center->id]);
-    $total = Modules\MES\Models\MachineSignal::factory()->create(['device_id' => $device->id, 'key' => 't', 'role' => Modules\MES\Enums\SignalRole::TotalCount->value, 'config' => ['mode' => 'delta']]);
-    $scrap = Modules\MES\Models\MachineSignal::factory()->create(['device_id' => $device->id, 'key' => 's', 'role' => Modules\MES\Enums\SignalRole::ScrapCount->value, 'config' => ['mode' => 'delta']]);
+    $device = Laraplate\MES\Models\MachineDevice::factory()->create(['work_center_id' => $work_center->id]);
+    $total = Laraplate\MES\Models\MachineSignal::factory()->create(['device_id' => $device->id, 'key' => 't', 'role' => Laraplate\MES\Enums\SignalRole::TotalCount->value, 'config' => ['mode' => 'delta']]);
+    $scrap = Laraplate\MES\Models\MachineSignal::factory()->create(['device_id' => $device->id, 'key' => 's', 'role' => Laraplate\MES\Enums\SignalRole::ScrapCount->value, 'config' => ['mode' => 'delta']]);
     foreach ([[$total, ['total' => 100]], [$scrap, ['scrap' => 5]]] as [$signal, $quantities]) {
-        Modules\MES\Models\MachineCount::factory()->create($quantities + ['signal_id' => $signal->id, 'device_id' => $device->id, 'work_center_id' => $work_center->id, 'ts' => '2026-10-05 10:00:00']);
+        Laraplate\MES\Models\MachineCount::factory()->create($quantities + ['signal_id' => $signal->id, 'device_id' => $device->id, 'work_center_id' => $work_center->id, 'ts' => '2026-10-05 10:00:00']);
     }
 
     expect(round(resolve(OeeCalculatorService::class)->quality($work_center->id, $day, $day->addHours(8)), 4))->toBe(0.95);
@@ -286,7 +286,7 @@ it('uses the ideal cycle of the work center for an operation without a cycle tim
     [$work_center, $day] = oeeConnectedWorkCenter();
     $work_center->update(['capacity_per_hour' => 120]);
     oeeMachineDowntime($work_center, DowntimeCause::Breakdown, '2026-10-05 09:00:00', '2026-10-05 10:00:00');
-    $operation = Modules\MES\Models\ProductionOrderOperation::factory()->create(['work_center_id' => $work_center->id, 'cycle_time_minutes' => 0]);
+    $operation = Laraplate\MES\Models\ProductionOrderOperation::factory()->create(['work_center_id' => $work_center->id, 'cycle_time_minutes' => 0]);
     oeeCountRow($work_center, '10:30:00', ['total' => 600], $operation->id);
 
     expect(round(resolve(OeeCalculatorService::class)->performance($work_center->id, $day, $day->addHours(8)), 6))->toBe(round(300.0 / 420.0, 6));

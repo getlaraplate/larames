@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Listeners;
+namespace Laraplate\MES\Listeners;
 
 use function user_class;
 
@@ -10,9 +10,9 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Notification;
-use Modules\MES\Events\MachineIncidentRecorded;
-use Modules\MES\Models\MachineIncident;
-use Modules\MES\Notifications\MachineIncidentNotification;
+use Laraplate\MES\Events\MachineIncidentRecorded;
+use Laraplate\MES\Models\MachineIncident;
+use Laraplate\MES\Notifications\MachineIncidentNotification;
 
 /**
  * Notifies the configured recipients when a machine incident is recorded. Runs on the MES queue;

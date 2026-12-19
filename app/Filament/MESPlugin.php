@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament;
+namespace Laraplate\MES\Filament;
 
 use Coolsam\Modules\Concerns\ModuleFilamentPlugin;
 use Filament\Contracts\Plugin;
 use Filament\Navigation\NavigationGroup;
 use Filament\Panel;
 use Filament\Support\Icons\Heroicon;
-use Modules\Core\Support\ModuleColor;
+use Laraplate\Core\Support\ModuleColor;
 
 final class MESPlugin implements Plugin
 {

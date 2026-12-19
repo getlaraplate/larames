@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\MES\Models\MachineCount;
-use Modules\MES\Models\OperationQuantityAudit;
-use Modules\MES\Models\ProductionOrderOperation;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Models\MachineCount;
+use Laraplate\MES\Models\OperationQuantityAudit;
+use Laraplate\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 

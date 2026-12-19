@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\Normalizers;
+namespace Laraplate\MES\Machine\Normalizers;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Arr;
 use JsonException;
-use Modules\MES\Enums\SampleQuality;
-use Modules\MES\Machine\Data\DeviceNotice;
-use Modules\MES\Machine\Data\MessageMeta;
-use Modules\MES\Machine\Data\NormalizedLoss;
-use Modules\MES\Machine\Data\NormalizedMessage;
-use Modules\MES\Machine\Data\NormalizedSample;
-use Modules\MES\Models\MachineSource;
+use Laraplate\MES\Enums\SampleQuality;
+use Laraplate\MES\Machine\Data\DeviceNotice;
+use Laraplate\MES\Machine\Data\MessageMeta;
+use Laraplate\MES\Machine\Data\NormalizedLoss;
+use Laraplate\MES\Machine\Data\NormalizedMessage;
+use Laraplate\MES\Machine\Data\NormalizedSample;
+use Laraplate\MES\Models\MachineSource;
 use Throwable;
 
 /**

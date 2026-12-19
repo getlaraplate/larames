@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Models\WorkCenterCalendar;
-use Modules\MES\Services\WorkCalendar;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Models\WorkCenterCalendar;
+use Laraplate\MES\Services\WorkCalendar;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 

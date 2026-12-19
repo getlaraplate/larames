@@ -36,16 +36,16 @@
   },
   "autoload": {
     "psr-4": {
-      "Modules\\MES\\": "app/",
-      "Modules\\MES\\Database\\Factories\\": "database/factories/",
-      "Modules\\MES\\Database\\Seeders\\": "database/seeders/"
+      "Laraplate\\MES\\": "app/",
+      "Laraplate\\MES\\Database\\Factories\\": "database/factories/",
+      "Laraplate\\MES\\Database\\Seeders\\": "database/seeders/"
     }
   },
   "autoload-dev": {
     "psr-4": {
-      "Modules\\MES\\Tests\\Unit\\": "tests/Unit",
-      "Modules\\MES\\Tests\\Feature\\": "tests/Feature",
-      "Modules\\MES\\Tests\\Support\\": "tests/Support/"
+      "Laraplate\\MES\\Tests\\Unit\\": "tests/Unit",
+      "Laraplate\\MES\\Tests\\Feature\\": "tests/Feature",
+      "Laraplate\\MES\\Tests\\Support\\": "tests/Support/"
     },
     "classmap": [
       "tests/TestCase.php"

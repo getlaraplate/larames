@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\Boms;
+namespace Laraplate\MES\Filament\Resources\Boms;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -10,13 +10,13 @@ use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\MES\Filament\Resources\Boms\Pages\CreateBom;
-use Modules\MES\Filament\Resources\Boms\Pages\EditBom;
-use Modules\MES\Filament\Resources\Boms\Pages\ListBoms;
-use Modules\MES\Filament\Resources\Boms\Schemas\BomForm;
-use Modules\MES\Filament\Resources\Boms\Tables\BomsTable;
-use Modules\MES\Models\Bom;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\MES\Filament\Resources\Boms\Pages\CreateBom;
+use Laraplate\MES\Filament\Resources\Boms\Pages\EditBom;
+use Laraplate\MES\Filament\Resources\Boms\Pages\ListBoms;
+use Laraplate\MES\Filament\Resources\Boms\Schemas\BomForm;
+use Laraplate\MES\Filament\Resources\Boms\Tables\BomsTable;
+use Laraplate\MES\Models\Bom;
 use Override;
 use UnitEnum;
 

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\QualityPlans;
+namespace Laraplate\MES\Filament\Resources\QualityPlans;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -10,13 +10,13 @@ use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\MES\Filament\Resources\QualityPlans\Pages\CreateQualityPlan;
-use Modules\MES\Filament\Resources\QualityPlans\Pages\EditQualityPlan;
-use Modules\MES\Filament\Resources\QualityPlans\Pages\ListQualityPlans;
-use Modules\MES\Filament\Resources\QualityPlans\Schemas\QualityPlanForm;
-use Modules\MES\Filament\Resources\QualityPlans\Tables\QualityPlansTable;
-use Modules\MES\Models\QualityPlan;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\MES\Filament\Resources\QualityPlans\Pages\CreateQualityPlan;
+use Laraplate\MES\Filament\Resources\QualityPlans\Pages\EditQualityPlan;
+use Laraplate\MES\Filament\Resources\QualityPlans\Pages\ListQualityPlans;
+use Laraplate\MES\Filament\Resources\QualityPlans\Schemas\QualityPlanForm;
+use Laraplate\MES\Filament\Resources\QualityPlans\Tables\QualityPlansTable;
+use Laraplate\MES\Models\QualityPlan;
 use Override;
 use UnitEnum;
 

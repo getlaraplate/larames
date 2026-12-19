@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\Downtimes\Tables;
+namespace Laraplate\MES\Filament\Resources\Downtimes\Tables;
 
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Collection;
-use Modules\Core\Filament\Utils\HasTable;
+use Laraplate\Core\Filament\Utils\HasTable;
 
 final class DowntimesTable
 {

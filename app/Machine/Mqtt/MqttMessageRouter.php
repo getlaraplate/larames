@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\Mqtt;
+namespace Laraplate\MES\Machine\Mqtt;
 
 use Illuminate\Database\Eloquent\Collection;
-use Modules\MES\Enums\MachineTransport;
-use Modules\MES\Models\MachineSource;
+use Laraplate\MES\Enums\MachineTransport;
+use Laraplate\MES\Models\MachineSource;
 
 /**
  * Maps a topic to the machine source it belongs to. The topic identifies the source: no match, or

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
-use Modules\ERP\Casts\TracingType;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Item;
+use Laraplate\ERP\Casts\TracingType;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Item;
 
 uses(RefreshDatabase::class);
 

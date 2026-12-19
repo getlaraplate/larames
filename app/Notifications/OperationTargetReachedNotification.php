@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Notifications;
+namespace Laraplate\MES\Notifications;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
-use Modules\MES\Events\OperationTargetReached;
+use Laraplate\MES\Events\OperationTargetReached;
 
 /**
  * Tells the planners that the machine counted the planned quantity of an operation. The operation stays

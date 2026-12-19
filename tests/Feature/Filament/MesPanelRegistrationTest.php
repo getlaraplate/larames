@@ -5,9 +5,9 @@ declare(strict_types=1);
 use Filament\Facades\Filament;
 use Filament\Navigation\NavigationGroup;
 use Filament\Support\Icons\Heroicon;
-use Modules\MES\Filament\Resources\ProductionOrders\ProductionOrderResource;
-use Modules\MES\Filament\Resources\WorkCenters\WorkCenterResource;
-use Modules\MES\Filament\Widgets\ProductionDashboardWidget;
+use Laraplate\MES\Filament\Resources\ProductionOrders\ProductionOrderResource;
+use Laraplate\MES\Filament\Resources\WorkCenters\WorkCenterResource;
+use Laraplate\MES\Filament\Widgets\ProductionDashboardWidget;
 
 it('registers the MES Filament surfaces on the admin panel', function (): void {
     $panel = Filament::getPanel('admin');

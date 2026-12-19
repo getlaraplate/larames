@@ -6,11 +6,11 @@ use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Queue;
-use Modules\MES\Jobs\ProcessMachineMessageJob;
-use Modules\MES\Machine\MachineMessageProcessor;
-use Modules\MES\Machine\MachineWatchdog;
-use Modules\MES\Models\MachineMessage;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Jobs\ProcessMachineMessageJob;
+use Laraplate\MES\Machine\MachineMessageProcessor;
+use Laraplate\MES\Machine\MachineWatchdog;
+use Laraplate\MES\Models\MachineMessage;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 
@@ -35,7 +35,7 @@ it('does not process an already processed message again unless reprocessing', fu
     $attempts = $message->attempts;
 
     resolve(ProcessMachineMessageJob::class, ['machine_message_id' => $message->id, 'source_id' => $message->source_id])
-        ->handle(resolve(Modules\MES\Machine\Normalizers\NormalizerRegistry::class), $processor);
+        ->handle(resolve(Laraplate\MES\Machine\Normalizers\NormalizerRegistry::class), $processor);
 
     $processor->shouldNotHaveReceived('process');
     expect($message->fresh()->attempts)->toBe($attempts);
@@ -63,7 +63,7 @@ it('processes a processed message again when it is a reprocess', function (): vo
     $processor = Mockery::spy(MachineMessageProcessor::class);
 
     resolve(ProcessMachineMessageJob::class, ['machine_message_id' => $message->id, 'source_id' => $message->source_id, 'reprocess' => true])
-        ->handle(resolve(Modules\MES\Machine\Normalizers\NormalizerRegistry::class), $processor);
+        ->handle(resolve(Laraplate\MES\Machine\Normalizers\NormalizerRegistry::class), $processor);
 
     $processor->shouldHaveReceived('process')->once();
 });

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\Downtimes;
+namespace Laraplate\MES\Filament\Resources\Downtimes;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -10,13 +10,13 @@ use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\MES\Filament\Resources\Downtimes\Pages\CreateDowntime;
-use Modules\MES\Filament\Resources\Downtimes\Pages\EditDowntime;
-use Modules\MES\Filament\Resources\Downtimes\Pages\ListDowntimes;
-use Modules\MES\Filament\Resources\Downtimes\Schemas\DowntimeForm;
-use Modules\MES\Filament\Resources\Downtimes\Tables\DowntimesTable;
-use Modules\MES\Models\Downtime;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\MES\Filament\Resources\Downtimes\Pages\CreateDowntime;
+use Laraplate\MES\Filament\Resources\Downtimes\Pages\EditDowntime;
+use Laraplate\MES\Filament\Resources\Downtimes\Pages\ListDowntimes;
+use Laraplate\MES\Filament\Resources\Downtimes\Schemas\DowntimeForm;
+use Laraplate\MES\Filament\Resources\Downtimes\Tables\DowntimesTable;
+use Laraplate\MES\Models\Downtime;
 use Override;
 use UnitEnum;
 

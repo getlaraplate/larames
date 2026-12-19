@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\MachineProfiles\Pages;
+namespace Laraplate\MES\Filament\Resources\MachineProfiles\Pages;
 
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 use Filament\Support\Icons\Heroicon;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\MES\Filament\Concerns\ChecksMesPolicy;
-use Modules\MES\Filament\Resources\MachineProfiles\MachineProfileResource;
-use Modules\MES\Machine\MachineProfileService;
-use Modules\MES\Models\MachineProfile;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\MES\Filament\Concerns\ChecksMesPolicy;
+use Laraplate\MES\Filament\Resources\MachineProfiles\MachineProfileResource;
+use Laraplate\MES\Machine\MachineProfileService;
+use Laraplate\MES\Models\MachineProfile;
 use Override;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 

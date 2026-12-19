@@ -4,20 +4,20 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
-use Modules\Core\Models\Role;
-use Modules\Core\Models\User;
-use Modules\MES\Enums\DowntimeCause;
-use Modules\MES\Enums\DowntimeSource;
-use Modules\MES\Enums\SignalRole;
-use Modules\MES\Machine\MachineConnectivity;
-use Modules\MES\Models\Downtime;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineSignal;
-use Modules\MES\Models\MachineSource;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Policies\MesModelPolicy;
-use Modules\MES\Services\DowntimeService;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Models\User;
+use Laraplate\MES\Enums\DowntimeCause;
+use Laraplate\MES\Enums\DowntimeSource;
+use Laraplate\MES\Enums\SignalRole;
+use Laraplate\MES\Machine\MachineConnectivity;
+use Laraplate\MES\Models\Downtime;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineSignal;
+use Laraplate\MES\Models\MachineSource;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Policies\MesModelPolicy;
+use Laraplate\MES\Services\DowntimeService;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 

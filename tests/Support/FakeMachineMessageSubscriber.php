@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Tests\Support;
+namespace Laraplate\MES\Tests\Support;
 
 use Illuminate\Support\Carbon;
-use Modules\MES\Machine\Mqtt\MachineMessageSubscriber;
-use Modules\MES\Machine\Mqtt\MqttConnectionLost;
-use Modules\MES\Machine\Mqtt\MqttConnectionSettings;
-use Modules\MES\Machine\Mqtt\MqttMessage;
+use Laraplate\MES\Machine\Mqtt\MachineMessageSubscriber;
+use Laraplate\MES\Machine\Mqtt\MqttConnectionLost;
+use Laraplate\MES\Machine\Mqtt\MqttConnectionSettings;
+use Laraplate\MES\Machine\Mqtt\MqttMessage;
 
 /**
  * An in-memory subscriber: messages are pushed by the test and delivered by `loop()`.

@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\MachineMessages;
+namespace Laraplate\MES\Filament\Resources\MachineMessages;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
 use Filament\Panel;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\MES\Filament\Resources\MachineMessages\Pages\ListMachineMessages;
-use Modules\MES\Filament\Resources\MachineMessages\Pages\ViewMachineMessage;
-use Modules\MES\Filament\Resources\MachineMessages\Tables\MachineMessagesTable;
-use Modules\MES\Models\MachineMessage;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\MES\Filament\Resources\MachineMessages\Pages\ListMachineMessages;
+use Laraplate\MES\Filament\Resources\MachineMessages\Pages\ViewMachineMessage;
+use Laraplate\MES\Filament\Resources\MachineMessages\Tables\MachineMessagesTable;
+use Laraplate\MES\Models\MachineMessage;
 use Override;
 use UnitEnum;
 

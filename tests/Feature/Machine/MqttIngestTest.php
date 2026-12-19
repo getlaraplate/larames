@@ -6,16 +6,16 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Validation\ValidationException;
-use Modules\MES\Enums\MachineIncidentType;
-use Modules\MES\Enums\MachineTransport;
-use Modules\MES\Machine\Mqtt\MqttIngest;
-use Modules\MES\Machine\Mqtt\MqttMessage;
-use Modules\MES\Machine\Mqtt\MqttMessageRouter;
-use Modules\MES\Machine\Mqtt\MqttPayloadEnvelope;
-use Modules\MES\Models\MachineIncident;
-use Modules\MES\Models\MachineMessage;
-use Modules\MES\Models\MachineSource;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Enums\MachineIncidentType;
+use Laraplate\MES\Enums\MachineTransport;
+use Laraplate\MES\Machine\Mqtt\MqttIngest;
+use Laraplate\MES\Machine\Mqtt\MqttMessage;
+use Laraplate\MES\Machine\Mqtt\MqttMessageRouter;
+use Laraplate\MES\Machine\Mqtt\MqttPayloadEnvelope;
+use Laraplate\MES\Models\MachineIncident;
+use Laraplate\MES\Models\MachineMessage;
+use Laraplate\MES\Models\MachineSource;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 
@@ -44,7 +44,7 @@ it('stores a canonical envelope published on the default topic of its source and
     expect($result?->duplicate)->toBeFalse()
         ->and(MachineMessage::query()->sole()->transport)->toBe(MachineTransport::Mqtt)
         ->and(MachineMessage::query()->sole()->source_id)->toBe($source->id);
-    Queue::assertPushed(Modules\MES\Jobs\ProcessMachineMessageJob::class, 1);
+    Queue::assertPushed(Laraplate\MES\Jobs\ProcessMachineMessageJob::class, 1);
 });
 
 it('a redelivered message is stored once', function (): void {
@@ -58,7 +58,7 @@ it('a redelivered message is stored once', function (): void {
     expect($first?->duplicate)->toBeFalse()
         ->and($second?->duplicate)->toBeTrue()
         ->and(MachineMessage::query()->count())->toBe(1);
-    Queue::assertPushed(Modules\MES\Jobs\ProcessMachineMessageJob::class, 1);
+    Queue::assertPushed(Laraplate\MES\Jobs\ProcessMachineMessageJob::class, 1);
 });
 
 it('drops a topic of no source, of an inactive source, or of two sources', function (): void {
@@ -115,7 +115,7 @@ it('drops an invalid envelope with one open incident naming the topic and the er
 
 it('wraps a sparkplug payload with its topic and gives the bytes back untouched', function (): void {
     // The sparkplug_b normaliser arrives in a later task; this test is about what the ingest stores.
-    resolve(Modules\MES\Machine\Normalizers\NormalizerRegistry::class)->register(new Modules\MES\Tests\Support\StubNormalizer('sparkplug_b'));
+    resolve(Laraplate\MES\Machine\Normalizers\NormalizerRegistry::class)->register(new Laraplate\MES\Tests\Support\StubNormalizer('sparkplug_b'));
     $source = MachineSource::factory()->mqtt()->create(['code' => 'sp', 'mqtt_topic' => 'spBv1.0/plant/#', 'normalizer' => 'sparkplug_b']);
     $bytes = "\x08\xff\x00\xfe\x80binary";
     $topic = 'spBv1.0/plant/DDATA/node/dev';

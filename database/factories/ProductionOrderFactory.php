@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Database\Factories;
+namespace Laraplate\MES\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Item;
-use Modules\ERP\Models\Warehouse;
-use Modules\MES\Enums\ProductionOrderStatus;
-use Modules\MES\Models\ProductionOrder;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Item;
+use Laraplate\ERP\Models\Warehouse;
+use Laraplate\MES\Enums\ProductionOrderStatus;
+use Laraplate\MES\Models\ProductionOrder;
 use Override;
 
 /**

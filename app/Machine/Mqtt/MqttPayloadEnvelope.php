@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\Mqtt;
+namespace Laraplate\MES\Machine\Mqtt;
 
 use JsonException;
-use Modules\MES\Machine\Normalizers\UnreadableMachinePayload;
+use Laraplate\MES\Machine\Normalizers\UnreadableMachinePayload;
 
 /**
  * What the inbox stores for a message whose payload is binary and whose topic matters (Sparkplug B):

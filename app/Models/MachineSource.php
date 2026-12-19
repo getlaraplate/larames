@@ -2,24 +2,24 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Models;
+namespace Laraplate\MES\Models;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
-use Modules\Core\Contracts\RestrictsCrudWrites;
-use Modules\Core\Enums\CoreTables;
-use Modules\Core\Models\Concerns\DeniesGenericCrudWrites;
-use Modules\Core\Models\User;
-use Modules\Core\Overrides\Model;
-use Modules\ERP\Concerns\BelongsToCompany;
-use Modules\ERP\Enums\ERPTables;
-use Modules\MES\Database\Factories\MachineSourceFactory;
-use Modules\MES\Enums\MachineTransport;
-use Modules\MES\Enums\MESTables;
-use Modules\MES\Machine\Mqtt\MqttMessageRouter;
+use Laraplate\Core\Contracts\RestrictsCrudWrites;
+use Laraplate\Core\Enums\CoreTables;
+use Laraplate\Core\Models\Concerns\DeniesGenericCrudWrites;
+use Laraplate\Core\Models\User;
+use Laraplate\Core\Overrides\Model;
+use Laraplate\ERP\Concerns\BelongsToCompany;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\MES\Database\Factories\MachineSourceFactory;
+use Laraplate\MES\Enums\MachineTransport;
+use Laraplate\MES\Enums\MESTables;
+use Laraplate\MES\Machine\Mqtt\MqttMessageRouter;
 use Override;
 
 /**
@@ -165,7 +165,7 @@ final class MachineSource extends Model implements RestrictsCrudWrites
 
     /**
      * The configuration version the source's edge agent is served. Changed only by
-     * {@see \Modules\MES\Machine\MachineAgentConfigService}, like `last_config_version`, so neither is fillable.
+     * {@see \Laraplate\MES\Machine\MachineAgentConfigService}, like `last_config_version`, so neither is fillable.
      *
      * @return BelongsTo<MachineAgentConfig, $this>
      */

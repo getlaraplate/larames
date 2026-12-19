@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Services;
+namespace Laraplate\MES\Services;
 
 use Illuminate\Database\Eloquent\Builder;
-use Modules\MES\Enums\NonConformanceStatus;
-use Modules\MES\Enums\QualityCheckStatus;
-use Modules\MES\Models\NonConformance;
-use Modules\MES\Models\QualityCheck;
-use Modules\MES\Models\QualityCheckMeasurement;
-use Modules\MES\Models\QualityPlanCharacteristic;
+use Laraplate\MES\Enums\NonConformanceStatus;
+use Laraplate\MES\Enums\QualityCheckStatus;
+use Laraplate\MES\Models\NonConformance;
+use Laraplate\MES\Models\QualityCheck;
+use Laraplate\MES\Models\QualityCheckMeasurement;
+use Laraplate\MES\Models\QualityPlanCharacteristic;
 
 /**
  * Records measurements on a quality check and resolves the check against their tolerance limits, opening a

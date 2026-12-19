@@ -8,17 +8,17 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Queue;
-use Modules\MES\Machine\Mqtt\MachineBridge;
-use Modules\MES\Machine\Mqtt\MqttConnectionLost;
-use Modules\MES\Machine\Mqtt\MqttConnectionSettings;
-use Modules\MES\Machine\Mqtt\MqttIngest;
-use Modules\MES\Machine\Mqtt\MqttMessage;
-use Modules\MES\Machine\Mqtt\MqttMessageRouter;
-use Modules\MES\Models\MachineMessage;
-use Modules\MES\Models\MachineSource;
-use Modules\MES\Tests\Support\FakeMachineMessageSubscriber;
-use Modules\MES\Tests\Support\FlakyMessageHandler;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Machine\Mqtt\MachineBridge;
+use Laraplate\MES\Machine\Mqtt\MqttConnectionLost;
+use Laraplate\MES\Machine\Mqtt\MqttConnectionSettings;
+use Laraplate\MES\Machine\Mqtt\MqttIngest;
+use Laraplate\MES\Machine\Mqtt\MqttMessage;
+use Laraplate\MES\Machine\Mqtt\MqttMessageRouter;
+use Laraplate\MES\Models\MachineMessage;
+use Laraplate\MES\Models\MachineSource;
+use Laraplate\MES\Tests\Support\FakeMachineMessageSubscriber;
+use Laraplate\MES\Tests\Support\FlakyMessageHandler;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 
@@ -41,7 +41,7 @@ function bridgeEnvelope(string $id): string
     ], JSON_THROW_ON_ERROR);
 }
 
-function makeBridge(FakeMachineMessageSubscriber $subscriber, ?callable $sleep = null, ?callable $after = null, ?Modules\MES\Machine\Mqtt\MqttMessageHandler $handler = null): MachineBridge
+function makeBridge(FakeMachineMessageSubscriber $subscriber, ?callable $sleep = null, ?callable $after = null, ?Laraplate\MES\Machine\Mqtt\MqttMessageHandler $handler = null): MachineBridge
 {
     return new MachineBridge($subscriber, resolve(MqttMessageRouter::class), $handler ?? resolve(MqttIngest::class), $sleep, $after);
 }

@@ -7,15 +7,15 @@ use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
-use Modules\MES\Enums\MachineState;
-use Modules\MES\Enums\SignalRole;
-use Modules\MES\Machine\MachineWatchdog;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineIncident;
-use Modules\MES\Models\MachineSignal;
-use Modules\MES\Models\MachineSource;
-use Modules\MES\Models\MachineStateInterval;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Enums\MachineState;
+use Laraplate\MES\Enums\SignalRole;
+use Laraplate\MES\Machine\MachineWatchdog;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineIncident;
+use Laraplate\MES\Models\MachineSignal;
+use Laraplate\MES\Models\MachineSource;
+use Laraplate\MES\Models\MachineStateInterval;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 

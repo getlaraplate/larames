@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\Mqtt;
+namespace Laraplate\MES\Machine\Mqtt;
 
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use JsonException;
-use Modules\MES\Enums\MachineIncidentType;
-use Modules\MES\Enums\MachineTransport;
-use Modules\MES\Machine\Data\InboxResult;
-use Modules\MES\Machine\MachineIncidentRecorder;
-use Modules\MES\Machine\MachineMessageInbox;
-use Modules\MES\Machine\Normalizers\UnreadableMachinePayload;
-use Modules\MES\Machine\Protocol\MachineEnvelopeValidator;
-use Modules\MES\Models\MachineSource;
+use Laraplate\MES\Enums\MachineIncidentType;
+use Laraplate\MES\Enums\MachineTransport;
+use Laraplate\MES\Machine\Data\InboxResult;
+use Laraplate\MES\Machine\MachineIncidentRecorder;
+use Laraplate\MES\Machine\MachineMessageInbox;
+use Laraplate\MES\Machine\Normalizers\UnreadableMachinePayload;
+use Laraplate\MES\Machine\Protocol\MachineEnvelopeValidator;
+use Laraplate\MES\Models\MachineSource;
 
 /**
  * One message from the broker into the inbox. There is nobody to answer, so a message that cannot be

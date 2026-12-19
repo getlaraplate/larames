@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Modules\MES\Enums\MESTables;
+use Laraplate\MES\Enums\MESTables;
 
 it('ships the machine connectivity defaults', function (): void {
     expect(config()->string('mes.machine.queue'))->toBe('mes-machine')

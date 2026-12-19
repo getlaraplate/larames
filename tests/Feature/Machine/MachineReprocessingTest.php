@@ -6,18 +6,18 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Queue;
-use Modules\MES\Enums\MachineMessageStatus;
-use Modules\MES\Enums\SignalRole;
-use Modules\MES\Events\ProcessValuesSampled;
-use Modules\MES\Jobs\ProcessMachineMessageJob;
-use Modules\MES\Jobs\ReprocessMachineMessagesJob;
-use Modules\MES\Machine\MachineMessageReprocessor;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineMessage;
-use Modules\MES\Models\MachineSignal;
-use Modules\MES\Models\MachineSource;
-use Modules\MES\Models\UnmappedSignal;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Enums\MachineMessageStatus;
+use Laraplate\MES\Enums\SignalRole;
+use Laraplate\MES\Events\ProcessValuesSampled;
+use Laraplate\MES\Jobs\ProcessMachineMessageJob;
+use Laraplate\MES\Jobs\ReprocessMachineMessagesJob;
+use Laraplate\MES\Machine\MachineMessageReprocessor;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineMessage;
+use Laraplate\MES\Models\MachineSignal;
+use Laraplate\MES\Models\MachineSource;
+use Laraplate\MES\Models\UnmappedSignal;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 
@@ -70,7 +70,7 @@ it('a mapping fix followed by reprocess resolves the sample and keeps the other 
         ]]],
     ], JSON_THROW_ON_ERROR);
     $message = MachineMessage::factory()->create(['source_id' => $source->id, 'message_id' => 'm-fix', 'payload' => $payload]);
-    (new ProcessMachineMessageJob($message->id, $source->id))->handle(resolve(Modules\MES\Machine\Normalizers\NormalizerRegistry::class), resolve(Modules\MES\Machine\MachineMessageProcessor::class));
+    (new ProcessMachineMessageJob($message->id, $source->id))->handle(resolve(Laraplate\MES\Machine\Normalizers\NormalizerRegistry::class), resolve(Laraplate\MES\Machine\MachineMessageProcessor::class));
     expect(UnmappedSignal::query()->pluck('seen_count', 'signal_key')->all())->toBe(['s1' => 1, 's2' => 1]);
     Event::assertNotDispatched(ProcessValuesSampled::class);
 

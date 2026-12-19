@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Models;
+namespace Laraplate\MES\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
@@ -10,15 +10,15 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Unique;
-use Modules\Core\Contracts\IActivatableModel;
-use Modules\Core\Models\Concerns\HasActivation;
-use Modules\Core\Overrides\Model;
-use Modules\ERP\Concerns\BelongsToCompany;
-use Modules\ERP\Enums\ERPTables;
-use Modules\MES\Database\Factories\WorkCenterFactory;
-use Modules\MES\Enums\MachineState;
-use Modules\MES\Enums\MESTables;
-use Modules\MES\Enums\WorkCenterType;
+use Laraplate\Core\Contracts\IActivatableModel;
+use Laraplate\Core\Models\Concerns\HasActivation;
+use Laraplate\Core\Overrides\Model;
+use Laraplate\ERP\Concerns\BelongsToCompany;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\MES\Database\Factories\WorkCenterFactory;
+use Laraplate\MES\Enums\MachineState;
+use Laraplate\MES\Enums\MESTables;
+use Laraplate\MES\Enums\WorkCenterType;
 use Override;
 
 /**

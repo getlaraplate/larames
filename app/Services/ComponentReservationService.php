@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Services;
+namespace Laraplate\MES\Services;
 
-use function Modules\ERP\Helpers\with_company;
+use function Laraplate\ERP\Helpers\with_company;
 
 use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
-use Modules\ERP\Enums\StockReservationState;
-use Modules\ERP\Exceptions\InsufficientStockException;
-use Modules\ERP\Services\Inventory\StockReservationService;
-use Modules\ERP\Support\Decimal;
-use Modules\MES\Models\ProductionOrder;
+use Laraplate\ERP\Enums\StockReservationState;
+use Laraplate\ERP\Exceptions\InsufficientStockException;
+use Laraplate\ERP\Services\Inventory\StockReservationService;
+use Laraplate\ERP\Support\Decimal;
+use Laraplate\MES\Models\ProductionOrder;
 
 /**
  * Holds, frees and closes ERP stock reservations for a production order's BOM

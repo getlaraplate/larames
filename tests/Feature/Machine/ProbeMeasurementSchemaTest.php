@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\MES\Models\QualityCheckMeasurement;
-use Modules\MES\Models\QualityPlanCharacteristic;
-use Modules\MES\Models\UnattributedMeasurement;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Models\QualityCheckMeasurement;
+use Laraplate\MES\Models\QualityPlanCharacteristic;
+use Laraplate\MES\Models\UnattributedMeasurement;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 

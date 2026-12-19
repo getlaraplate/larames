@@ -4,19 +4,19 @@ declare(strict_types=1);
 
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\MES\Enums\MachineMessageStatus;
-use Modules\MES\Enums\SignalRole;
-use Modules\MES\Events\PartsCounted;
-use Modules\MES\Jobs\ProcessMachineMessageJob;
-use Modules\MES\Listeners\PartsCountRecorder;
-use Modules\MES\Machine\Data\NormalizedSample;
-use Modules\MES\Machine\Data\ResolvedSample;
-use Modules\MES\Models\MachineCount;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineMessage;
-use Modules\MES\Models\MachineSignal;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Enums\MachineMessageStatus;
+use Laraplate\MES\Enums\SignalRole;
+use Laraplate\MES\Events\PartsCounted;
+use Laraplate\MES\Jobs\ProcessMachineMessageJob;
+use Laraplate\MES\Listeners\PartsCountRecorder;
+use Laraplate\MES\Machine\Data\NormalizedSample;
+use Laraplate\MES\Machine\Data\ResolvedSample;
+use Laraplate\MES\Models\MachineCount;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineMessage;
+use Laraplate\MES\Models\MachineSignal;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 
@@ -101,7 +101,7 @@ it('handles a rollover and a reset without a negative delta', function (): void 
 
 it('stores the same rows when the same samples arrive twice', function (): void {
     $rig = countRig();
-    $operation = Modules\MES\Models\ProductionOrderOperation::factory()->create();
+    $operation = Laraplate\MES\Models\ProductionOrderOperation::factory()->create();
     $samples = ['good=100@08:00:00', 'good=130@08:01:00', "good=150@08:02:00#{$operation->id}"];
 
     feedCounts($rig, $samples);
@@ -123,7 +123,7 @@ it('inserts a late sample by its time and recomputes the delta of the row after 
 
 it('uses a delta counter as received and keeps the attribution', function (): void {
     $rig = countRig(['mode' => 'delta']);
-    $operation = Modules\MES\Models\ProductionOrderOperation::factory()->create();
+    $operation = Laraplate\MES\Models\ProductionOrderOperation::factory()->create();
 
     feedCounts($rig, ["good=4@08:00:00#{$operation->id}", 'good=6@08:01:00']);
 

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Observers;
+namespace Laraplate\MES\Observers;
 
-use Modules\MES\Machine\SignalResolver;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineSignal;
+use Laraplate\MES\Machine\SignalResolver;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineSignal;
 
 /**
  * Forgets the cached signal map of a source whenever its devices or their signals change.

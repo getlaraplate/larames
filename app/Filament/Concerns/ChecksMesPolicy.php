@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Concerns;
+namespace Laraplate\MES\Filament\Concerns;
 
 use Illuminate\Database\Eloquent\Model;
-use Modules\Core\Models\User;
-use Modules\MES\Policies\MesModelPolicy;
+use Laraplate\Core\Models\User;
+use Laraplate\MES\Policies\MesModelPolicy;
 
 /**
  * Header actions are shown by the same policy as the domain actions of the generic CRUD (state guard

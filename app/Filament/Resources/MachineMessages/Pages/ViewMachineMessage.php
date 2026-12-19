@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\MachineMessages\Pages;
+namespace Laraplate\MES\Filament\Resources\MachineMessages\Pages;
 
 use Filament\Infolists\Components\TextEntry;
 use Filament\Resources\Pages\ViewRecord;
 use Filament\Schemas\Schema;
-use Modules\MES\Filament\Resources\MachineMessages\MachineMessageResource;
+use Laraplate\MES\Filament\Resources\MachineMessages\MachineMessageResource;
 use Override;
 
 final class ViewMachineMessage extends ViewRecord

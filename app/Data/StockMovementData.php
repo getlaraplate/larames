@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Data;
+namespace Laraplate\MES\Data;
 
 use DateTimeInterface;
 

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\Downtimes\Pages;
+namespace Laraplate\MES\Filament\Resources\Downtimes\Pages;
 
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
-use Modules\MES\Filament\Resources\Downtimes\DowntimeResource;
+use Laraplate\MES\Filament\Resources\Downtimes\DowntimeResource;
 use Override;
 
 final class ListDowntimes extends ListRecords

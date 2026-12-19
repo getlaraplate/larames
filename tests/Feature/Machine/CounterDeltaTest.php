@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Modules\MES\Machine\Counts\CounterDelta;
+use Laraplate\MES\Machine\Counts\CounterDelta;
 
 it('computes the delta of a cumulative counter', function (): void {
     expect(CounterDelta::between(100.0, 130.0, 'cumulative', null))->toBe(30.0)

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\WorkCenters\Schemas;
+namespace Laraplate\MES\Filament\Resources\WorkCenters\Schemas;
 
 use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\Repeater;
@@ -11,8 +11,8 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\TimePicker;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
-use Modules\Core\Filament\Utils\HasForm;
-use Modules\MES\Enums\WorkCenterType;
+use Laraplate\Core\Filament\Utils\HasForm;
+use Laraplate\MES\Enums\WorkCenterType;
 
 final class WorkCenterForm
 {

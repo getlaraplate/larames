@@ -5,25 +5,25 @@ declare(strict_types=1);
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Log;
-use Modules\ERP\Enums\StockReservationState;
-use Modules\ERP\Models\StockReservation;
-use Modules\ERP\Services\Inventory\StockMovementService;
-use Modules\ERP\Services\Inventory\StockReservationService;
-use Modules\MES\Contracts\StockMovementRecorder;
-use Modules\MES\Contracts\StockReader;
-use Modules\MES\Data\StockMovementData;
-use Modules\MES\Enums\ConsumptionMethod;
-use Modules\MES\Enums\ProductionOrderStatus;
-use Modules\MES\Events\MaterialShortageDetected;
-use Modules\MES\Jobs\BackflushMaterialsJob;
-use Modules\MES\Models\Bom;
-use Modules\MES\Models\BomLine;
-use Modules\MES\Models\MaterialConsumption;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\ProductionOrderOperation;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Services\ProductionOrderService;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\ERP\Enums\StockReservationState;
+use Laraplate\ERP\Models\StockReservation;
+use Laraplate\ERP\Services\Inventory\StockMovementService;
+use Laraplate\ERP\Services\Inventory\StockReservationService;
+use Laraplate\MES\Contracts\StockMovementRecorder;
+use Laraplate\MES\Contracts\StockReader;
+use Laraplate\MES\Data\StockMovementData;
+use Laraplate\MES\Enums\ConsumptionMethod;
+use Laraplate\MES\Enums\ProductionOrderStatus;
+use Laraplate\MES\Events\MaterialShortageDetected;
+use Laraplate\MES\Jobs\BackflushMaterialsJob;
+use Laraplate\MES\Models\Bom;
+use Laraplate\MES\Models\BomLine;
+use Laraplate\MES\Models\MaterialConsumption;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Services\ProductionOrderService;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 
@@ -39,7 +39,7 @@ const RESERVATION_LINE_ID = 7001;
  * Build a draft production order with a single backflushed component line and
  * optionally seed on-hand stock for that component in its warehouse.
  *
- * @return array{company: Modules\ERP\Models\Company, component: Modules\ERP\Models\Item, warehouse: Modules\ERP\Models\Warehouse, order: ProductionOrder, line_id: int}
+ * @return array{company: Laraplate\ERP\Models\Company, component: Laraplate\ERP\Models\Item, warehouse: Laraplate\ERP\Models\Warehouse, order: ProductionOrder, line_id: int}
  */
 function reservableOrder(int $on_hand, float $per_unit = 2.0, float $planned = 10.0): array
 {
@@ -114,7 +114,7 @@ function lineReservedQuantity(int $line_id): string
  * A finished item with one backflushed component line in its active BOM, plus
  * seeded component stock, so orders can be built from it through the service.
  *
- * @return array{company: Modules\ERP\Models\Company, finished: Modules\ERP\Models\Item, component: Modules\ERP\Models\Item, warehouse: Modules\ERP\Models\Warehouse}
+ * @return array{company: Laraplate\ERP\Models\Company, finished: Laraplate\ERP\Models\Item, component: Laraplate\ERP\Models\Item, warehouse: Laraplate\ERP\Models\Warehouse}
  */
 function sharedBomItem(float $per_unit, int $on_hand): array
 {
@@ -151,7 +151,7 @@ function sharedBomItem(float $per_unit, int $on_hand): array
 }
 
 /**
- * @param  array{company: Modules\ERP\Models\Company, finished: Modules\ERP\Models\Item, component: Modules\ERP\Models\Item, warehouse: Modules\ERP\Models\Warehouse}  $ctx
+ * @param  array{company: Laraplate\ERP\Models\Company, finished: Laraplate\ERP\Models\Item, component: Laraplate\ERP\Models\Item, warehouse: Laraplate\ERP\Models\Warehouse}  $ctx
  */
 function orderFromSharedBom(array $ctx, float $planned): ProductionOrder
 {

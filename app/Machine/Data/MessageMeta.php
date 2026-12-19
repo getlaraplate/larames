@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\Data;
+namespace Laraplate\MES\Machine\Data;
 
 use Carbon\CarbonImmutable;
 

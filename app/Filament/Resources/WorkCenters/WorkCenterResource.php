@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\WorkCenters;
+namespace Laraplate\MES\Filament\Resources\WorkCenters;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -10,13 +10,13 @@ use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\MES\Filament\Resources\WorkCenters\Pages\CreateWorkCenter;
-use Modules\MES\Filament\Resources\WorkCenters\Pages\EditWorkCenter;
-use Modules\MES\Filament\Resources\WorkCenters\Pages\ListWorkCenters;
-use Modules\MES\Filament\Resources\WorkCenters\Schemas\WorkCenterForm;
-use Modules\MES\Filament\Resources\WorkCenters\Tables\WorkCentersTable;
-use Modules\MES\Models\WorkCenter;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\MES\Filament\Resources\WorkCenters\Pages\CreateWorkCenter;
+use Laraplate\MES\Filament\Resources\WorkCenters\Pages\EditWorkCenter;
+use Laraplate\MES\Filament\Resources\WorkCenters\Pages\ListWorkCenters;
+use Laraplate\MES\Filament\Resources\WorkCenters\Schemas\WorkCenterForm;
+use Laraplate\MES\Filament\Resources\WorkCenters\Tables\WorkCentersTable;
+use Laraplate\MES\Models\WorkCenter;
 use Override;
 use UnitEnum;
 

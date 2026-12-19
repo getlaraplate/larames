@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Services;
+namespace Laraplate\MES\Services;
 
-use Modules\ERP\Casts\StockMovementDirection;
-use Modules\ERP\Models\StockMovement;
-use Modules\MES\Contracts\ProductionCostReader;
-use Modules\MES\Models\ProductionOrder;
+use Laraplate\ERP\Casts\StockMovementDirection;
+use Laraplate\ERP\Models\StockMovement;
+use Laraplate\MES\Contracts\ProductionCostReader;
+use Laraplate\MES\Models\ProductionOrder;
 
 /**
  * Adapter summing the ERP stock-out movements sourced to a production order. The

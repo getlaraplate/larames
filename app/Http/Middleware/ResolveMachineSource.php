@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Http\Middleware;
+namespace Laraplate\MES\Http\Middleware;
 
 use Closure;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -11,12 +11,12 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use InvalidArgumentException;
-use Modules\Core\Http\Controllers\Controller;
-use Modules\Core\Services\Authorization\AuthorizationService;
-use Modules\MES\Enums\MachineIncidentType;
-use Modules\MES\Machine\MachineIncidentRecorder;
-use Modules\MES\Machine\MachineSourceResolver;
-use Modules\MES\Models\MachineSource;
+use Laraplate\Core\Http\Controllers\Controller;
+use Laraplate\Core\Services\Authorization\AuthorizationService;
+use Laraplate\MES\Enums\MachineIncidentType;
+use Laraplate\MES\Machine\MachineIncidentRecorder;
+use Laraplate\MES\Machine\MachineSourceResolver;
+use Laraplate\MES\Models\MachineSource;
 use Symfony\Component\HttpFoundation\Response;
 
 /**

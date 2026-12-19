@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
-use Modules\MES\Models\BomLine;
-use Modules\MES\Models\RoutingOperation;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Models\BomLine;
+use Laraplate\MES\Models\RoutingOperation;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 

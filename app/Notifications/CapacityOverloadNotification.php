@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Notifications;
+namespace Laraplate\MES\Notifications;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
-use Modules\MES\Events\CapacityOverloadDetected;
+use Laraplate\MES\Events\CapacityOverloadDetected;
 
 /**
  * Tells the planners that work started on a work center whose load for the day

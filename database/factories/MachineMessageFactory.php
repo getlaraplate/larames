@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Database\Factories;
+namespace Laraplate\MES\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
-use Modules\MES\Database\Factories\Concerns\UsesDefaultCompany;
-use Modules\MES\Enums\MachineMessageStatus;
-use Modules\MES\Enums\MachineTransport;
-use Modules\MES\Models\MachineMessage;
-use Modules\MES\Models\MachineSource;
+use Laraplate\MES\Database\Factories\Concerns\UsesDefaultCompany;
+use Laraplate\MES\Enums\MachineMessageStatus;
+use Laraplate\MES\Enums\MachineTransport;
+use Laraplate\MES\Models\MachineMessage;
+use Laraplate\MES\Models\MachineSource;
 use Override;
 
 /**

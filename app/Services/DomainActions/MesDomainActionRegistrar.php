@@ -2,43 +2,43 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Services\DomainActions;
+namespace Laraplate\MES\Services\DomainActions;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 use InvalidArgumentException;
-use Modules\Core\Models\User;
-use Modules\Core\Services\Crud\DomainActionRegistry;
-use Modules\MES\Enums\DowntimeCause;
-use Modules\MES\Enums\NonConformanceDisposition;
-use Modules\MES\Machine\MachineMessageReprocessor;
-use Modules\MES\Machine\MachineProfileService;
-use Modules\MES\Models\Bom;
-use Modules\MES\Models\Downtime;
-use Modules\MES\Models\LotNumber;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineMessage;
-use Modules\MES\Models\MachineProfile;
-use Modules\MES\Models\MachineSource;
-use Modules\MES\Models\NonConformance;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\ProductionOrderOperation;
-use Modules\MES\Models\QualityCheck;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Services\BomExplosionService;
-use Modules\MES\Services\DowntimeService;
-use Modules\MES\Services\LotTracingService;
-use Modules\MES\Services\MaterialConsumptionService;
-use Modules\MES\Services\NonConformanceService;
-use Modules\MES\Services\ProductionOrderOperationService;
-use Modules\MES\Services\ProductionOrderService;
-use Modules\MES\Services\QualityCheckService;
+use Laraplate\Core\Models\User;
+use Laraplate\Core\Services\Crud\DomainActionRegistry;
+use Laraplate\MES\Enums\DowntimeCause;
+use Laraplate\MES\Enums\NonConformanceDisposition;
+use Laraplate\MES\Machine\MachineMessageReprocessor;
+use Laraplate\MES\Machine\MachineProfileService;
+use Laraplate\MES\Models\Bom;
+use Laraplate\MES\Models\Downtime;
+use Laraplate\MES\Models\LotNumber;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineMessage;
+use Laraplate\MES\Models\MachineProfile;
+use Laraplate\MES\Models\MachineSource;
+use Laraplate\MES\Models\NonConformance;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Models\QualityCheck;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Services\BomExplosionService;
+use Laraplate\MES\Services\DowntimeService;
+use Laraplate\MES\Services\LotTracingService;
+use Laraplate\MES\Services\MaterialConsumptionService;
+use Laraplate\MES\Services\NonConformanceService;
+use Laraplate\MES\Services\ProductionOrderOperationService;
+use Laraplate\MES\Services\ProductionOrderService;
+use Laraplate\MES\Services\QualityCheckService;
 
 /**
  * Maps MES domain actions onto the services that implement them.
  *
  * Handlers stay thin: state guards and permissions live in
- * {@see \Modules\MES\Policies\MesModelPolicy} and the services, exactly as they
+ * {@see \Laraplate\MES\Policies\MesModelPolicy} and the services, exactly as they
  * do for the Filament actions that drive the same code.
  */
 final class MesDomainActionRegistrar

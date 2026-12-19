@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Listeners;
+namespace Laraplate\MES\Listeners;
 
 use function user_class;
 
@@ -11,8 +11,8 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Notification;
-use Modules\MES\Events\OutOfToleranceMeasured;
-use Modules\MES\Notifications\OutOfToleranceNotification;
+use Laraplate\MES\Events\OutOfToleranceMeasured;
+use Laraplate\MES\Notifications\OutOfToleranceNotification;
 
 /**
  * Notifies the configured recipients when a probe measured a value outside the
@@ -51,7 +51,7 @@ final class NotifyOutOfTolerance implements ShouldQueue
     }
 
     /**
-     * @return Collection<int, \Modules\Core\Models\User>
+     * @return Collection<int, \Laraplate\Core\Models\User>
      */
     private function recipients(): Collection
     {

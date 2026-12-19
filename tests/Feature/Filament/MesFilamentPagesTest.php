@@ -6,44 +6,44 @@ use Filament\Facades\Filament;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Models\User;
+use Laraplate\Core\Services\PerModelSettingResolver;
+use Laraplate\MES\Enums\ProductionOrderOperationStatus;
+use Laraplate\MES\Enums\ProductionOrderStatus;
+use Laraplate\MES\Filament\Resources\Boms\Pages\EditBom;
+use Laraplate\MES\Filament\Resources\Boms\Pages\ListBoms;
+use Laraplate\MES\Filament\Resources\Downtimes\Pages\ListDowntimes;
+use Laraplate\MES\Filament\Resources\NonConformances\Pages\ListNonConformances;
+use Laraplate\MES\Filament\Resources\ProductionOrders\Pages\EditProductionOrder;
+use Laraplate\MES\Filament\Resources\ProductionOrders\Pages\ListProductionOrders;
+use Laraplate\MES\Filament\Resources\ProductionOrders\RelationManagers\LotNumbersRelationManager;
+use Laraplate\MES\Filament\Resources\ProductionOrders\RelationManagers\MaterialConsumptionsRelationManager;
+use Laraplate\MES\Filament\Resources\ProductionOrders\RelationManagers\OperationsRelationManager;
+use Laraplate\MES\Filament\Resources\ProductionOrders\RelationManagers\QualityChecksRelationManager;
+use Laraplate\MES\Filament\Resources\QualityChecks\Pages\ListQualityChecks;
+use Laraplate\MES\Filament\Resources\QualityPlans\Pages\ListQualityPlans;
+use Laraplate\MES\Filament\Resources\Routings\Pages\ListRoutings;
+use Laraplate\MES\Filament\Resources\Shifts\Pages\ListShifts;
+use Laraplate\MES\Filament\Resources\WorkCenters\Pages\CreateWorkCenter;
+use Laraplate\MES\Filament\Resources\WorkCenters\Pages\EditWorkCenter;
+use Laraplate\MES\Filament\Resources\WorkCenters\Pages\ListWorkCenters;
+use Laraplate\MES\Models\Bom;
+use Laraplate\MES\Models\BomLine;
+use Laraplate\MES\Models\Downtime;
+use Laraplate\MES\Models\LotNumber;
+use Laraplate\MES\Models\MaterialConsumption;
+use Laraplate\MES\Models\NonConformance;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Models\QualityCheck;
+use Laraplate\MES\Models\QualityPlan;
+use Laraplate\MES\Models\Routing;
+use Laraplate\MES\Models\Shift;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Models\WorkCenterCalendar;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 use Livewire\Livewire;
-use Modules\Core\Models\Role;
-use Modules\Core\Models\User;
-use Modules\Core\Services\PerModelSettingResolver;
-use Modules\MES\Enums\ProductionOrderOperationStatus;
-use Modules\MES\Enums\ProductionOrderStatus;
-use Modules\MES\Filament\Resources\Boms\Pages\EditBom;
-use Modules\MES\Filament\Resources\Boms\Pages\ListBoms;
-use Modules\MES\Filament\Resources\Downtimes\Pages\ListDowntimes;
-use Modules\MES\Filament\Resources\NonConformances\Pages\ListNonConformances;
-use Modules\MES\Filament\Resources\ProductionOrders\Pages\EditProductionOrder;
-use Modules\MES\Filament\Resources\ProductionOrders\Pages\ListProductionOrders;
-use Modules\MES\Filament\Resources\ProductionOrders\RelationManagers\LotNumbersRelationManager;
-use Modules\MES\Filament\Resources\ProductionOrders\RelationManagers\MaterialConsumptionsRelationManager;
-use Modules\MES\Filament\Resources\ProductionOrders\RelationManagers\OperationsRelationManager;
-use Modules\MES\Filament\Resources\ProductionOrders\RelationManagers\QualityChecksRelationManager;
-use Modules\MES\Filament\Resources\QualityChecks\Pages\ListQualityChecks;
-use Modules\MES\Filament\Resources\QualityPlans\Pages\ListQualityPlans;
-use Modules\MES\Filament\Resources\Routings\Pages\ListRoutings;
-use Modules\MES\Filament\Resources\Shifts\Pages\ListShifts;
-use Modules\MES\Filament\Resources\WorkCenters\Pages\CreateWorkCenter;
-use Modules\MES\Filament\Resources\WorkCenters\Pages\EditWorkCenter;
-use Modules\MES\Filament\Resources\WorkCenters\Pages\ListWorkCenters;
-use Modules\MES\Models\Bom;
-use Modules\MES\Models\BomLine;
-use Modules\MES\Models\Downtime;
-use Modules\MES\Models\LotNumber;
-use Modules\MES\Models\MaterialConsumption;
-use Modules\MES\Models\NonConformance;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\ProductionOrderOperation;
-use Modules\MES\Models\QualityCheck;
-use Modules\MES\Models\QualityPlan;
-use Modules\MES\Models\Routing;
-use Modules\MES\Models\Shift;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Models\WorkCenterCalendar;
-use Modules\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 
@@ -261,13 +261,13 @@ it('hides the transition actions from a user without the domain permissions', fu
 });
 
 /**
- * @return array{0: WorkCenter, 1: Modules\MES\Models\MachineDevice}
+ * @return array{0: WorkCenter, 1: Laraplate\MES\Models\MachineDevice}
  */
 function connectedWorkCenterForFilament(): array
 {
     $work_center = WorkCenter::factory()->create();
-    $device = Modules\MES\Models\MachineDevice::factory()->create(['work_center_id' => $work_center->id, 'company_id' => $work_center->company_id]);
-    Modules\MES\Models\MachineSignal::factory()->create(['device_id' => $device->id, 'key' => 'state', 'role' => Modules\MES\Enums\SignalRole::State->value, 'config' => ['map' => ['RUN' => 'running']]]);
+    $device = Laraplate\MES\Models\MachineDevice::factory()->create(['work_center_id' => $work_center->id, 'company_id' => $work_center->company_id]);
+    Laraplate\MES\Models\MachineSignal::factory()->create(['device_id' => $device->id, 'key' => 'state', 'role' => Laraplate\MES\Enums\SignalRole::State->value, 'config' => ['map' => ['RUN' => 'running']]]);
 
     return [$work_center, $device];
 }
@@ -299,14 +299,14 @@ it('keeps the cause and notes of a machine downtime editable and its times locke
     $downtime = Downtime::writingAsMachine(static fn () => Downtime::factory()->create([
         'company_id' => $work_center->company_id,
         'work_center_id' => $work_center->id,
-        'source' => Modules\MES\Enums\DowntimeSource::Machine->value,
+        'source' => Laraplate\MES\Enums\DowntimeSource::Machine->value,
         'machine_device_id' => $device->id,
-        'cause' => Modules\MES\Enums\DowntimeCause::Unclassified->value,
+        'cause' => Laraplate\MES\Enums\DowntimeCause::Unclassified->value,
         'started_at' => '2026-10-05 08:00:00',
         'ended_at' => '2026-10-05 09:00:00',
     ]));
 
-    Livewire::test(Modules\MES\Filament\Resources\Downtimes\Pages\EditDowntime::class, ['record' => $downtime->getKey()])
+    Livewire::test(Laraplate\MES\Filament\Resources\Downtimes\Pages\EditDowntime::class, ['record' => $downtime->getKey()])
         ->assertFormFieldIsDisabled('started_at')
         ->assertFormFieldIsDisabled('ended_at')
         ->assertFormFieldIsEnabled('cause')
@@ -315,7 +315,7 @@ it('keeps the cause and notes of a machine downtime editable and its times locke
         ->assertHasNoFormErrors();
 
     $fresh = Downtime::withoutGlobalScopes()->findOrFail($downtime->id);
-    expect($fresh->cause)->toBe(Modules\MES\Enums\DowntimeCause::Breakdown)
+    expect($fresh->cause)->toBe(Laraplate\MES\Enums\DowntimeCause::Breakdown)
         ->and($fresh->notes)->toBe('Belt snapped')
         ->and($fresh->ended_at->format('H:i'))->toBe('09:00');
 
@@ -327,7 +327,7 @@ it('lists machine downtimes with their source', function (): void {
     $downtime = Downtime::writingAsMachine(static fn () => Downtime::factory()->create([
         'company_id' => $work_center->company_id,
         'work_center_id' => $work_center->id,
-        'source' => Modules\MES\Enums\DowntimeSource::Machine->value,
+        'source' => Laraplate\MES\Enums\DowntimeSource::Machine->value,
         'machine_device_id' => $device->id,
         'alarm_code' => 'E42',
         'started_at' => '2026-10-05 08:00:00',
@@ -337,7 +337,7 @@ it('lists machine downtimes with their source', function (): void {
     $list = Livewire::test(ListDowntimes::class)->assertOk();
     expect($list->instance()->getTableRecords()->modelKeys())->toContain($downtime->getKey());
 
-    $list->assertTableColumnStateSet('source', Modules\MES\Enums\DowntimeSource::Machine, $downtime)
+    $list->assertTableColumnStateSet('source', Laraplate\MES\Enums\DowntimeSource::Machine, $downtime)
         ->assertTableColumnStateSet('alarm_code', 'E42', $downtime)
         ->assertTableColumnStateSet('device.external_id', $device->external_id, $downtime);
 });
@@ -345,7 +345,7 @@ it('lists machine downtimes with their source', function (): void {
 it('refuses a manual downtime for a connected work center and stores nothing', function (): void {
     [$work_center] = connectedWorkCenterForFilament();
 
-    Livewire::test(Modules\MES\Filament\Resources\Downtimes\Pages\CreateDowntime::class)
+    Livewire::test(Laraplate\MES\Filament\Resources\Downtimes\Pages\CreateDowntime::class)
         ->fillForm([
             'company_id' => $work_center->company_id,
             'work_center_id' => $work_center->id,
@@ -367,15 +367,15 @@ it('stores no list of downtime states when none is ticked, so the defaults apply
 
     $fresh = WorkCenter::withoutGlobalScopes()->findOrFail($work_center->id);
     expect($fresh->downtime_states)->toBeNull()
-        ->and($fresh->isDowntimeState(Modules\MES\Enums\MachineState::Fault))->toBeTrue();
+        ->and($fresh->isDowntimeState(Laraplate\MES\Enums\MachineState::Fault))->toBeTrue();
 });
 
 it('never treats offline or running as a downtime state, whatever the list says', function (): void {
     $work_center = WorkCenter::factory()->create(['downtime_states' => ['fault', 'offline', 'running']]);
 
-    expect($work_center->isDowntimeState(Modules\MES\Enums\MachineState::Offline))->toBeFalse()
-        ->and($work_center->isDowntimeState(Modules\MES\Enums\MachineState::Running))->toBeFalse()
-        ->and($work_center->isDowntimeState(Modules\MES\Enums\MachineState::Fault))->toBeTrue();
+    expect($work_center->isDowntimeState(Laraplate\MES\Enums\MachineState::Offline))->toBeFalse()
+        ->and($work_center->isDowntimeState(Laraplate\MES\Enums\MachineState::Running))->toBeFalse()
+        ->and($work_center->isDowntimeState(Laraplate\MES\Enums\MachineState::Fault))->toBeTrue();
 });
 
 it('declares the quantities of an operation from the operations table, with an audit row', function (): void {
@@ -398,7 +398,7 @@ it('declares the quantities of an operation from the operations table, with an a
 it('assigns the unattributed counts of a time range to an operation from the operations table', function (): void {
     $order = ProductionOrder::factory()->create(['quantity_planned' => 1000]);
     $operation = ProductionOrderOperation::factory()->create(['production_order_id' => $order->id]);
-    $count = Modules\MES\Models\MachineCount::factory()->create(['work_center_id' => $operation->work_center_id, 'ts' => '2026-10-05 08:30:00', 'good' => 12]);
+    $count = Laraplate\MES\Models\MachineCount::factory()->create(['work_center_id' => $operation->work_center_id, 'ts' => '2026-10-05 08:30:00', 'good' => 12]);
 
     Livewire::test(OperationsRelationManager::class, ['ownerRecord' => $order, 'pageClass' => EditProductionOrder::class])
         ->callTableAction('assign_counts', $operation, ['from' => '2026-10-05 08:00:00', 'to' => '2026-10-05 09:00:00'])
@@ -409,7 +409,7 @@ it('assigns the unattributed counts of a time range to an operation from the ope
 });
 
 it('proposes the declared good quantity of the last operation when completing an order', function (): void {
-    $order = ProductionOrder::factory()->create(['status' => Modules\MES\Enums\ProductionOrderStatus::InProgress->value]);
+    $order = ProductionOrder::factory()->create(['status' => Laraplate\MES\Enums\ProductionOrderStatus::InProgress->value]);
     ProductionOrderOperation::factory()->create(['production_order_id' => $order->id, 'sequence' => 10, 'declared_good_quantity' => 40]);
     ProductionOrderOperation::factory()->create(['production_order_id' => $order->id, 'sequence' => 20, 'declared_good_quantity' => 37]);
 

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\MachineMessages\Tables;
+namespace Laraplate\MES\Filament\Resources\MachineMessages\Tables;
 
 use Filament\Actions\Action;
 use Filament\Actions\ViewAction;
@@ -11,12 +11,12 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
-use Modules\Core\Models\User;
-use Modules\MES\Enums\MachineMessageStatus;
-use Modules\MES\Machine\MachineMessageReprocessor;
-use Modules\MES\Models\MachineMessage;
-use Modules\MES\Models\MachineSource;
-use Modules\MES\Policies\MesModelPolicy;
+use Laraplate\Core\Models\User;
+use Laraplate\MES\Enums\MachineMessageStatus;
+use Laraplate\MES\Machine\MachineMessageReprocessor;
+use Laraplate\MES\Models\MachineMessage;
+use Laraplate\MES\Models\MachineSource;
+use Laraplate\MES\Policies\MesModelPolicy;
 
 final class MachineMessagesTable
 {

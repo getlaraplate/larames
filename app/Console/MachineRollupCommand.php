@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Console;
+namespace Laraplate\MES\Console;
 
 use Illuminate\Console\Command;
-use Modules\MES\Machine\Process\ProcessValueStore;
+use Laraplate\MES\Machine\Process\ProcessValueStore;
 use Override;
 
 /**
@@ -19,7 +19,7 @@ final class MachineRollupCommand extends Command
     protected $signature = 'mes:machine-rollup';
 
     #[Override]
-    protected $description = 'Roll up the process value samples into minute and hour aggregates <fg=magenta>(✨ Modules\MES)</fg=magenta>';
+    protected $description = 'Roll up the process value samples into minute and hour aggregates <fg=magenta>(✨ Laraplate\MES)</fg=magenta>';
 
     public function handle(ProcessValueStore $store): int
     {

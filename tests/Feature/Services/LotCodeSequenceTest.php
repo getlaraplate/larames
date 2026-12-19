@@ -7,10 +7,10 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
-use Modules\MES\Enums\MESTables;
-use Modules\MES\Models\LotSequence;
-use Modules\MES\Services\LotTracingService;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Enums\MESTables;
+use Laraplate\MES\Models\LotSequence;
+use Laraplate\MES\Services\LotTracingService;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 

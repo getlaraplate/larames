@@ -4,20 +4,20 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Event;
-use Modules\MES\Enums\ProductionOrderOperationStatus;
-use Modules\MES\Enums\ProductionOrderStatus;
-use Modules\MES\Events\OperationCompleted;
-use Modules\MES\Events\OperationSkipped;
-use Modules\MES\Events\OperationStarted;
-use Modules\MES\Events\ProductionOrderCancelled;
-use Modules\MES\Events\ProductionOrderCompleted;
-use Modules\MES\Events\ProductionOrderReleased;
-use Modules\MES\Events\ProductionOrderStarted;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Services\ProductionOrderOperationService;
-use Modules\MES\Services\ProductionOrderService;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Enums\ProductionOrderOperationStatus;
+use Laraplate\MES\Enums\ProductionOrderStatus;
+use Laraplate\MES\Events\OperationCompleted;
+use Laraplate\MES\Events\OperationSkipped;
+use Laraplate\MES\Events\OperationStarted;
+use Laraplate\MES\Events\ProductionOrderCancelled;
+use Laraplate\MES\Events\ProductionOrderCompleted;
+use Laraplate\MES\Events\ProductionOrderReleased;
+use Laraplate\MES\Events\ProductionOrderStarted;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Services\ProductionOrderOperationService;
+use Laraplate\MES\Services\ProductionOrderService;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 

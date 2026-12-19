@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\QualityChecks\Pages;
+namespace Laraplate\MES\Filament\Resources\QualityChecks\Pages;
 
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
-use Modules\MES\Filament\Resources\QualityChecks\QualityCheckResource;
+use Laraplate\MES\Filament\Resources\QualityChecks\QualityCheckResource;
 use Override;
 
 final class ListQualityChecks extends ListRecords

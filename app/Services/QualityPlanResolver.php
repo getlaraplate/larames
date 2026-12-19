@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Services;
+namespace Laraplate\MES\Services;
 
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\MES\Models\QualityPlan;
+use Laraplate\MES\Models\QualityPlan;
 
 /**
  * Resolves the quality plan effective for an item on a given date, optionally

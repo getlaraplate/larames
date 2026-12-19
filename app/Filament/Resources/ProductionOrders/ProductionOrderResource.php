@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\ProductionOrders;
+namespace Laraplate\MES\Filament\Resources\ProductionOrders;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -10,16 +10,16 @@ use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\MES\Filament\Resources\ProductionOrders\Pages\EditProductionOrder;
-use Modules\MES\Filament\Resources\ProductionOrders\Pages\ListProductionOrders;
-use Modules\MES\Filament\Resources\ProductionOrders\RelationManagers\LotNumbersRelationManager;
-use Modules\MES\Filament\Resources\ProductionOrders\RelationManagers\MaterialConsumptionsRelationManager;
-use Modules\MES\Filament\Resources\ProductionOrders\RelationManagers\OperationsRelationManager;
-use Modules\MES\Filament\Resources\ProductionOrders\RelationManagers\QualityChecksRelationManager;
-use Modules\MES\Filament\Resources\ProductionOrders\Schemas\ProductionOrderForm;
-use Modules\MES\Filament\Resources\ProductionOrders\Tables\ProductionOrdersTable;
-use Modules\MES\Models\ProductionOrder;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\MES\Filament\Resources\ProductionOrders\Pages\EditProductionOrder;
+use Laraplate\MES\Filament\Resources\ProductionOrders\Pages\ListProductionOrders;
+use Laraplate\MES\Filament\Resources\ProductionOrders\RelationManagers\LotNumbersRelationManager;
+use Laraplate\MES\Filament\Resources\ProductionOrders\RelationManagers\MaterialConsumptionsRelationManager;
+use Laraplate\MES\Filament\Resources\ProductionOrders\RelationManagers\OperationsRelationManager;
+use Laraplate\MES\Filament\Resources\ProductionOrders\RelationManagers\QualityChecksRelationManager;
+use Laraplate\MES\Filament\Resources\ProductionOrders\Schemas\ProductionOrderForm;
+use Laraplate\MES\Filament\Resources\ProductionOrders\Tables\ProductionOrdersTable;
+use Laraplate\MES\Models\ProductionOrder;
 use Override;
 use UnitEnum;
 

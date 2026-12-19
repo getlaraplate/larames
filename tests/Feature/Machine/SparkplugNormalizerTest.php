@@ -4,22 +4,22 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
-use Modules\MES\Enums\MachineMessageStatus;
-use Modules\MES\Enums\MachineTransport;
-use Modules\MES\Jobs\ProcessMachineMessageJob;
-use Modules\MES\Machine\Data\DeviceNotice;
-use Modules\MES\Machine\Data\NormalizedMessage;
-use Modules\MES\Machine\MachineMessageInbox;
-use Modules\MES\Machine\MachineMessageProcessor;
-use Modules\MES\Machine\Mqtt\MqttPayloadEnvelope;
-use Modules\MES\Machine\Normalizers\NormalizerRegistry;
-use Modules\MES\Machine\Normalizers\UnreadableMachinePayload;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineIncident;
-use Modules\MES\Models\MachineMessage;
-use Modules\MES\Models\MachineSource;
-use Modules\MES\Models\SparkplugAlias;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Enums\MachineMessageStatus;
+use Laraplate\MES\Enums\MachineTransport;
+use Laraplate\MES\Jobs\ProcessMachineMessageJob;
+use Laraplate\MES\Machine\Data\DeviceNotice;
+use Laraplate\MES\Machine\Data\NormalizedMessage;
+use Laraplate\MES\Machine\MachineMessageInbox;
+use Laraplate\MES\Machine\MachineMessageProcessor;
+use Laraplate\MES\Machine\Mqtt\MqttPayloadEnvelope;
+use Laraplate\MES\Machine\Normalizers\NormalizerRegistry;
+use Laraplate\MES\Machine\Normalizers\UnreadableMachinePayload;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineIncident;
+use Laraplate\MES\Models\MachineMessage;
+use Laraplate\MES\Models\MachineSource;
+use Laraplate\MES\Models\SparkplugAlias;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 
@@ -163,7 +163,7 @@ it('sees no gap when the Sparkplug sequence wraps from 255 to 0', function (): v
     $inbox->accept($source, sparkplugStored('spBv1.0/plant/DDATA/node1/dev2', 'seq-0'), MachineTransport::Mqtt);
 
     expect(MachineMessage::query()->count())->toBe(2)
-        ->and(MachineIncident::query()->where('type', Modules\MES\Enums\MachineIncidentType::SeqGap->value)->count())->toBe(0);
+        ->and(MachineIncident::query()->where('type', Laraplate\MES\Enums\MachineIncidentType::SeqGap->value)->count())->toBe(0);
 });
 
 it('refuses a cut payload, which the job turns into a failed, reprocessable message', function (): void {
@@ -183,15 +183,15 @@ it('refuses a cut payload, which the job turns into a failed, reprocessable mess
 it('runs through the whole pipeline: the birth declares the signals, the data follows by alias', function (): void {
     $source = sparkplugSource();
     $device = MachineDevice::factory()->create(['source_id' => $source->id, 'external_id' => 'node1/dev2']);
-    Modules\MES\Models\MachineSignal::factory()->create(['device_id' => $device->id, 'key' => 'temp', 'role' => 'process_value', 'config' => null]);
-    Illuminate\Support\Facades\Event::fake([Modules\MES\Events\ProcessValuesSampled::class]);
+    Laraplate\MES\Models\MachineSignal::factory()->create(['device_id' => $device->id, 'key' => 'temp', 'role' => 'process_value', 'config' => null]);
+    Illuminate\Support\Facades\Event::fake([Laraplate\MES\Events\ProcessValuesSampled::class]);
     $processor = resolve(MachineMessageProcessor::class);
     $normalizer = resolve(NormalizerRegistry::class)->for($source);
 
     $processor->process($source, $normalizer->normalize($source, sparkplugStored('spBv1.0/plant/DBIRTH/node1/dev2', 'birth')), now(), true);
     $processor->process($source, $normalizer->normalize($source, sparkplugStored('spBv1.0/plant/DDATA/node1/dev2', 'data-alias-only')), now(), true);
 
-    Illuminate\Support\Facades\Event::assertDispatched(Modules\MES\Events\ProcessValuesSampled::class, static fn ($event): bool => $event->samples[0]->sample->value === 22.5);
+    Illuminate\Support\Facades\Event::assertDispatched(Laraplate\MES\Events\ProcessValuesSampled::class, static fn ($event): bool => $event->samples[0]->sample->value === 22.5);
 });
 
 it('ships the sparkplug_b normaliser by default', function (): void {

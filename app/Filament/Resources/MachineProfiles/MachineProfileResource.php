@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\MachineProfiles;
+namespace Laraplate\MES\Filament\Resources\MachineProfiles;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -10,13 +10,13 @@ use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\MES\Filament\Resources\MachineProfiles\Pages\CreateMachineProfile;
-use Modules\MES\Filament\Resources\MachineProfiles\Pages\EditMachineProfile;
-use Modules\MES\Filament\Resources\MachineProfiles\Pages\ListMachineProfiles;
-use Modules\MES\Filament\Resources\MachineProfiles\Schemas\MachineProfileForm;
-use Modules\MES\Filament\Resources\MachineProfiles\Tables\MachineProfilesTable;
-use Modules\MES\Models\MachineProfile;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\MES\Filament\Resources\MachineProfiles\Pages\CreateMachineProfile;
+use Laraplate\MES\Filament\Resources\MachineProfiles\Pages\EditMachineProfile;
+use Laraplate\MES\Filament\Resources\MachineProfiles\Pages\ListMachineProfiles;
+use Laraplate\MES\Filament\Resources\MachineProfiles\Schemas\MachineProfileForm;
+use Laraplate\MES\Filament\Resources\MachineProfiles\Tables\MachineProfilesTable;
+use Laraplate\MES\Models\MachineProfile;
 use Override;
 use UnitEnum;
 
