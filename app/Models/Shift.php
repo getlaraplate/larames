@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Laraplate\Core\Contracts\IActivatableModel;
 use Laraplate\Core\Models\Concerns\HasActivation;
 use Laraplate\MES\Database\Factories\ShiftFactory;
+use Laraplate\MES\Models\Casts\TimeOfDay;
 use Override;
 
 /**
@@ -71,6 +72,8 @@ final class Shift extends Model implements IActivatableModel
     {
         return [
             'is_active' => 'boolean',
+            'start_time' => TimeOfDay::class,
+            'end_time' => TimeOfDay::class,
         ];
     }
 }

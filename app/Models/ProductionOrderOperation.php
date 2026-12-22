@@ -128,7 +128,9 @@ final class ProductionOrderOperation extends Model implements IsPartOfParent
     {
         return [
             'status' => ProductionOrderOperationStatus::class,
+            'production_order_id' => 'int',
             'routing_operation_id' => 'int',
+            'work_center_id' => 'int',
             'sequence' => 'int',
             'setup_time_minutes' => 'int',
             'cycle_time_minutes' => 'decimal:4',
