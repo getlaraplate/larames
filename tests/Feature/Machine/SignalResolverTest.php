@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Laraplate\MES\Machine\SignalResolver;
 use Laraplate\MES\Machine\UnmappedSignalRecorder;
 use Laraplate\MES\Models\MachineDevice;
@@ -154,4 +155,38 @@ it('forgets the old source map when a device moves to another source', function 
     $device->update(['source_id' => $new_source->id]);
 
     expect(resolve(SignalResolver::class)->resolve($old_source, $device->external_id, 'k'))->toBeNull();
+});
+
+it('reads the cached device map back in another process with the serializable classes Laraplate prescribes, not with the skeleton false', function (): void {
+    $keys = dirname((string) new ReflectionClass(Laraplate\Core\Install\ConfigFile::class)->getFileName(), 3) . '/resources/install/config/keys/cache.php';
+    $prescribed = Laraplate\Core\Install\ConfigFile::read($keys) ?? [];
+    $directory = sys_get_temp_dir() . '/mes-signal-map-' . bin2hex(random_bytes(4));
+    $signal = MachineSignal::factory()->create(['key' => 'good_count']);
+    $device = $signal->device;
+    $source = $device->source;
+
+    // A serializing store, as Redis, database and file stores are: the array store of the tests keeps objects as they are.
+    $readBack = function (mixed $serializable) use ($directory, $source, $device): ?Laraplate\MES\Machine\Data\ResolvedSignal {
+        config()->set('cache.stores.mes_file', ['driver' => 'file', 'path' => $directory]);
+        config()->set('cache.default', 'mes_file');
+        config()->set('cache.serializable_classes', $serializable);
+        Cache::purge('mes_file');
+        new SignalResolver()->resolve($source, $device->external_id, 'good_count');
+
+        // A fresh store and a fresh resolver read the map from the file, as the next process does.
+        Cache::purge('mes_file');
+
+        return new SignalResolver()->resolve($source, $device->external_id, 'good_count');
+    };
+
+    try {
+        expect($prescribed)->toHaveKey('serializable_classes')
+            ->and($readBack($prescribed['serializable_classes'])?->signal->id)->toBe($signal->id);
+
+        File::deleteDirectory($directory);
+
+        expect(fn (): mixed => $readBack(false))->toThrow(ErrorException::class);
+    } finally {
+        File::deleteDirectory($directory);
+    }
 });
