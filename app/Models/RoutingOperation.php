@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Laraplate\Core\Contracts\IsPartOfParent;
 use Laraplate\Core\Contracts\IVersionedModel;
 use Laraplate\Core\Models\Concerns\HasPrefixedTableName;
+use Laraplate\Core\Models\Concerns\HasSequenceColumn;
 use Laraplate\Core\Models\Concerns\HasValidations;
 use Laraplate\Core\Models\Concerns\HasVersions;
 use Laraplate\MES\Database\Factories\RoutingOperationFactory;
@@ -31,6 +32,7 @@ final class RoutingOperation extends Model implements IsPartOfParent, IVersioned
 {
     use HasFactory;
     use HasPrefixedTableName;
+    use HasSequenceColumn;
     use HasValidations {
         getRules as private getRulesFromTrait;
     }

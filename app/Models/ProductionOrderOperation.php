@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Laraplate\Core\Contracts\IsPartOfParent;
+use Laraplate\Core\Models\Concerns\HasSequenceColumn;
 use Laraplate\MES\Database\Factories\ProductionOrderOperationFactory;
 use Laraplate\MES\Enums\ProductionOrderOperationStatus;
 use Override;
@@ -42,6 +43,7 @@ use Override;
 final class ProductionOrderOperation extends Model implements IsPartOfParent
 {
     use HasFactory;
+    use HasSequenceColumn;
 
     /**
      * @var string
