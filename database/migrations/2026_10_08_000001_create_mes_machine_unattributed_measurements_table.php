@@ -34,7 +34,7 @@ return new class extends Migration
             $table->decimal('value', 15, 4);
             $table->string('serial', 128)->nullable();
             $table->json('context')->nullable();
-            $table->dateTime('assigned_at')->nullable();
+            $table->dateTime('assigned_at', 3)->nullable();
             MigrateUtils::timestamps($table, hasCreateUpdate: true);
 
             $table->unique(['signal_id', 'ts'], "{$table_name}_signal_ts_UN");
