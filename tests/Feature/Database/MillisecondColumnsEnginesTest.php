@@ -84,7 +84,8 @@ it('lists every MES model that writes milliseconds', function (): void {
 
 it('lists every moment a millisecond model casts, so that each one is a millisecond column', function (string $class, array $columns): void {
     $moments = collect(new $class()->getCasts())
-        ->filter(static fn (string $cast): bool => in_array($cast, ['datetime', 'immutable_datetime'], true))
+        // A date cast writes in the model's millisecond format too, with or without a format of its own.
+        ->filter(static fn (string $cast): bool => preg_match('/^(immutable_)?(datetime|date)(:|$)/', $cast) === 1)
         ->keys()
         ->reject(static fn (string $column): bool => in_array($column, ['created_at', 'updated_at', 'deleted_at'], true))
         ->sort()
