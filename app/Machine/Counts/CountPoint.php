@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\Counts;
+namespace Laraplate\MES\Machine\Counts;
 
-use Modules\MES\Models\MachineCount;
+use Laraplate\MES\Models\MachineCount;
 
 /**
  * One count row of a signal while a batch is worked out: a stored one (its model) or one the batch is about to insert

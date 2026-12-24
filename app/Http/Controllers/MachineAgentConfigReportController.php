@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Http\Controllers;
+namespace Laraplate\MES\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
+use Laraplate\MES\Enums\MachineAgentConfigOutcome;
+use Laraplate\MES\Http\Middleware\ResolveMachineSource;
+use Laraplate\MES\Machine\MachineAgentConfigService;
+use Laraplate\MES\Models\MachineAgentConfig;
+use Laraplate\MES\Models\MachineSource;
 use LogicException;
-use Modules\MES\Enums\MachineAgentConfigOutcome;
-use Modules\MES\Http\Middleware\ResolveMachineSource;
-use Modules\MES\Machine\MachineAgentConfigService;
-use Modules\MES\Models\MachineAgentConfig;
-use Modules\MES\Models\MachineSource;
 
 /**
  * Records the outcome of one attempt of the caller's agent to apply a configuration version:

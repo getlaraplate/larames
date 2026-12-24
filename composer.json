@@ -16,11 +16,17 @@
     }
   ],
   "license": "AGPL-3.0-or-later",
-  "type": "laravel-module",
+  "type": "library",
   "require": {
     "php": ">=8.5",
     "laravel/framework": "^13.0",
-    "php-mqtt/client": "^2.3"
+    "php-mqtt/client": "^2.3",
+    "getlaraplate/laraerp": "^3.0",
+    "coolsam/modules": "^5.4",
+    "filament/filament": "^5.6.3",
+    "livewire/livewire": "^4.3",
+    "nwidart/laravel-modules": "^13.3",
+    "spatie/laravel-permission": "^8.3"
   },
   "scripts": {
     "update:requirements": [
@@ -36,16 +42,16 @@
   },
   "autoload": {
     "psr-4": {
-      "Modules\\MES\\": "app/",
-      "Modules\\MES\\Database\\Factories\\": "database/factories/",
-      "Modules\\MES\\Database\\Seeders\\": "database/seeders/"
+      "Laraplate\\MES\\": "app/",
+      "Laraplate\\MES\\Database\\Factories\\": "database/factories/",
+      "Laraplate\\MES\\Database\\Seeders\\": "database/seeders/"
     }
   },
   "autoload-dev": {
     "psr-4": {
-      "Modules\\MES\\Tests\\Unit\\": "tests/Unit",
-      "Modules\\MES\\Tests\\Feature\\": "tests/Feature",
-      "Modules\\MES\\Tests\\Support\\": "tests/Support/"
+      "Laraplate\\MES\\Tests\\Unit\\": "tests/Unit",
+      "Laraplate\\MES\\Tests\\Feature\\": "tests/Feature",
+      "Laraplate\\MES\\Tests\\Support\\": "tests/Support/"
     },
     "classmap": [
       "tests/TestCase.php"

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Notifications;
+namespace Laraplate\MES\Notifications;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
-use Modules\MES\Models\MachineIncident;
+use Laraplate\MES\Models\MachineIncident;
 
 /**
  * Tells the plant administrators that a machine source or device needs attention.

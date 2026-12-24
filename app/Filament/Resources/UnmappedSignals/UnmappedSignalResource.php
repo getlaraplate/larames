@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\UnmappedSignals;
+namespace Laraplate\MES\Filament\Resources\UnmappedSignals;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
 use Filament\Panel;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\MES\Filament\Resources\UnmappedSignals\Pages\ListUnmappedSignals;
-use Modules\MES\Filament\Resources\UnmappedSignals\Tables\UnmappedSignalsTable;
-use Modules\MES\Models\UnmappedSignal;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\MES\Filament\Resources\UnmappedSignals\Pages\ListUnmappedSignals;
+use Laraplate\MES\Filament\Resources\UnmappedSignals\Tables\UnmappedSignalsTable;
+use Laraplate\MES\Models\UnmappedSignal;
 use Override;
 use UnitEnum;
 

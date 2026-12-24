@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\Process;
+namespace Laraplate\MES\Machine\Process;
 
 use Carbon\CarbonImmutable;
 

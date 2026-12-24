@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Services;
+namespace Laraplate\MES\Services;
 
-use Modules\ERP\Models\StockLevel;
-use Modules\ERP\Models\StockReservation;
-use Modules\ERP\Scopes\BelongsToCompanyScope;
-use Modules\ERP\Support\Decimal;
-use Modules\MES\Contracts\StockReader;
+use Laraplate\ERP\Models\StockLevel;
+use Laraplate\ERP\Models\StockReservation;
+use Laraplate\ERP\Scopes\BelongsToCompanyScope;
+use Laraplate\ERP\Support\Decimal;
+use Laraplate\MES\Contracts\StockReader;
 
 /**
  * Adapter reading available quantity from the ERP inventory: on-hand from the

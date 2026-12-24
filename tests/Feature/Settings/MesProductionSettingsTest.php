@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\Core\Models\Setting;
-use Modules\Core\Services\DatabaseConfigOverlay;
-use Modules\Core\Services\PerModelSettingResolver;
-use Modules\Core\Services\SettingsCacheCoordinator;
-use Modules\MES\Database\Seeders\MESDatabaseSeeder;
-use Modules\MES\Models\Routing;
-use Modules\MES\Models\RoutingOperation;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Services\ProductionLeadTimeEstimator;
+use Laraplate\Core\Models\Setting;
+use Laraplate\Core\Services\DatabaseConfigOverlay;
+use Laraplate\Core\Services\PerModelSettingResolver;
+use Laraplate\Core\Services\SettingsCacheCoordinator;
+use Laraplate\MES\Database\Seeders\MESDatabaseSeeder;
+use Laraplate\MES\Models\Routing;
+use Laraplate\MES\Models\RoutingOperation;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Services\ProductionLeadTimeEstimator;
 
 uses(RefreshDatabase::class);
 

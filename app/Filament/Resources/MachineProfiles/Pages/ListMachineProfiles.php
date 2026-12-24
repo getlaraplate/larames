@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\MachineProfiles\Pages;
+namespace Laraplate\MES\Filament\Resources\MachineProfiles\Pages;
 
-use function Modules\ERP\Helpers\current_company_id;
+use function Laraplate\ERP\Helpers\current_company_id;
 
 use Filament\Actions\Action;
 use Filament\Actions\CreateAction;
@@ -14,10 +14,10 @@ use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ListRecords;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Validation\ValidationException;
+use Laraplate\ERP\Models\Company;
+use Laraplate\MES\Filament\Resources\MachineProfiles\MachineProfileResource;
+use Laraplate\MES\Machine\MachineProfileService;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
-use Modules\ERP\Models\Company;
-use Modules\MES\Filament\Resources\MachineProfiles\MachineProfileResource;
-use Modules\MES\Machine\MachineProfileService;
 use Override;
 
 final class ListMachineProfiles extends ListRecords

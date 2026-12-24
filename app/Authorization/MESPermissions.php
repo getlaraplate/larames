@@ -2,25 +2,25 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Authorization;
+namespace Laraplate\MES\Authorization;
 
-use Modules\Core\Authorization\Contracts\DeclaresPermissions;
-use Modules\MES\Models\Bom;
-use Modules\MES\Models\Downtime;
-use Modules\MES\Models\LotNumber;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineMessage;
-use Modules\MES\Models\MachineProfile;
-use Modules\MES\Models\MachineSource;
-use Modules\MES\Models\NonConformance;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\ProductionOrderOperation;
-use Modules\MES\Models\QualityCheck;
-use Modules\MES\Models\WorkCenter;
+use Laraplate\Core\Authorization\Contracts\DeclaresPermissions;
+use Laraplate\MES\Models\Bom;
+use Laraplate\MES\Models\Downtime;
+use Laraplate\MES\Models\LotNumber;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineMessage;
+use Laraplate\MES\Models\MachineProfile;
+use Laraplate\MES\Models\MachineSource;
+use Laraplate\MES\Models\NonConformance;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Models\QualityCheck;
+use Laraplate\MES\Models\WorkCenter;
 use Override;
 
 /**
- * MES domain permissions, checked by {@see \Modules\MES\Policies\MesModelPolicy}.
+ * MES domain permissions, checked by {@see \Laraplate\MES\Policies\MesModelPolicy}.
  */
 final class MESPermissions implements DeclaresPermissions
 {

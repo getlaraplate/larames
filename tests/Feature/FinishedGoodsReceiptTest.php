@@ -3,15 +3,15 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\ERP\Casts\StockMovementDirection;
-use Modules\ERP\Models\StockLevel;
-use Modules\ERP\Models\StockMovement;
-use Modules\ERP\Services\Inventory\StockMovementService;
-use Modules\MES\Contracts\ProductionCostReader;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Services\MaterialConsumptionService;
-use Modules\MES\Services\ProductionOrderService;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\ERP\Casts\StockMovementDirection;
+use Laraplate\ERP\Models\StockLevel;
+use Laraplate\ERP\Models\StockMovement;
+use Laraplate\ERP\Services\Inventory\StockMovementService;
+use Laraplate\MES\Contracts\ProductionCostReader;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Services\MaterialConsumptionService;
+use Laraplate\MES\Services\ProductionOrderService;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 

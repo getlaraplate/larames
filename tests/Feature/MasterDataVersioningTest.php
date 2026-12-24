@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
-use Modules\Core\Enums\VersionChangeType;
-use Modules\Core\Enums\VersionStrategy;
-use Modules\Core\Models\Setting;
-use Modules\Core\Models\Version;
-use Modules\Core\Services\PerModelSettingResolver;
-use Modules\MES\Models\Bom;
-use Modules\MES\Models\BomLine;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\Routing;
-use Modules\MES\Models\RoutingOperation;
+use Laraplate\Core\Enums\VersionChangeType;
+use Laraplate\Core\Enums\VersionStrategy;
+use Laraplate\Core\Models\Setting;
+use Laraplate\Core\Models\Version;
+use Laraplate\Core\Services\PerModelSettingResolver;
+use Laraplate\MES\Models\Bom;
+use Laraplate\MES\Models\BomLine;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\Routing;
+use Laraplate\MES\Models\RoutingOperation;
 
 uses(RefreshDatabase::class);
 

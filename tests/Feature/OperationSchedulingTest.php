@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
-use Modules\MES\Enums\ProductionOrderOperationStatus;
-use Modules\MES\Models\Downtime;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\ProductionOrderOperation;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Models\WorkCenterCalendar;
-use Modules\MES\Services\CapacityService;
-use Modules\MES\Services\ProductionOrderService;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Enums\ProductionOrderOperationStatus;
+use Laraplate\MES\Models\Downtime;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Models\WorkCenterCalendar;
+use Laraplate\MES\Services\CapacityService;
+use Laraplate\MES\Services\ProductionOrderService;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 

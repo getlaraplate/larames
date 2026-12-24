@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Listeners;
+namespace Laraplate\MES\Listeners;
 
 use function user_class;
 
@@ -10,9 +10,9 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Support\Facades\Notification;
-use Modules\MES\Events\OperationTargetReached;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Notifications\OperationTargetReachedNotification;
+use Laraplate\MES\Events\OperationTargetReached;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Notifications\OperationTargetReachedNotification;
 
 /**
  * Notifies the configured recipients when the machine counted the planned
@@ -44,7 +44,7 @@ final class NotifyOperationTargetReached implements ShouldQueue
     }
 
     /**
-     * @return Collection<int, \Modules\Core\Models\User>
+     * @return Collection<int, \Laraplate\Core\Models\User>
      */
     private function recipients(): Collection
     {

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Listeners;
+namespace Laraplate\MES\Listeners;
 
-use Modules\MES\Events\ProductionOrderReleased;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Services\ComponentReservationService;
+use Laraplate\MES\Events\ProductionOrderReleased;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Services\ComponentReservationService;
 
 /**
  * Holds the BOM components of a production order in ERP stock the moment the

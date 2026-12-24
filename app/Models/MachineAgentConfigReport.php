@@ -2,23 +2,23 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Models;
+namespace Laraplate\MES\Models;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Modules\Core\Contracts\RestrictsCrudWrites;
-use Modules\Core\Models\Concerns\DeniesGenericCrudWrites;
-use Modules\ERP\Concerns\BelongsToCompany;
-use Modules\MES\Database\Factories\MachineAgentConfigReportFactory;
-use Modules\MES\Enums\MachineAgentConfigOutcome;
+use Laraplate\Core\Contracts\RestrictsCrudWrites;
+use Laraplate\Core\Models\Concerns\DeniesGenericCrudWrites;
+use Laraplate\ERP\Concerns\BelongsToCompany;
+use Laraplate\MES\Database\Factories\MachineAgentConfigReportFactory;
+use Laraplate\MES\Enums\MachineAgentConfigOutcome;
 use Override;
 
 /**
  * One attempt of a machine source's edge agent to apply a configuration version, as the agent reported it.
  *
- * Written only by the report route through {@see \Modules\MES\Machine\MachineAgentConfigService}: the generic CRUD
+ * Written only by the report route through {@see \Laraplate\MES\Machine\MachineAgentConfigService}: the generic CRUD
  * refuses every write, so the `insert` permission the machine agents hold opens the report route alone.
  *
  * @property int $id

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Services;
+namespace Laraplate\MES\Services;
 
 use DateTimeInterface;
 use Illuminate\Support\Carbon;
-use Modules\MES\Data\WorkCenterKpis;
-use Modules\MES\Models\WorkCenter;
+use Laraplate\MES\Data\WorkCenterKpis;
+use Laraplate\MES\Models\WorkCenter;
 
 /**
  * Computes the OEE and capacity of a work center for a calendar day and stores

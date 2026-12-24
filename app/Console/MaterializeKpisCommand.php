@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Console;
+namespace Laraplate\MES\Console;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Carbon;
-use Modules\MES\Jobs\MaterializeWorkCenterKpisJob;
-use Modules\MES\Models\WorkCenter;
+use Laraplate\MES\Jobs\MaterializeWorkCenterKpisJob;
+use Laraplate\MES\Models\WorkCenter;
 use Override;
 
 /**
@@ -20,7 +20,7 @@ final class MaterializeKpisCommand extends Command
                             {--day= : Day to materialise as Y-m-d, today by default}';
 
     #[Override]
-    protected $description = 'Queue the OEE and capacity materialisation of every active work center <fg=magenta>(✨ Modules\MES)</fg=magenta>';
+    protected $description = 'Queue the OEE and capacity materialisation of every active work center <fg=magenta>(✨ Laraplate\MES)</fg=magenta>';
 
     public function handle(): int
     {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\NonConformances;
+namespace Laraplate\MES\Filament\Resources\NonConformances;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -10,12 +10,12 @@ use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\MES\Filament\Resources\NonConformances\Pages\EditNonConformance;
-use Modules\MES\Filament\Resources\NonConformances\Pages\ListNonConformances;
-use Modules\MES\Filament\Resources\NonConformances\Schemas\NonConformanceForm;
-use Modules\MES\Filament\Resources\NonConformances\Tables\NonConformancesTable;
-use Modules\MES\Models\NonConformance;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\MES\Filament\Resources\NonConformances\Pages\EditNonConformance;
+use Laraplate\MES\Filament\Resources\NonConformances\Pages\ListNonConformances;
+use Laraplate\MES\Filament\Resources\NonConformances\Schemas\NonConformanceForm;
+use Laraplate\MES\Filament\Resources\NonConformances\Tables\NonConformancesTable;
+use Laraplate\MES\Models\NonConformance;
 use Override;
 use UnitEnum;
 

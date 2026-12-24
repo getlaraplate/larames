@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine;
+namespace Laraplate\MES\Machine;
 
 use Illuminate\Support\Arr;
 use Illuminate\Validation\ValidationException;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineSignal;
-use Modules\MES\Models\UnmappedSignal;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineSignal;
+use Laraplate\MES\Models\UnmappedSignal;
 
 /**
  * Turns an unmapped signal into a configured one, in place: the device is created when it does not

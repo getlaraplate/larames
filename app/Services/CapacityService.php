@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Services;
+namespace Laraplate\MES\Services;
 
 use Carbon\CarbonImmutable;
 use DateTimeInterface;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
-use Modules\MES\Enums\ProductionOrderOperationStatus;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Enums\ProductionOrderOperationStatus;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\ProductionOrderOperation;
 
 /**
  * Computes work-center load, schedule and completion estimates. Standard minutes

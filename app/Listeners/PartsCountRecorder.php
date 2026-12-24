@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Listeners;
+namespace Laraplate\MES\Listeners;
 
 use Illuminate\Database\Query\Builder as QueryBuilder;
-use Modules\MES\Enums\SignalRole;
-use Modules\MES\Events\PartsCounted;
-use Modules\MES\Machine\Counts\CounterDelta;
-use Modules\MES\Machine\Counts\CountPoint;
-use Modules\MES\Machine\Counts\CountTimeline;
-use Modules\MES\Machine\Data\ResolvedSample;
-use Modules\MES\Machine\States\MachineTime;
-use Modules\MES\Machine\Support\IdempotentWriter;
-use Modules\MES\Models\MachineCount;
-use Modules\MES\Models\MachineSignal;
-use Modules\MES\Services\OperationCountTally;
+use Laraplate\MES\Enums\SignalRole;
+use Laraplate\MES\Events\PartsCounted;
+use Laraplate\MES\Machine\Counts\CounterDelta;
+use Laraplate\MES\Machine\Counts\CountPoint;
+use Laraplate\MES\Machine\Counts\CountTimeline;
+use Laraplate\MES\Machine\Data\ResolvedSample;
+use Laraplate\MES\Machine\States\MachineTime;
+use Laraplate\MES\Machine\Support\IdempotentWriter;
+use Laraplate\MES\Models\MachineCount;
+use Laraplate\MES\Models\MachineSignal;
+use Laraplate\MES\Services\OperationCountTally;
 use RuntimeException;
 
 /**
@@ -28,7 +28,7 @@ use RuntimeException;
  * quantities of their operations added to ({@see OperationCountTally::add()}). The transaction first locks the
  * batch's signal rows, so two batches of one signal (an overlapping job once its overlap lock expired, a
  * reprocessing) run one after the other and each reads what the other committed. Only this recorder takes that lock:
- * {@see \Modules\MES\Services\MachineCountAssigner::assign()} changes the operation of stored rows without it, which
+ * {@see \Laraplate\MES\Services\MachineCountAssigner::assign()} changes the operation of stored rows without it, which
  * touches neither deltas nor raw values. The insert count is checked as a last guard: fewer rows stored than planned
  * fails the batch, and the retry reads them.
  *

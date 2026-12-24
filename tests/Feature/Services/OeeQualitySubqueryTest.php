@@ -5,12 +5,12 @@ declare(strict_types=1);
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
-use Modules\MES\Enums\QualityCheckStatus;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\ProductionOrderOperation;
-use Modules\MES\Models\QualityCheck;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Services\OeeCalculatorService;
+use Laraplate\MES\Enums\QualityCheckStatus;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Models\QualityCheck;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Services\OeeCalculatorService;
 
 uses(RefreshDatabase::class);
 

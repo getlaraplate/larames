@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\MachineSources\RelationManagers;
+namespace Laraplate\MES\Filament\Resources\MachineSources\RelationManagers;
 
 use BackedEnum;
 use Closure;
@@ -19,11 +19,11 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
+use Laraplate\Core\Models\User;
+use Laraplate\MES\Machine\MachineAgentConfigService;
+use Laraplate\MES\Models\MachineAgentConfig;
+use Laraplate\MES\Models\MachineSource;
 use LogicException;
-use Modules\Core\Models\User;
-use Modules\MES\Machine\MachineAgentConfigService;
-use Modules\MES\Models\MachineAgentConfig;
-use Modules\MES\Models\MachineSource;
 use Override;
 use stdClass;
 

@@ -3,13 +3,13 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\MES\Enums\OperatorLogAction;
-use Modules\MES\Enums\ProductionOrderOperationStatus;
-use Modules\MES\Models\OperatorLog;
-use Modules\MES\Models\ProductionOrderOperation;
-use Modules\MES\Models\ShiftInstance;
-use Modules\MES\Services\ProductionOrderOperationService;
-use Modules\MES\Services\ShiftVerificationService;
+use Laraplate\MES\Enums\OperatorLogAction;
+use Laraplate\MES\Enums\ProductionOrderOperationStatus;
+use Laraplate\MES\Models\OperatorLog;
+use Laraplate\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Models\ShiftInstance;
+use Laraplate\MES\Services\ProductionOrderOperationService;
+use Laraplate\MES\Services\ShiftVerificationService;
 
 uses(RefreshDatabase::class);
 

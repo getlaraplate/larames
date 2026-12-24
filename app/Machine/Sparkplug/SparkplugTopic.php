@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\Sparkplug;
+namespace Laraplate\MES\Machine\Sparkplug;
 
 /**
  * A topic of the `spBv1.0` namespace: `spBv1.0/{group}/{type}/{edge node}[/{device}]`. Node message

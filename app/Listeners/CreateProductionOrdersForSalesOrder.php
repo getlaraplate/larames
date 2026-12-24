@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Listeners;
+namespace Laraplate\MES\Listeners;
 
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\InteractsWithQueue;
-use Modules\ERP\Events\SalesOrderConfirmed;
-use Modules\MES\Services\SalesOrderProductionPlanner;
+use Laraplate\ERP\Events\SalesOrderConfirmed;
+use Laraplate\MES\Services\SalesOrderProductionPlanner;
 
 /**
  * Turns a confirmed sales order into production orders for its manufactured

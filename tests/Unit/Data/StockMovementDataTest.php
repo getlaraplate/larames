@@ -9,7 +9,7 @@ declare(strict_types=1);
  * which disables readonly enforcement so Mockery can replace methods on final classes.
  */
 
-use Modules\MES\Data\StockMovementData;
+use Laraplate\MES\Data\StockMovementData;
 use Symfony\Component\Process\Process;
 
 describe('StockMovementData', function (): void {
@@ -79,7 +79,7 @@ describe('StockMovementData', function (): void {
             sprintf(
                 <<<'PHP'
                 require %s;
-                $dto = new \Modules\MES\Data\StockMovementData(
+                $dto = new \Laraplate\MES\Data\StockMovementData(
                     item_id: 1,
                     warehouse_id: 1,
                     company_id: 1,

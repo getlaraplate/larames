@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Contracts;
+namespace Laraplate\MES\Contracts;
 
-use Modules\MES\Data\StockMovementData;
+use Laraplate\MES\Data\StockMovementData;
 
 interface StockMovementRecorder
 {

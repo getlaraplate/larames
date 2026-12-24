@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Database\Factories;
+namespace Laraplate\MES\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
-use Modules\ERP\Models\Company;
-use Modules\MES\Models\Shift;
+use Laraplate\ERP\Models\Company;
+use Laraplate\MES\Models\Shift;
 use Override;
 
 /**

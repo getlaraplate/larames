@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine;
+namespace Laraplate\MES\Machine;
 
 use Illuminate\Contracts\Database\Eloquent\Builder as BuilderContract;
 use Illuminate\Support\Facades\Cache;
-use Modules\MES\Machine\Data\ResolvedSignal;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineSource;
+use Laraplate\MES\Machine\Data\ResolvedSignal;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineSource;
 
 /**
  * Maps `(source, device external id, signal key)` to the configured device and signal. The
  * active devices of a source, with their signals, are read in one pass and cached; saving or
- * deleting a device or a signal forgets the map ({@see \Modules\MES\Observers\MachineConfigurationObserver}).
+ * deleting a device or a signal forgets the map ({@see \Laraplate\MES\Observers\MachineConfigurationObserver}).
  * An instance also keeps the maps it read, so a job resolving thousands of samples reads each once:
  * resolve through the container per job, not as a long-lived singleton.
  */

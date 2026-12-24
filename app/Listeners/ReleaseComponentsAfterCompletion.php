@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Listeners;
+namespace Laraplate\MES\Listeners;
 
-use Modules\MES\Events\ProductionOrderCompleted;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Services\ComponentReservationService;
+use Laraplate\MES\Events\ProductionOrderCompleted;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Services\ComponentReservationService;
 
 /**
  * Frees whatever component holds a completed production order still carries.

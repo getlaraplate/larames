@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Services;
+namespace Laraplate\MES\Services;
 
 use DomainException;
 use Illuminate\Support\Facades\Log;
-use Modules\MES\Models\MachineSignal;
-use Modules\MES\Models\QualityCheck;
-use Modules\MES\Models\QualityPlanCharacteristic;
-use Modules\MES\Models\UnattributedMeasurement;
+use Laraplate\MES\Models\MachineSignal;
+use Laraplate\MES\Models\QualityCheck;
+use Laraplate\MES\Models\QualityPlanCharacteristic;
+use Laraplate\MES\Models\UnattributedMeasurement;
 
 /**
  * Probes measure while an operation runs, but its quality check only exists once the operation completes.

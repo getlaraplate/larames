@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Listeners;
+namespace Laraplate\MES\Listeners;
 
 use DomainException;
-use Modules\Core\Cache\Labels\CacheLabel;
-use Modules\Core\Cache\Labels\CacheLabelInvalidator;
-use Modules\MES\Events\OutOfToleranceMeasured;
-use Modules\MES\Events\ProbeMeasured;
-use Modules\MES\Machine\Data\ResolvedSample;
-use Modules\MES\Machine\States\MachineTime;
-use Modules\MES\Models\MachineSignal;
-use Modules\MES\Models\QualityCheck;
-use Modules\MES\Models\QualityCheckMeasurement;
-use Modules\MES\Models\QualityPlanCharacteristic;
-use Modules\MES\Models\UnattributedMeasurement;
-use Modules\MES\Services\QualityCheckService;
-use Modules\MES\Services\UnattributedMeasurementAssigner;
+use Laraplate\Core\Cache\Labels\CacheLabel;
+use Laraplate\Core\Cache\Labels\CacheLabelInvalidator;
+use Laraplate\MES\Events\OutOfToleranceMeasured;
+use Laraplate\MES\Events\ProbeMeasured;
+use Laraplate\MES\Machine\Data\ResolvedSample;
+use Laraplate\MES\Machine\States\MachineTime;
+use Laraplate\MES\Models\MachineSignal;
+use Laraplate\MES\Models\QualityCheck;
+use Laraplate\MES\Models\QualityCheckMeasurement;
+use Laraplate\MES\Models\QualityPlanCharacteristic;
+use Laraplate\MES\Models\UnattributedMeasurement;
+use Laraplate\MES\Services\QualityCheckService;
+use Laraplate\MES\Services\UnattributedMeasurementAssigner;
 
 /**
  * Puts each probe measurement on the quality check of its operation: the check whose plan holds the

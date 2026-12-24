@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Services;
+namespace Laraplate\MES\Services;
 
 use DateTimeInterface;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
-use Modules\MES\Enums\MachineState;
-use Modules\MES\Enums\ProductionOrderOperationStatus;
-use Modules\MES\Enums\QualityCheckStatus;
-use Modules\MES\Machine\Counts\CountTotals;
-use Modules\MES\Machine\MachineConnectivity;
-use Modules\MES\Machine\States\MachineTime;
-use Modules\MES\Models\MachineCount;
-use Modules\MES\Models\MachineStateInterval;
-use Modules\MES\Models\ProductionOrderOperation;
-use Modules\MES\Models\QualityCheck;
-use Modules\MES\Models\WorkCenter;
+use Laraplate\MES\Enums\MachineState;
+use Laraplate\MES\Enums\ProductionOrderOperationStatus;
+use Laraplate\MES\Enums\QualityCheckStatus;
+use Laraplate\MES\Machine\Counts\CountTotals;
+use Laraplate\MES\Machine\MachineConnectivity;
+use Laraplate\MES\Machine\States\MachineTime;
+use Laraplate\MES\Models\MachineCount;
+use Laraplate\MES\Models\MachineStateInterval;
+use Laraplate\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Models\QualityCheck;
+use Laraplate\MES\Models\WorkCenter;
 
 /**
  * Computes Overall Equipment Effectiveness (OEE = Availability x Performance x

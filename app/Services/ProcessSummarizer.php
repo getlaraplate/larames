@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Services;
+namespace Laraplate\MES\Services;
 
-use Modules\MES\Enums\MESTables;
-use Modules\MES\Machine\Process\ProcessStatistics;
-use Modules\MES\Machine\Process\ProcessValueStore;
-use Modules\MES\Machine\States\MachineTime;
-use Modules\MES\Models\MachineSignal;
-use Modules\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Enums\MESTables;
+use Laraplate\MES\Machine\Process\ProcessStatistics;
+use Laraplate\MES\Machine\Process\ProcessValueStore;
+use Laraplate\MES\Machine\States\MachineTime;
+use Laraplate\MES\Models\MachineSignal;
+use Laraplate\MES\Models\ProductionOrderOperation;
 
 /**
  * Writes, per process signal, what it did while an operation ran: the permanent link from a lot to the process

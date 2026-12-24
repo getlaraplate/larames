@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Console;
+namespace Laraplate\MES\Console;
 
 use Illuminate\Console\Command;
-use Modules\MES\Machine\MachineWatchdog;
+use Laraplate\MES\Machine\MachineWatchdog;
 use Override;
 
 /**
@@ -17,7 +17,7 @@ final class MachineWatchdogCommand extends Command
     protected $signature = 'mes:machine-watchdog';
 
     #[Override]
-    protected $description = 'Open an incident for every silent machine device <fg=magenta>(✨ Modules\MES)</fg=magenta>';
+    protected $description = 'Open an incident for every silent machine device <fg=magenta>(✨ Laraplate\MES)</fg=magenta>';
 
     public function handle(MachineWatchdog $watchdog): int
     {

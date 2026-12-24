@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
-use Modules\Core\Models\Role;
-use Modules\Core\Models\User;
-use Modules\Core\Support\CrudApiExposure;
-use Modules\ERP\Models\Company;
-use Modules\MES\Enums\WorkCenterType;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Models\User;
+use Laraplate\Core\Support\CrudApiExposure;
+use Laraplate\ERP\Models\Company;
+use Laraplate\MES\Enums\WorkCenterType;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine;
+namespace Laraplate\MES\Machine;
 
-use Modules\MES\Enums\SignalRole;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineSignal;
-use Modules\MES\Models\MachineSource;
+use Laraplate\MES\Enums\SignalRole;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineSignal;
+use Laraplate\MES\Models\MachineSource;
 
 /**
  * Whether a work center is fed by a machine. It is "connected" when it has an active device, of an

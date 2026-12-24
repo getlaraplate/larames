@@ -3,11 +3,11 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\MES\Enums\ConsumptionMethod;
-use Modules\MES\Models\Bom;
-use Modules\MES\Models\BomLine;
-use Modules\MES\Services\BomExplosionService;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Enums\ConsumptionMethod;
+use Laraplate\MES\Models\Bom;
+use Laraplate\MES\Models\BomLine;
+use Laraplate\MES\Services\BomExplosionService;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 

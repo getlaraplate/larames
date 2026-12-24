@@ -6,17 +6,17 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Notification;
-use Modules\Core\Models\Role;
-use Modules\MES\Events\CapacityOverloadDetected;
-use Modules\MES\Listeners\NotifyCapacityOverload;
-use Modules\MES\Models\Downtime;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\ProductionOrderOperation;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Notifications\CapacityOverloadNotification;
-use Modules\MES\Services\ProductionOrderOperationService;
-use Modules\MES\Services\WorkCenterKpiMaterializer;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\Core\Models\Role;
+use Laraplate\MES\Events\CapacityOverloadDetected;
+use Laraplate\MES\Listeners\NotifyCapacityOverload;
+use Laraplate\MES\Models\Downtime;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Notifications\CapacityOverloadNotification;
+use Laraplate\MES\Services\ProductionOrderOperationService;
+use Laraplate\MES\Services\WorkCenterKpiMaterializer;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 

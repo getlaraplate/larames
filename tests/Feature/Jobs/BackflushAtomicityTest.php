@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Event;
-use Modules\MES\Contracts\StockMovementRecorder;
-use Modules\MES\Contracts\StockReader;
-use Modules\MES\Enums\ConsumptionMethod;
-use Modules\MES\Events\MaterialShortageDetected;
-use Modules\MES\Jobs\BackflushMaterialsJob;
-use Modules\MES\Models\MaterialConsumption;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\ProductionOrderOperation;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Contracts\StockMovementRecorder;
+use Laraplate\MES\Contracts\StockReader;
+use Laraplate\MES\Enums\ConsumptionMethod;
+use Laraplate\MES\Events\MaterialShortageDetected;
+use Laraplate\MES\Jobs\BackflushMaterialsJob;
+use Laraplate\MES\Models\MaterialConsumption;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 

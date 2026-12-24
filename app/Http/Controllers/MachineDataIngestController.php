@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Http\Controllers;
+namespace Laraplate\MES\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use JsonException;
+use Laraplate\MES\Enums\MachineTransport;
+use Laraplate\MES\Http\Middleware\ResolveMachineSource;
+use Laraplate\MES\Machine\MachineMessageInbox;
+use Laraplate\MES\Machine\Protocol\MachineEnvelopeValidator;
+use Laraplate\MES\Models\MachineSource;
 use LogicException;
-use Modules\MES\Enums\MachineTransport;
-use Modules\MES\Http\Middleware\ResolveMachineSource;
-use Modules\MES\Machine\MachineMessageInbox;
-use Modules\MES\Machine\Protocol\MachineEnvelopeValidator;
-use Modules\MES\Models\MachineSource;
 
 /**
  * Receives `laraplate-machine/1` envelopes from the machine sources. It validates the envelope

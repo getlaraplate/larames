@@ -3,22 +3,22 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\MES\Enums\ConsumptionMethod;
-use Modules\MES\Enums\ProductionOrderStatus;
-use Modules\MES\Models\Bom;
-use Modules\MES\Models\BomLine;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\Routing;
-use Modules\MES\Models\RoutingOperation;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Services\ProductionOrderOperationService;
-use Modules\MES\Services\ProductionOrderService;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Enums\ConsumptionMethod;
+use Laraplate\MES\Enums\ProductionOrderStatus;
+use Laraplate\MES\Models\Bom;
+use Laraplate\MES\Models\BomLine;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\Routing;
+use Laraplate\MES\Models\RoutingOperation;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Services\ProductionOrderOperationService;
+use Laraplate\MES\Services\ProductionOrderService;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 
 /**
- * @return array{company: Modules\ERP\Models\Company, item: Modules\ERP\Models\Item, warehouse: Modules\ERP\Models\Warehouse, bom: Bom}
+ * @return array{company: Laraplate\ERP\Models\Company, item: Laraplate\ERP\Models\Item, warehouse: Laraplate\ERP\Models\Warehouse, bom: Bom}
  */
 function makeProducibleItem(): array
 {
@@ -59,7 +59,7 @@ function makeProducibleItem(): array
 }
 
 /**
- * @param  array{company: Modules\ERP\Models\Company, item: Modules\ERP\Models\Item, warehouse: Modules\ERP\Models\Warehouse, bom: Bom}  $ctx
+ * @param  array{company: Laraplate\ERP\Models\Company, item: Laraplate\ERP\Models\Item, warehouse: Laraplate\ERP\Models\Warehouse, bom: Bom}  $ctx
  */
 function createOrder(array $ctx): ProductionOrder
 {

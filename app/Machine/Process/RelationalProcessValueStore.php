@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\Process;
+namespace Laraplate\MES\Machine\Process;
 
 use Carbon\CarbonImmutable;
 use Closure;
@@ -12,12 +12,12 @@ use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
-use Modules\MES\Enums\MESTables;
-use Modules\MES\Enums\SampleQuality;
-use Modules\MES\Machine\States\MachineTime;
-use Modules\MES\Machine\Support\IdempotentWriter;
-use Modules\MES\Models\ProcessAggregate;
-use Modules\MES\Models\ProcessSample as ProcessSampleRow;
+use Laraplate\MES\Enums\MESTables;
+use Laraplate\MES\Enums\SampleQuality;
+use Laraplate\MES\Machine\States\MachineTime;
+use Laraplate\MES\Machine\Support\IdempotentWriter;
+use Laraplate\MES\Models\ProcessAggregate;
+use Laraplate\MES\Models\ProcessSample as ProcessSampleRow;
 use Override;
 
 /**

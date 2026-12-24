@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Services;
+namespace Laraplate\MES\Services;
 
 use Carbon\CarbonImmutable;
-use Modules\MES\Models\Routing;
-use Modules\MES\Models\RoutingOperation;
+use Laraplate\MES\Models\Routing;
+use Laraplate\MES\Models\RoutingOperation;
 
 /**
  * Derives the planned start/end window for a production order from the standard

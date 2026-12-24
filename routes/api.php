@@ -3,13 +3,13 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Route;
-use Modules\MES\Http\Controllers\MachineAgentConfigController;
-use Modules\MES\Http\Controllers\MachineAgentConfigReportController;
-use Modules\MES\Http\Controllers\MachineDataIngestController;
-use Modules\MES\Http\Middleware\ResolveMachineSource;
-use Modules\MES\Models\MachineAgentConfig;
-use Modules\MES\Models\MachineAgentConfigReport;
-use Modules\MES\Models\MachineMessage;
+use Laraplate\MES\Http\Controllers\MachineAgentConfigController;
+use Laraplate\MES\Http\Controllers\MachineAgentConfigReportController;
+use Laraplate\MES\Http\Controllers\MachineDataIngestController;
+use Laraplate\MES\Http\Middleware\ResolveMachineSource;
+use Laraplate\MES\Models\MachineAgentConfig;
+use Laraplate\MES\Models\MachineAgentConfigReport;
+use Laraplate\MES\Models\MachineMessage;
 
 /*
  * Inbound endpoint of the machine sources (our edge agent or a customer gateway), on the CRUD path of the

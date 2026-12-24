@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\Mqtt;
+namespace Laraplate\MES\Machine\Mqtt;
 
 /**
  * How to reach the broker, from `mes.machine.mqtt`.

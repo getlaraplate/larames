@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\OperationProcessSummaries\Tables;
+namespace Laraplate\MES\Filament\Resources\OperationProcessSummaries\Tables;
 
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\MES\Models\MachineSignal;
+use Laraplate\MES\Models\MachineSignal;
 
 final class OperationProcessSummariesTable
 {

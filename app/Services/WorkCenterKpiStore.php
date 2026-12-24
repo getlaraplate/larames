@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Services;
+namespace Laraplate\MES\Services;
 
 use DateTimeInterface;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
-use Modules\MES\Data\WorkCenterKpis;
+use Laraplate\MES\Data\WorkCenterKpis;
 
 /**
  * Cache-backed home of the materialised work-center KPIs. Reads never recompute:

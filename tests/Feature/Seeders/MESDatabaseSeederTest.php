@@ -4,22 +4,22 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
-use Modules\Core\Casts\Filter;
-use Modules\Core\Casts\FilterOperator;
-use Modules\Core\Casts\FiltersGroup;
-use Modules\Core\Casts\RelationFilter;
-use Modules\Core\Database\Seeders\PermissionRefreshSeeder;
-use Modules\Core\Models\ACL;
-use Modules\Core\Models\Permission;
-use Modules\Core\Models\Role;
-use Modules\Core\Models\Setting;
-use Modules\Core\Seeding\SeedGraphBuilder;
-use Modules\Core\Seeding\SeedNode;
-use Modules\Core\Support\PermissionName;
-use Modules\MES\Database\Seeders\MESDatabaseSeeder;
-use Modules\MES\Models\MachineAgentConfig;
-use Modules\MES\Models\MachineAgentConfigReport;
-use Modules\MES\Models\MachineMessage;
+use Laraplate\Core\Casts\Filter;
+use Laraplate\Core\Casts\FilterOperator;
+use Laraplate\Core\Casts\FiltersGroup;
+use Laraplate\Core\Casts\RelationFilter;
+use Laraplate\Core\Database\Seeders\PermissionRefreshSeeder;
+use Laraplate\Core\Models\ACL;
+use Laraplate\Core\Models\Permission;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Models\Setting;
+use Laraplate\Core\Seeding\SeedGraphBuilder;
+use Laraplate\Core\Seeding\SeedNode;
+use Laraplate\Core\Support\PermissionName;
+use Laraplate\MES\Database\Seeders\MESDatabaseSeeder;
+use Laraplate\MES\Models\MachineAgentConfig;
+use Laraplate\MES\Models\MachineAgentConfigReport;
+use Laraplate\MES\Models\MachineMessage;
 
 uses(RefreshDatabase::class);
 

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Database\Factories;
+namespace Laraplate\MES\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Modules\MES\Models\LotLineage;
-use Modules\MES\Models\LotNumber;
+use Laraplate\MES\Models\LotLineage;
+use Laraplate\MES\Models\LotNumber;
 use Override;
 
 /**

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Modules\MES\Machine\Protocol\MachineEnvelopeValidator;
+use Laraplate\MES\Machine\Protocol\MachineEnvelopeValidator;
 
 /**
  * @return array<string, array{string}>

@@ -5,10 +5,10 @@ declare(strict_types=1);
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
-use Modules\ERP\Models\Company;
-use Modules\MES\Enums\WorkCenterType;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Models\WorkCenterCalendar;
+use Laraplate\ERP\Models\Company;
+use Laraplate\MES\Enums\WorkCenterType;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Models\WorkCenterCalendar;
 
 uses(RefreshDatabase::class);
 

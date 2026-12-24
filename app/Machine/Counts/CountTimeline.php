@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\Counts;
+namespace Laraplate\MES\Machine\Counts;
 
 /**
  * The count rows of one signal in time order, by moment (`Y-m-d H:i:s.v` in the application timezone, which sorts

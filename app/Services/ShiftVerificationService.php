@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Services;
+namespace Laraplate\MES\Services;
 
 use DateTimeInterface;
 use Illuminate\Support\Facades\Auth;
-use Modules\MES\Enums\OperatorLogAction;
-use Modules\MES\Models\OperatorLog;
-use Modules\MES\Models\ProductionOrderOperation;
-use Modules\MES\Models\ShiftInstance;
+use Laraplate\MES\Enums\OperatorLogAction;
+use Laraplate\MES\Models\OperatorLog;
+use Laraplate\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Models\ShiftInstance;
 
 /**
  * Records operator actions against operations and resolves the covering shift

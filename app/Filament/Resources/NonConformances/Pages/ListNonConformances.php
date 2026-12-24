@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\NonConformances\Pages;
+namespace Laraplate\MES\Filament\Resources\NonConformances\Pages;
 
 use Filament\Resources\Pages\ListRecords;
-use Modules\MES\Filament\Resources\NonConformances\NonConformanceResource;
+use Laraplate\MES\Filament\Resources\NonConformances\NonConformanceResource;
 use Override;
 
 final class ListNonConformances extends ListRecords

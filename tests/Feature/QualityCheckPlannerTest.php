@@ -3,18 +3,18 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\MES\Enums\QualityCheckStatus;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\QualityCheck;
-use Modules\MES\Models\QualityPlan;
-use Modules\MES\Models\QualityPlanCharacteristic;
-use Modules\MES\Models\Routing;
-use Modules\MES\Models\RoutingOperation;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Services\ProductionOrderOperationService;
-use Modules\MES\Services\ProductionOrderService;
-use Modules\MES\Services\QualityCheckPlanner;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Enums\QualityCheckStatus;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\QualityCheck;
+use Laraplate\MES\Models\QualityPlan;
+use Laraplate\MES\Models\QualityPlanCharacteristic;
+use Laraplate\MES\Models\Routing;
+use Laraplate\MES\Models\RoutingOperation;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Services\ProductionOrderOperationService;
+use Laraplate\MES\Services\ProductionOrderService;
+use Laraplate\MES\Services\QualityCheckPlanner;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 
@@ -67,7 +67,7 @@ function orderWithOperationSnapshot(): array
     return ['order' => $order->refresh(), 'routing_operation_id' => (int) $operation->id];
 }
 
-function completeSingleOperation(ProductionOrder $order): Modules\MES\Models\ProductionOrderOperation
+function completeSingleOperation(ProductionOrder $order): Laraplate\MES\Models\ProductionOrderOperation
 {
     $service = resolve(ProductionOrderOperationService::class);
     $operation = $service->start($service->generateForOrder($order)->first());

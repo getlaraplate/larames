@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Services;
+namespace Laraplate\MES\Services;
 
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\MES\Models\Routing;
+use Laraplate\MES\Models\Routing;
 
 /**
  * Resolves the routing version effective on a given date and guards against

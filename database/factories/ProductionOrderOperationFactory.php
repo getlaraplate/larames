@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Database\Factories;
+namespace Laraplate\MES\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Modules\MES\Enums\ProductionOrderOperationStatus;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\ProductionOrderOperation;
-use Modules\MES\Models\WorkCenter;
+use Laraplate\MES\Enums\ProductionOrderOperationStatus;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Models\WorkCenter;
 use Override;
 
 /**

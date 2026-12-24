@@ -7,18 +7,18 @@ use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Notification;
-use Modules\Core\Models\Role;
-use Modules\MES\Enums\MachineIncidentType;
-use Modules\MES\Events\MachineIncidentRecorded;
-use Modules\MES\Listeners\NotifyMachineIncident;
-use Modules\MES\Machine\MachineIncidentRecorder;
-use Modules\MES\Machine\MachineWatchdog;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineIncident;
-use Modules\MES\Models\MachineMessage;
-use Modules\MES\Models\MachineSource;
-use Modules\MES\Notifications\MachineIncidentNotification;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\Core\Models\Role;
+use Laraplate\MES\Enums\MachineIncidentType;
+use Laraplate\MES\Events\MachineIncidentRecorded;
+use Laraplate\MES\Listeners\NotifyMachineIncident;
+use Laraplate\MES\Machine\MachineIncidentRecorder;
+use Laraplate\MES\Machine\MachineWatchdog;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineIncident;
+use Laraplate\MES\Models\MachineMessage;
+use Laraplate\MES\Models\MachineSource;
+use Laraplate\MES\Notifications\MachineIncidentNotification;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 
@@ -131,8 +131,8 @@ it('queues again a message left pending, and leaves a fresh one alone', function
 
     resolve(MachineWatchdog::class)->sweep();
 
-    Illuminate\Support\Facades\Queue::assertPushed(Modules\MES\Jobs\ProcessMachineMessageJob::class, 1);
-    Illuminate\Support\Facades\Queue::assertPushed(Modules\MES\Jobs\ProcessMachineMessageJob::class, static fn ($job): bool => $job->machine_message_id === $stale->id);
+    Illuminate\Support\Facades\Queue::assertPushed(Laraplate\MES\Jobs\ProcessMachineMessageJob::class, 1);
+    Illuminate\Support\Facades\Queue::assertPushed(Laraplate\MES\Jobs\ProcessMachineMessageJob::class, static fn ($job): bool => $job->machine_message_id === $stale->id);
 });
 
 it('notifies a source and incident type at most once in five minutes', function (): void {
@@ -153,7 +153,7 @@ it('notifies a source and incident type at most once in five minutes', function 
 });
 
 it('opens one bridge_down incident per active mqtt source when the heartbeat is stale, and not again', function (): void {
-    Illuminate\Support\Facades\Cache::put(Modules\MES\Machine\Mqtt\MachineBridge::HEARTBEAT_KEY, now()->subSeconds(120)->getTimestamp(), 600);
+    Illuminate\Support\Facades\Cache::put(Laraplate\MES\Machine\Mqtt\MachineBridge::HEARTBEAT_KEY, now()->subSeconds(120)->getTimestamp(), 600);
     $a = MachineSource::factory()->mqtt()->create();
     $b = MachineSource::factory()->mqtt()->create();
     MachineSource::factory()->create();
@@ -181,7 +181,7 @@ it('resolves bridge_down when the heartbeat is fresh again', function (): void {
     $watchdog = resolve(MachineWatchdog::class);
     $watchdog->sweep();
 
-    Illuminate\Support\Facades\Cache::put(Modules\MES\Machine\Mqtt\MachineBridge::HEARTBEAT_KEY, now()->subSeconds(5)->getTimestamp(), 600);
+    Illuminate\Support\Facades\Cache::put(Laraplate\MES\Machine\Mqtt\MachineBridge::HEARTBEAT_KEY, now()->subSeconds(5)->getTimestamp(), 600);
     $watchdog->sweep();
 
     expect(MachineIncident::query()->where('source_id', $source->id)->where('type', MachineIncidentType::BridgeDown->value)->sole()->resolved_at)->not->toBeNull();

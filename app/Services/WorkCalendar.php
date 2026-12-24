@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Services;
+namespace Laraplate\MES\Services;
 
 use Carbon\CarbonImmutable;
 use Closure;
 use DateTimeInterface;
 use DomainException;
-use Modules\MES\Models\WorkCenterCalendar;
+use Laraplate\MES\Models\WorkCenterCalendar;
 
 /**
  * Working time of a work center, read from its weekly calendar (`day_of_week`

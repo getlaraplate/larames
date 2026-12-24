@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Modules\MES\Contracts\StockMovementRecorder;
-use Modules\MES\Services\ErpStockMovementRecorder;
+use Laraplate\MES\Contracts\StockMovementRecorder;
+use Laraplate\MES\Services\ErpStockMovementRecorder;
 
 /**
  * Validates: Requirements 12 — ERP dependency declared and clean,

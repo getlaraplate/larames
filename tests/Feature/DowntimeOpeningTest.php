@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Event;
-use Modules\Core\Services\Crud\DomainActionRegistry;
-use Modules\MES\Enums\DowntimeCause;
-use Modules\MES\Events\DowntimeClosed;
-use Modules\MES\Events\DowntimeOpened;
-use Modules\MES\Models\Downtime;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Services\DowntimeService;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\Core\Services\Crud\DomainActionRegistry;
+use Laraplate\MES\Enums\DowntimeCause;
+use Laraplate\MES\Events\DowntimeClosed;
+use Laraplate\MES\Events\DowntimeOpened;
+use Laraplate\MES\Models\Downtime;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Services\DowntimeService;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 
@@ -60,7 +60,7 @@ it('opens a downtime through the open_downtime domain action on the work center'
     $work_center = downtimeWorkCenter();
     $handler = resolve(DomainActionRegistry::class)->resolve(WorkCenter::class, 'open_downtime');
 
-    $downtime = $handler($work_center, ['cause' => 'material_shortage', 'notes' => 'no steel'], Modules\Core\Models\User::factory()->create());
+    $downtime = $handler($work_center, ['cause' => 'material_shortage', 'notes' => 'no steel'], Laraplate\Core\Models\User::factory()->create());
 
     expect($downtime)->toBeInstanceOf(Downtime::class)
         ->and($downtime->cause)->toBe(DowntimeCause::MaterialShortage)

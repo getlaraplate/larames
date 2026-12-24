@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Enums;
+namespace Laraplate\MES\Enums;
 
 /**
  * Why a sales order line did not yield a production order during auto-creation.

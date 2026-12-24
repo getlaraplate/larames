@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine;
+namespace Laraplate\MES\Machine;
 
 use Illuminate\Validation\ValidationException;
 use JsonException;
-use Modules\Core\Models\User;
-use Modules\MES\Enums\MachineAgentConfigOutcome;
-use Modules\MES\Enums\MachineIncidentType;
-use Modules\MES\Models\MachineAgentConfig;
-use Modules\MES\Models\MachineAgentConfigReport;
-use Modules\MES\Models\MachineIncident;
-use Modules\MES\Models\MachineSource;
+use Laraplate\Core\Models\User;
+use Laraplate\MES\Enums\MachineAgentConfigOutcome;
+use Laraplate\MES\Enums\MachineIncidentType;
+use Laraplate\MES\Models\MachineAgentConfig;
+use Laraplate\MES\Models\MachineAgentConfigReport;
+use Laraplate\MES\Models\MachineIncident;
+use Laraplate\MES\Models\MachineSource;
 use stdClass;
 
 /**

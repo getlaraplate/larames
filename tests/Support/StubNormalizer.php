@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Tests\Support;
+namespace Laraplate\MES\Tests\Support;
 
 use Closure;
-use Modules\MES\Machine\Data\MessageMeta;
-use Modules\MES\Machine\Data\NormalizedMessage;
-use Modules\MES\Machine\Normalizers\MachineMessageNormalizer;
-use Modules\MES\Models\MachineSource;
+use Laraplate\MES\Machine\Data\MessageMeta;
+use Laraplate\MES\Machine\Data\NormalizedMessage;
+use Laraplate\MES\Machine\Normalizers\MachineMessageNormalizer;
+use Laraplate\MES\Models\MachineSource;
 
 /**
  * A normaliser whose behaviour the test supplies.

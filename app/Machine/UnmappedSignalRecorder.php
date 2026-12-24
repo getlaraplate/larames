@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine;
+namespace Laraplate\MES\Machine;
 
 use Carbon\CarbonImmutable;
-use Modules\MES\Models\MachineSource;
-use Modules\MES\Models\UnmappedSignal;
+use Laraplate\MES\Models\MachineSource;
+use Laraplate\MES\Models\UnmappedSignal;
 
 /**
  * Remembers the devices and signals a source sent that nobody configured. A pair counts once per

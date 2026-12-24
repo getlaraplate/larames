@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Services;
+namespace Laraplate\MES\Services;
 
-use Modules\ERP\Models\Warehouse;
+use Laraplate\ERP\Models\Warehouse;
 
 /**
  * Resolves the receiving warehouse for a production order auto-created from a

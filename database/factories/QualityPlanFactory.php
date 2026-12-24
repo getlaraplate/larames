@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Database\Factories;
+namespace Laraplate\MES\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Item;
-use Modules\MES\Models\QualityPlan;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Item;
+use Laraplate\MES\Models\QualityPlan;
 use Override;
 
 /**

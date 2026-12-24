@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Models;
+namespace Laraplate\MES\Models;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Validation\Rule;
-use Modules\Core\Overrides\Model;
-use Modules\ERP\Concerns\BelongsToCompany;
-use Modules\ERP\Enums\ERPTables;
-use Modules\MES\Database\Factories\MachineProfileFactory;
-use Modules\MES\Enums\MESTables;
+use Laraplate\Core\Overrides\Model;
+use Laraplate\ERP\Concerns\BelongsToCompany;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\MES\Database\Factories\MachineProfileFactory;
+use Laraplate\MES\Enums\MESTables;
 use Override;
 
 /**

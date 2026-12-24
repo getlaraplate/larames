@@ -43,7 +43,7 @@ test('composer.json declares ERP package as a required dependency', function ():
         ->toBeArray()
         ->toHaveKey('require');
 
-    // expect($config['require'])
-    //     ->toBeArray()
-    //     ->toHaveKey('getlaraplate/laraerp');
+    expect($config['require'])
+        ->toBeArray()
+        ->toHaveKey('getlaraplate/laraerp');
 });

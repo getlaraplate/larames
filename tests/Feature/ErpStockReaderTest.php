@@ -3,11 +3,11 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\ERP\Enums\StockReservationState;
-use Modules\ERP\Services\Inventory\StockMovementService;
-use Modules\ERP\Services\Inventory\StockReservationService;
-use Modules\MES\Contracts\StockReader;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\ERP\Enums\StockReservationState;
+use Laraplate\ERP\Services\Inventory\StockMovementService;
+use Laraplate\ERP\Services\Inventory\StockReservationService;
+use Laraplate\MES\Contracts\StockReader;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 

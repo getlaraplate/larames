@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Data;
+namespace Laraplate\MES\Data;
 
 /**
  * OEE and capacity of one work center for one day, as materialised by
- * {@see \Modules\MES\Services\WorkCenterKpiMaterializer}.
+ * {@see \Laraplate\MES\Services\WorkCenterKpiMaterializer}.
  */
 final readonly class WorkCenterKpis
 {

@@ -6,25 +6,25 @@ use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Event;
-use Modules\MES\Enums\DowntimeCause;
-use Modules\MES\Enums\DowntimeSource;
-use Modules\MES\Enums\MachineMessageStatus;
-use Modules\MES\Enums\MachineState;
-use Modules\MES\Enums\SampleQuality;
-use Modules\MES\Enums\SignalRole;
-use Modules\MES\Events\MachineStateObserved;
-use Modules\MES\Jobs\ProcessMachineMessageJob;
-use Modules\MES\Listeners\MachineStateRecorder;
-use Modules\MES\Machine\Data\NormalizedSample;
-use Modules\MES\Machine\Data\ResolvedSample;
-use Modules\MES\Models\Downtime;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineMessage;
-use Modules\MES\Models\MachineSignal;
-use Modules\MES\Machine\States\MachineDowntimeDeriver;
-use Modules\MES\Models\MachineStateInterval;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Enums\DowntimeCause;
+use Laraplate\MES\Enums\DowntimeSource;
+use Laraplate\MES\Enums\MachineMessageStatus;
+use Laraplate\MES\Enums\MachineState;
+use Laraplate\MES\Enums\SampleQuality;
+use Laraplate\MES\Enums\SignalRole;
+use Laraplate\MES\Events\MachineStateObserved;
+use Laraplate\MES\Jobs\ProcessMachineMessageJob;
+use Laraplate\MES\Listeners\MachineStateRecorder;
+use Laraplate\MES\Machine\Data\NormalizedSample;
+use Laraplate\MES\Machine\Data\ResolvedSample;
+use Laraplate\MES\Machine\States\MachineDowntimeDeriver;
+use Laraplate\MES\Models\Downtime;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineMessage;
+use Laraplate\MES\Models\MachineSignal;
+use Laraplate\MES\Models\MachineStateInterval;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 
@@ -316,12 +316,12 @@ it('tags an alarm that shares the timestamp of the state change, whatever its po
 });
 
 it('announces a downtime that goes away, once it had been announced', function (): void {
-    Event::fake([Modules\MES\Events\DowntimeDiscarded::class]);
+    Event::fake([Laraplate\MES\Events\DowntimeDiscarded::class]);
     $rig = stateRig();
     feedStates($rig, ['running@08:00:00', 'stopped@08:10:00', 'running@08:15:00']);
     $downtime = Downtime::query()->sole();
 
     feedStates($rig, ['running@08:10:30']);
 
-    Event::assertDispatched(Modules\MES\Events\DowntimeDiscarded::class, static fn ($event): bool => $event->downtime_id === $downtime->id && $event->work_center_id === $downtime->work_center_id);
+    Event::assertDispatched(Laraplate\MES\Events\DowntimeDiscarded::class, static fn ($event): bool => $event->downtime_id === $downtime->id && $event->work_center_id === $downtime->work_center_id);
 });

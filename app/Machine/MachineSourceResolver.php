@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine;
+namespace Laraplate\MES\Machine;
 
 use Illuminate\Contracts\Auth\Authenticatable;
-use Modules\Core\Models\User;
-use Modules\MES\Models\MachineSource;
+use Laraplate\Core\Models\User;
+use Laraplate\MES\Models\MachineSource;
 
 /**
  * Turns an authenticated caller into the machine source it speaks for. Only a service account resolves a

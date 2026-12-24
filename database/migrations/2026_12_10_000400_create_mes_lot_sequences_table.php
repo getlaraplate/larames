@@ -8,8 +8,8 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
-use Modules\ERP\Enums\ERPTables;
-use Modules\MES\Enums\MESTables;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\MES\Enums\MESTables;
 
 return new class extends Migration
 {

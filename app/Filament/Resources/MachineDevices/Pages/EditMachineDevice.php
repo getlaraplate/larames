@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\MachineDevices\Pages;
+namespace Laraplate\MES\Filament\Resources\MachineDevices\Pages;
 
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
@@ -11,12 +11,12 @@ use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Validation\ValidationException;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\MES\Filament\Concerns\ChecksMesPolicy;
-use Modules\MES\Filament\Resources\MachineDevices\MachineDeviceResource;
-use Modules\MES\Machine\MachineProfileService;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineProfile;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\MES\Filament\Concerns\ChecksMesPolicy;
+use Laraplate\MES\Filament\Resources\MachineDevices\MachineDeviceResource;
+use Laraplate\MES\Machine\MachineProfileService;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineProfile;
 use Override;
 
 final class EditMachineDevice extends EditRecord

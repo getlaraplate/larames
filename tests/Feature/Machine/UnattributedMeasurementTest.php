@@ -3,24 +3,24 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\MES\Enums\QualityCheckStatus;
-use Modules\MES\Enums\SignalRole;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineSignal;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\ProductionOrderOperation;
-use Modules\MES\Models\QualityCheck;
-use Modules\MES\Models\QualityCheckMeasurement;
-use Modules\MES\Models\QualityPlan;
-use Modules\MES\Models\QualityPlanCharacteristic;
-use Modules\MES\Models\Routing;
-use Modules\MES\Models\RoutingOperation;
-use Modules\MES\Models\UnattributedMeasurement;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Services\QualityCheckPlanner;
-use Modules\MES\Services\UnattributedMeasurementAssigner;
-use Modules\MES\Services\UnattributedMeasurementAttacher;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Enums\QualityCheckStatus;
+use Laraplate\MES\Enums\SignalRole;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineSignal;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Models\QualityCheck;
+use Laraplate\MES\Models\QualityCheckMeasurement;
+use Laraplate\MES\Models\QualityPlan;
+use Laraplate\MES\Models\QualityPlanCharacteristic;
+use Laraplate\MES\Models\Routing;
+use Laraplate\MES\Models\RoutingOperation;
+use Laraplate\MES\Models\UnattributedMeasurement;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Services\QualityCheckPlanner;
+use Laraplate\MES\Services\UnattributedMeasurementAssigner;
+use Laraplate\MES\Services\UnattributedMeasurementAttacher;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 
@@ -121,7 +121,7 @@ it('refuses an assignment to a check whose plan lacks the characteristic, to ano
     $assigner = resolve(UnattributedMeasurementAssigner::class);
     $foreign_plan = QualityCheck::factory()->create(['quality_plan_id' => QualityPlan::factory()->create()->id]);
     $other_company = QualityCheck::factory()->create(['quality_plan_id' => $rig['plan']->id]);
-    $other_company->forceFill(['company_id' => Modules\ERP\Models\Company::factory()->create()->id])->saveQuietly();
+    $other_company->forceFill(['company_id' => Laraplate\ERP\Models\Company::factory()->create()->id])->saveQuietly();
 
     expect(fn () => $assigner->assign($row, $foreign_plan))->toThrow(DomainException::class)
         ->and(fn () => $assigner->assign($row, $other_company))->toThrow(DomainException::class);
@@ -135,7 +135,7 @@ it('refuses an assignment to a check whose plan lacks the characteristic, to ano
 it('attaches what it can and does not fail when one waiting row cannot be assigned', function (): void {
     $rig = plannedOperation(2);
     $bad = waiting($rig, '08:00:00', 10);
-    $bad->forceFill(['company_id' => Modules\ERP\Models\Company::factory()->create()->id])->saveQuietly();
+    $bad->forceFill(['company_id' => Laraplate\ERP\Models\Company::factory()->create()->id])->saveQuietly();
     waiting($rig, '08:01:00', 10);
     $check = QualityCheck::factory()->create(['production_order_id' => $rig['operation']->production_order_id, 'production_order_operation_id' => $rig['operation']->id, 'quality_plan_id' => $rig['plan']->id]);
 

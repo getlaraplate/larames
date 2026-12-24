@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Contracts;
+namespace Laraplate\MES\Contracts;
 
 /**
  * Read side of the MES ↔ ERP stock boundary for costing: what the stock leaving

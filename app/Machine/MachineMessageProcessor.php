@@ -2,28 +2,28 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine;
+namespace Laraplate\MES\Machine;
 
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Query\Builder as QueryBuilder;
-use Modules\MES\Enums\MachineIncidentType;
-use Modules\MES\Enums\MachineState;
-use Modules\MES\Enums\SampleQuality;
-use Modules\MES\Enums\SignalRole;
-use Modules\MES\Events\MachineStateObserved;
-use Modules\MES\Events\PartsCounted;
-use Modules\MES\Events\ProbeMeasured;
-use Modules\MES\Events\ProcessValuesSampled;
-use Modules\MES\Machine\Data\DeviceNotice;
-use Modules\MES\Machine\Data\NormalizedLoss;
-use Modules\MES\Machine\Data\NormalizedMessage;
-use Modules\MES\Machine\Data\NormalizedSample;
-use Modules\MES\Machine\Data\ResolvedSample;
-use Modules\MES\Machine\Data\ResolvedSignal;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineIncident;
-use Modules\MES\Models\MachineSource;
+use Laraplate\MES\Enums\MachineIncidentType;
+use Laraplate\MES\Enums\MachineState;
+use Laraplate\MES\Enums\SampleQuality;
+use Laraplate\MES\Enums\SignalRole;
+use Laraplate\MES\Events\MachineStateObserved;
+use Laraplate\MES\Events\PartsCounted;
+use Laraplate\MES\Events\ProbeMeasured;
+use Laraplate\MES\Events\ProcessValuesSampled;
+use Laraplate\MES\Machine\Data\DeviceNotice;
+use Laraplate\MES\Machine\Data\NormalizedLoss;
+use Laraplate\MES\Machine\Data\NormalizedMessage;
+use Laraplate\MES\Machine\Data\NormalizedSample;
+use Laraplate\MES\Machine\Data\ResolvedSample;
+use Laraplate\MES\Machine\Data\ResolvedSignal;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineIncident;
+use Laraplate\MES\Models\MachineSource;
 
 /**
  * The pipeline of one normalised message: resolve every sample to its signal, record what is not

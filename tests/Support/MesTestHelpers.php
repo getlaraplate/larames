@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Tests\Support;
+namespace Laraplate\MES\Tests\Support;
 
 use Illuminate\Support\Str;
-use Modules\ERP\Models\Company;
-use Modules\ERP\Models\Item;
-use Modules\ERP\Models\Warehouse;
+use Laraplate\ERP\Models\Company;
+use Laraplate\ERP\Models\Item;
+use Laraplate\ERP\Models\Warehouse;
 
 /**
  * Shared setup helpers for MES tests.

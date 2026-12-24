@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Services;
+namespace Laraplate\MES\Services;
 
-use Modules\ERP\Services\Inventory\StockMovementService;
-use Modules\MES\Contracts\StockMovementRecorder;
-use Modules\MES\Data\StockMovementData;
-use Modules\MES\Enums\MESTables;
-use Modules\MES\Models\ProductionOrder;
+use Laraplate\ERP\Services\Inventory\StockMovementService;
+use Laraplate\MES\Contracts\StockMovementRecorder;
+use Laraplate\MES\Data\StockMovementData;
+use Laraplate\MES\Enums\MESTables;
+use Laraplate\MES\Models\ProductionOrder;
 
 /**
  * Adapter that bridges the MES StockMovementRecorder contract to the ERP

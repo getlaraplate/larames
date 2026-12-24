@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\WorkCenters\Pages;
+namespace Laraplate\MES\Filament\Resources\WorkCenters\Pages;
 
 use Filament\Resources\Pages\CreateRecord;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\MES\Filament\Resources\WorkCenters\WorkCenterResource;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\MES\Filament\Resources\WorkCenters\WorkCenterResource;
 use Override;
 
 final class CreateWorkCenter extends CreateRecord

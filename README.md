@@ -36,33 +36,17 @@ It depends on the ERP module (items, warehouses, stock, companies, sales orders)
 
 ## Installation
 
-If you want to add this module to your project, you can use the `joshbrw/laravel-module-installer` package.
-
-Add repository to your `composer.json` file:
-
-```json
-"repositories": [
-    {
-        "type": "composer",
-        "url": "https://github.com/getlaraplate/laracore.git"
-    },
-    {
-        "type": "composer",
-        "url": "https://github.com/getlaraplate/larames.git"
-    }
-]
-```
+The module is the Composer package `getlaraplate/larames`. It requires `getlaraplate/laraerp`, and through it `getlaraplate/laracrm` and `getlaraplate/laracore`, which Composer installs with it. In a Laravel 13 application that requires Core, install it through Core's installer:
 
 ```bash
-composer require joshbrw/laravel-module-installer getlaraplate/laracore getlaraplate/larames
+php artisan laraplate:install --modules=mes
 ```
 
-Then, you can install the module by running the following command:
+The command runs `composer require getlaraplate/larames` after a yes (without interaction, naming the module is the consent), enables the module and the modules it requires in `modules_statuses.json` and, once it exists, in the `modules` table, and runs the migrations after a yes or under `--migrate`. When you require the package yourself, `php artisan laraplate:install` preselects it in its module prompt; without interaction, name it in `--modules`. The command enables ERP, CRM and Core with it.
 
-```bash
-php artisan module:install Core
-php artisan module:install MES
-```
+Before the first `composer require`, read Core's installation guide, `docs/INSTALLING_LARAPLATE.md` in `getlaraplate/laracore`: the two Composer plugins to allow or deny, the global helper functions, and the configuration the command leaves to the application.
+
+In the `laraplate` development host the module is a submodule under `Modules/`; that repository is not an install path.
 
 ## Configuration
 
@@ -141,7 +125,7 @@ The manufacturing domain is implemented and covered by the module test suite:
 -   Quality plans, automatic quality checks, non-conformances with dispositions (rework spawns a linked order)
 -   Downtime, OEE (A x P x Q, clamped to [0, 1]) and work-center capacity load, schedule and overload check (available minutes from the work center calendar, net of every downtime, planned maintenance included; operations get planned dates on release, forward and infinite-capacity, and `estimateCompletionDate()` plans what is left from now). A downtime is opened through the `open_downtime` action on its work center (one open downtime per work center). OEE and capacity are materialised per work center and day by `mes:kpis:materialize` (hourly, queued) into the cache and shown as an OEE column in the work-center list; starting an operation on a work center materialised as overloaded emits `CapacityOverloadDetected`, notified through `mes.notifications.capacity_overload`
 -   No custom routes: entities go through Core's generic CRUD, domain verbs through the domain-action registry (`MesDomainActionRegistrar`, `MesModelPolicy`, permissions seeded by `MESDatabaseSeeder`)
--   Filament backoffice (`Modules\MES\Filament\MESPlugin`): resources for work centers (with calendar), BOMs (with lines), routings, production orders (read-only operations, consumptions, quality checks and lots, and Release/Complete/Cancel header actions), quality plans, quality checks, non-conformances, downtimes and shifts, plus a production dashboard widget with four cached counts
+-   Filament backoffice (`Laraplate\MES\Filament\MESPlugin`): resources for work centers (with calendar), BOMs (with lines), routings, production orders (read-only operations, consumptions, quality checks and lots, and Release/Complete/Cancel header actions), quality plans, quality checks, non-conformances, downtimes and shifts, plus a production dashboard widget with four cached counts
 
 -   Machine connectivity foundation: machines and probes push `laraplate-machine/1` messages over HTTP (`POST api/v1/insert/mes/machine-messages`; each source authenticates as its own service account, holding the `api` role `mes-machine-agent`) into a durable inbox processed by an idempotent, per-source serialised job (normalise, resolve, attribute, typed events); unmapped signals, incidents, a watchdog for silent devices, reprocessing, importable machine profiles, and a "Machine connectivity" backoffice; a long-running MQTT bridge (`php artisan mes:machine-bridge`, QoS 1, persistent session, topics from the sources, `bridge_down` incident) and a `sparkplug_b` normaliser with a persisted alias map; a state history per device with downtimes derived from it (micro-stop threshold, alarm codes, `mes:machine-open-stops`, synthetic `Offline`), manual downtimes refused on connected work centers, and ISO 22400 OEE availability with an incomplete-data flag; stored piece counts (rollover and reset aware) feeding operation machine quantities, a once-only `OperationTargetReached` notification, declared quantities with an audit trail, assignment of unattributed counts by time range, and ISO 22400 performance and quality; probe measurements that fill the quality check of their operation (required samples, immediate `OutOfToleranceMeasured`, waiting measurements attached when the check is created or assigned by hand); process values stored behind a `ProcessValueStore` contract (relational driver, minute and hour aggregates rebuilt by `mes:machine-rollup`, retention pruning) with permanent per-operation summaries and lot traceability. Guide: `docs/MACHINE_CONNECTIVITY.md`. The machine routes are `/api` routes: they answer `403` until Core's `expose_api` setting is on, they authenticate the bearer token of the source's service account through Core (the token is issued on the user page, optionally narrowed by `allowed_cidrs`), and they are limited per service account (`mes.machine.rate_limit_per_minute` for ingest, `mes.machine.config_rate_limit_per_minute` for the two configuration routes) on top of Core's per-token `api` limit. Edge agent backend: an optional `losses[]` in the envelope records `data_dropped` incidents; each source receives a versioned `laraplate-edge-config/1` document (`GET api/v1/detail/mes/machine-agent-configs`, `304` on an unchanged version; versions only grow and activating an older one publishes it again as a new version; structural validation only) and reports the outcome of applying it (`POST api/v1/insert/mes/machine-agent-config-reports`; a `rejected` or `rolled_back` report opens a `config_rejected` incident); both are managed in two sections of the source page in the backoffice
 

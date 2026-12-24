@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Modules\Core\Casts\SettingTypeEnum;
-use Modules\MES\Database\Seeders\MESDatabaseSeeder;
+use Laraplate\Core\Casts\SettingTypeEnum;
+use Laraplate\MES\Database\Seeders\MESDatabaseSeeder;
 
 it('defines mes runtime settings with current defaults', function (): void {
     $definitions = collect(MESDatabaseSeeder::runtimeSettingDefinitions())->keyBy('name');

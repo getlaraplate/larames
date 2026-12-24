@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\Data;
+namespace Laraplate\MES\Machine\Data;
 
 use Carbon\CarbonImmutable;
-use Modules\MES\Enums\SampleQuality;
+use Laraplate\MES\Enums\SampleQuality;
 
 /**
  * One reading of one signal, as the source's normaliser hands it to the pipeline.

@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\QualityChecks\Schemas;
+namespace Laraplate\MES\Filament\Resources\QualityChecks\Schemas;
 
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
-use Modules\Core\Filament\Utils\HasForm;
-use Modules\MES\Enums\QualityCheckStatus;
+use Laraplate\Core\Filament\Utils\HasForm;
+use Laraplate\MES\Enums\QualityCheckStatus;
 
 final class QualityCheckForm
 {

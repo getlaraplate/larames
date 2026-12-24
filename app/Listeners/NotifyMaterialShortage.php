@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Listeners;
+namespace Laraplate\MES\Listeners;
 
 use function user_class;
 
@@ -11,10 +11,10 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Support\Facades\Notification;
-use Modules\ERP\Models\Item;
-use Modules\ERP\Models\Warehouse;
-use Modules\MES\Events\MaterialShortageDetected;
-use Modules\MES\Notifications\MaterialShortageNotification;
+use Laraplate\ERP\Models\Item;
+use Laraplate\ERP\Models\Warehouse;
+use Laraplate\MES\Events\MaterialShortageDetected;
+use Laraplate\MES\Notifications\MaterialShortageNotification;
 
 /**
  * Notifies the configured recipients when a material shortage is detected.

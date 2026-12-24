@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\Sparkplug;
+namespace Laraplate\MES\Machine\Sparkplug;
 
 /**
  * One metric of a Sparkplug B payload, its value already converted by its datatype.

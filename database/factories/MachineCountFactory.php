@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Database\Factories;
+namespace Laraplate\MES\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Modules\MES\Database\Factories\Concerns\UsesDefaultCompany;
-use Modules\MES\Enums\SignalRole;
-use Modules\MES\Models\MachineCount;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineSignal;
+use Laraplate\MES\Database\Factories\Concerns\UsesDefaultCompany;
+use Laraplate\MES\Enums\SignalRole;
+use Laraplate\MES\Models\MachineCount;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineSignal;
 use Override;
 
 /**

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Listeners;
+namespace Laraplate\MES\Listeners;
 
-use Modules\MES\Events\MachineStateObserved;
-use Modules\MES\Machine\States\MachineDowntimeDeriver;
-use Modules\MES\Machine\States\MachineStateChange;
-use Modules\MES\Machine\States\MachineStateIntervals;
-use Modules\MES\Models\MachineStateInterval;
+use Laraplate\MES\Events\MachineStateObserved;
+use Laraplate\MES\Machine\States\MachineDowntimeDeriver;
+use Laraplate\MES\Machine\States\MachineStateChange;
+use Laraplate\MES\Machine\States\MachineStateIntervals;
+use Laraplate\MES\Models\MachineStateInterval;
 
 /**
  * Keeps the state history and the downtimes derived from it. Runs inside the processing job, on the

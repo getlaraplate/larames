@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\Process;
+namespace Laraplate\MES\Machine\Process;
 
 use Carbon\CarbonImmutable;
-use Modules\MES\Enums\SampleQuality;
+use Laraplate\MES\Enums\SampleQuality;
 
 /**
  * One process value reading on its way into a {@see ProcessValueStore}.

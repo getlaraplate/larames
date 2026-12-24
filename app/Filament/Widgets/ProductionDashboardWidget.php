@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Widgets;
+namespace Laraplate\MES\Filament\Widgets;
 
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 use Illuminate\Support\Facades\Cache;
-use Modules\MES\Enums\NonConformanceStatus;
-use Modules\MES\Enums\ProductionOrderOperationStatus;
-use Modules\MES\Enums\ProductionOrderStatus;
-use Modules\MES\Models\NonConformance;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Enums\NonConformanceStatus;
+use Laraplate\MES\Enums\ProductionOrderOperationStatus;
+use Laraplate\MES\Enums\ProductionOrderStatus;
+use Laraplate\MES\Models\NonConformance;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\ProductionOrderOperation;
 use Override;
 
 /**

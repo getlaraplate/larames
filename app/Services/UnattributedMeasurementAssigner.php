@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Services;
+namespace Laraplate\MES\Services;
 
 use DomainException;
-use Modules\MES\Machine\States\MachineTime;
-use Modules\MES\Models\MachineSignal;
-use Modules\MES\Models\QualityCheck;
-use Modules\MES\Models\QualityCheckMeasurement;
-use Modules\MES\Models\QualityPlanCharacteristic;
-use Modules\MES\Models\UnattributedMeasurement;
+use Laraplate\MES\Machine\States\MachineTime;
+use Laraplate\MES\Models\MachineSignal;
+use Laraplate\MES\Models\QualityCheck;
+use Laraplate\MES\Models\QualityCheckMeasurement;
+use Laraplate\MES\Models\QualityPlanCharacteristic;
+use Laraplate\MES\Models\UnattributedMeasurement;
 
 /**
  * Puts a waiting probe measurement on a quality check: by hand from the backoffice, or through

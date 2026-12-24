@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\ProductionOrders\RelationManagers;
+namespace Laraplate\MES\Filament\Resources\ProductionOrders\RelationManagers;
 
 use Filament\Actions\Action;
 use Filament\Forms\Components\DateTimePicker;
@@ -15,9 +15,9 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Gate;
-use Modules\MES\Models\ProductionOrderOperation;
-use Modules\MES\Services\MachineCountAssigner;
-use Modules\MES\Services\OperationQuantityDeclarer;
+use Laraplate\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Services\MachineCountAssigner;
+use Laraplate\MES\Services\OperationQuantityDeclarer;
 use Override;
 
 /**

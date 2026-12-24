@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\Boms\Schemas;
+namespace Laraplate\MES\Filament\Resources\Boms\Schemas;
 
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Repeater;
@@ -10,8 +10,8 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
-use Modules\Core\Filament\Utils\HasForm;
-use Modules\MES\Enums\ConsumptionMethod;
+use Laraplate\Core\Filament\Utils\HasForm;
+use Laraplate\MES\Enums\ConsumptionMethod;
 
 final class BomForm
 {

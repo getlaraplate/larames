@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-use Modules\MES\Machine\Normalizers\UnreadableMachinePayload;
-use Modules\MES\Machine\Sparkplug\ProtobufReader;
-use Modules\MES\Machine\Sparkplug\SparkplugMetric;
-use Modules\MES\Machine\Sparkplug\SparkplugPayload;
-use Modules\MES\Machine\Sparkplug\SparkplugPayloadDecoder;
-use Modules\MES\Machine\Sparkplug\SparkplugTopic;
+use Laraplate\MES\Machine\Normalizers\UnreadableMachinePayload;
+use Laraplate\MES\Machine\Sparkplug\ProtobufReader;
+use Laraplate\MES\Machine\Sparkplug\SparkplugMetric;
+use Laraplate\MES\Machine\Sparkplug\SparkplugPayload;
+use Laraplate\MES\Machine\Sparkplug\SparkplugPayloadDecoder;
+use Laraplate\MES\Machine\Sparkplug\SparkplugTopic;
 
 /**
  * @return array<string, array{string}>

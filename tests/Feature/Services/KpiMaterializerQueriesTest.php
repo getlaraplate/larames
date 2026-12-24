@@ -6,17 +6,17 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
-use Modules\MES\Enums\DowntimeCause;
-use Modules\MES\Enums\SignalRole;
-use Modules\MES\Models\Downtime;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineSignal;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\ProductionOrderOperation;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Services\CapacityService;
-use Modules\MES\Services\WorkCenterKpiMaterializer;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Enums\DowntimeCause;
+use Laraplate\MES\Enums\SignalRole;
+use Laraplate\MES\Models\Downtime;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineSignal;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Services\CapacityService;
+use Laraplate\MES\Services\WorkCenterKpiMaterializer;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 

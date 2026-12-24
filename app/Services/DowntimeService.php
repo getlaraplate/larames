@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Services;
+namespace Laraplate\MES\Services;
 
 use Carbon\CarbonInterface;
 use Closure;
@@ -10,15 +10,15 @@ use DateTimeInterface;
 use DomainException;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
-use Modules\MES\Enums\DowntimeCause;
-use Modules\MES\Enums\DowntimeSource;
-use Modules\MES\Events\DowntimeClosed;
-use Modules\MES\Events\DowntimeOpened;
-use Modules\MES\Machine\MachineConnectivity;
-use Modules\MES\Machine\States\MachineTime;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\Downtime;
-use Modules\MES\Models\WorkCenter;
+use Laraplate\MES\Enums\DowntimeCause;
+use Laraplate\MES\Enums\DowntimeSource;
+use Laraplate\MES\Events\DowntimeClosed;
+use Laraplate\MES\Events\DowntimeOpened;
+use Laraplate\MES\Machine\MachineConnectivity;
+use Laraplate\MES\Machine\States\MachineTime;
+use Laraplate\MES\Models\Downtime;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\WorkCenter;
 
 /**
  * Opens and closes work-center downtimes, computing their duration on close and

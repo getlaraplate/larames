@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-use Modules\Core\Services\Crud\DomainActionRegistry;
-use Modules\MES\Models\Bom;
-use Modules\MES\Models\Downtime;
-use Modules\MES\Models\LotNumber;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineMessage;
-use Modules\MES\Models\MachineProfile;
-use Modules\MES\Models\MachineSource;
-use Modules\MES\Models\NonConformance;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\ProductionOrderOperation;
-use Modules\MES\Models\QualityCheck;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Services\DomainActions\MesDomainActionRegistrar;
+use Laraplate\Core\Services\Crud\DomainActionRegistry;
+use Laraplate\MES\Models\Bom;
+use Laraplate\MES\Models\Downtime;
+use Laraplate\MES\Models\LotNumber;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineMessage;
+use Laraplate\MES\Models\MachineProfile;
+use Laraplate\MES\Models\MachineSource;
+use Laraplate\MES\Models\NonConformance;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Models\QualityCheck;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Services\DomainActions\MesDomainActionRegistrar;
 
 it('registers every MES domain action without collision', function (): void {
     $registry = new DomainActionRegistry;

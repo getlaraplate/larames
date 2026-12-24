@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\Downtimes\Schemas;
+namespace Laraplate\MES\Filament\Resources\Downtimes\Schemas;
 
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Schemas\Schema;
-use Modules\Core\Filament\Utils\HasForm;
-use Modules\MES\Enums\DowntimeCause;
-use Modules\MES\Enums\DowntimeSource;
-use Modules\MES\Models\Downtime;
+use Laraplate\Core\Filament\Utils\HasForm;
+use Laraplate\MES\Enums\DowntimeCause;
+use Laraplate\MES\Enums\DowntimeSource;
+use Laraplate\MES\Models\Downtime;
 
 final class DowntimeForm
 {

@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Models;
+namespace Laraplate\MES\Models;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Modules\Core\Contracts\RestrictsCrudWrites;
-use Modules\Core\Models\Concerns\DeniesGenericCrudWrites;
-use Modules\Core\Models\User;
-use Modules\ERP\Concerns\BelongsToCompany;
-use Modules\MES\Database\Factories\MachineAgentConfigFactory;
+use Laraplate\Core\Contracts\RestrictsCrudWrites;
+use Laraplate\Core\Models\Concerns\DeniesGenericCrudWrites;
+use Laraplate\Core\Models\User;
+use Laraplate\ERP\Concerns\BelongsToCompany;
+use Laraplate\MES\Database\Factories\MachineAgentConfigFactory;
 use Override;
 use stdClass;
 
@@ -22,7 +22,7 @@ use stdClass;
  * interpreted beyond its structure; its `version` field always equals the stored version. It is cast as a
  * JSON tree (`stdClass`), so an empty object and an object with numeric keys are served back as objects, not lists.
  *
- * Written only by {@see \Modules\MES\Machine\MachineAgentConfigService}, which numbers the versions and validates
+ * Written only by {@see \Laraplate\MES\Machine\MachineAgentConfigService}, which numbers the versions and validates
  * the structure: the generic CRUD refuses every write, and the `select` permission the machine agents hold reads
  * only their own source's versions through the ACL the MES seeder gives their role.
  *

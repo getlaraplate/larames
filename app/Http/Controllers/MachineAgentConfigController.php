@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Http\Controllers;
+namespace Laraplate\MES\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Validator;
+use Laraplate\MES\Http\Middleware\ResolveMachineSource;
+use Laraplate\MES\Models\MachineAgentConfig;
+use Laraplate\MES\Models\MachineSource;
 use LogicException;
-use Modules\MES\Http\Middleware\ResolveMachineSource;
-use Modules\MES\Models\MachineAgentConfig;
-use Modules\MES\Models\MachineSource;
 
 /**
  * Serves the active `laraplate-edge-config/1` document of the caller's source as `{version, document}`. With

@@ -5,10 +5,10 @@ declare(strict_types=1);
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
-use Modules\MES\Models\OperationProcessSummary;
-use Modules\MES\Models\ProcessAggregate;
-use Modules\MES\Models\ProcessSample;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Models\OperationProcessSummary;
+use Laraplate\MES\Models\ProcessAggregate;
+use Laraplate\MES\Models\ProcessSample;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 
@@ -22,7 +22,7 @@ it('stores a raw sample with milliseconds and refuses a second one of the signal
     $fresh = ProcessSample::query()->findOrFail($sample->id);
     expect($fresh->ts->format('Y-m-d H:i:s.v'))->toBe('2026-10-05 08:00:00.125')
         ->and((float) $fresh->value)->toBe(71.5)
-        ->and($fresh->quality)->toBe(Modules\MES\Enums\SampleQuality::Good);
+        ->and($fresh->quality)->toBe(Laraplate\MES\Enums\SampleQuality::Good);
 
     expect(fn () => ProcessSample::factory()->create(['signal_id' => $sample->signal_id, 'device_id' => $sample->device_id, 'work_center_id' => $sample->work_center_id, 'ts' => '2026-10-05 08:00:00.125']))
         ->toThrow(UniqueConstraintViolationException::class);

@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Services;
+namespace Laraplate\MES\Services;
 
 use Carbon\CarbonImmutable;
-use Modules\ERP\Models\Item;
-use Modules\ERP\Models\SalesOrder;
-use Modules\ERP\Models\SalesOrderLine;
-use Modules\MES\Data\ProductionPlanningResult;
-use Modules\MES\Enums\ProductionPlanningSkipReason;
-use Modules\MES\Models\Bom;
-use Modules\MES\Models\ProductionOrder;
+use Laraplate\ERP\Models\Item;
+use Laraplate\ERP\Models\SalesOrder;
+use Laraplate\ERP\Models\SalesOrderLine;
+use Laraplate\MES\Data\ProductionPlanningResult;
+use Laraplate\MES\Enums\ProductionPlanningSkipReason;
+use Laraplate\MES\Models\Bom;
+use Laraplate\MES\Models\ProductionOrder;
 
 /**
  * Creates production orders for the manufactured lines of a confirmed sales

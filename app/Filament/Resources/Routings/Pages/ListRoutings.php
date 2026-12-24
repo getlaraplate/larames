@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\Routings\Pages;
+namespace Laraplate\MES\Filament\Resources\Routings\Pages;
 
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
-use Modules\MES\Filament\Resources\Routings\RoutingResource;
+use Laraplate\MES\Filament\Resources\Routings\RoutingResource;
 use Override;
 
 final class ListRoutings extends ListRecords

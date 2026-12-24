@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\UnmappedSignals\Tables;
+namespace Laraplate\MES\Filament\Resources\UnmappedSignals\Tables;
 
 use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
@@ -13,15 +13,15 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Validation\ValidationException;
-use Modules\Core\Models\User;
-use Modules\Core\Support\PermissionName;
-use Modules\MES\Enums\SignalRole;
-use Modules\MES\Machine\UnmappedSignalMapper;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineSignal;
-use Modules\MES\Models\QualityPlanCharacteristic;
-use Modules\MES\Models\UnmappedSignal;
-use Modules\MES\Models\WorkCenter;
+use Laraplate\Core\Models\User;
+use Laraplate\Core\Support\PermissionName;
+use Laraplate\MES\Enums\SignalRole;
+use Laraplate\MES\Machine\UnmappedSignalMapper;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineSignal;
+use Laraplate\MES\Models\QualityPlanCharacteristic;
+use Laraplate\MES\Models\UnmappedSignal;
+use Laraplate\MES\Models\WorkCenter;
 
 final class UnmappedSignalsTable
 {

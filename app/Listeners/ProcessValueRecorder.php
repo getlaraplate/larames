@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Listeners;
+namespace Laraplate\MES\Listeners;
 
 use Illuminate\Support\Facades\Log;
-use Modules\MES\Enums\ProductionOrderOperationStatus;
-use Modules\MES\Enums\SignalRole;
-use Modules\MES\Events\ProcessValuesSampled;
-use Modules\MES\Machine\Process\ProcessSample;
-use Modules\MES\Machine\Process\ProcessValueStore;
-use Modules\MES\Models\ProductionOrderOperation;
-use Modules\MES\Jobs\SummarizeOperationProcessValuesJob;
+use Laraplate\MES\Enums\ProductionOrderOperationStatus;
+use Laraplate\MES\Enums\SignalRole;
+use Laraplate\MES\Events\ProcessValuesSampled;
+use Laraplate\MES\Jobs\SummarizeOperationProcessValuesJob;
+use Laraplate\MES\Machine\Process\ProcessSample;
+use Laraplate\MES\Machine\Process\ProcessValueStore;
+use Laraplate\MES\Models\ProductionOrderOperation;
 
 /**
  * Hands the process value samples of a message to the store, in one batch. The event also carries the order and

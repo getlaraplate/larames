@@ -3,22 +3,22 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\ERP\Casts\SalesOrderLineStatus;
-use Modules\ERP\Casts\SalesOrderStatus;
-use Modules\ERP\Models\Party;
-use Modules\ERP\Models\SalesOrder;
-use Modules\ERP\Models\SalesOrderLine;
-use Modules\MES\Enums\ConsumptionMethod;
-use Modules\MES\Enums\ProductionOrderStatus;
-use Modules\MES\Enums\ProductionPlanningSkipReason;
-use Modules\MES\Models\Bom;
-use Modules\MES\Models\BomLine;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\Routing;
-use Modules\MES\Models\RoutingOperation;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Services\SalesOrderProductionPlanner;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\ERP\Casts\SalesOrderLineStatus;
+use Laraplate\ERP\Casts\SalesOrderStatus;
+use Laraplate\ERP\Models\Party;
+use Laraplate\ERP\Models\SalesOrder;
+use Laraplate\ERP\Models\SalesOrderLine;
+use Laraplate\MES\Enums\ConsumptionMethod;
+use Laraplate\MES\Enums\ProductionOrderStatus;
+use Laraplate\MES\Enums\ProductionPlanningSkipReason;
+use Laraplate\MES\Models\Bom;
+use Laraplate\MES\Models\BomLine;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\Routing;
+use Laraplate\MES\Models\RoutingOperation;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Services\SalesOrderProductionPlanner;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 

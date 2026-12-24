@@ -5,31 +5,31 @@ declare(strict_types=1);
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Models\User;
+use Laraplate\MES\Enums\MachineIncidentType;
+use Laraplate\MES\Enums\MachineMessageStatus;
+use Laraplate\MES\Filament\Resources\MachineDevices\Pages\EditMachineDevice;
+use Laraplate\MES\Filament\Resources\MachineDevices\Pages\ListMachineDevices;
+use Laraplate\MES\Filament\Resources\MachineDevices\RelationManagers\SignalsRelationManager;
+use Laraplate\MES\Filament\Resources\MachineIncidents\Pages\ListMachineIncidents;
+use Laraplate\MES\Filament\Resources\MachineMessages\Pages\ListMachineMessages;
+use Laraplate\MES\Filament\Resources\MachineProfiles\Pages\EditMachineProfile;
+use Laraplate\MES\Filament\Resources\MachineProfiles\Pages\ListMachineProfiles;
+use Laraplate\MES\Filament\Resources\MachineSources\Pages\CreateMachineSource;
+use Laraplate\MES\Filament\Resources\MachineSources\Pages\EditMachineSource;
+use Laraplate\MES\Filament\Resources\MachineSources\Pages\ListMachineSources;
+use Laraplate\MES\Filament\Resources\UnmappedSignals\Pages\ListUnmappedSignals;
+use Laraplate\MES\Machine\MachineProfileService;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineIncident;
+use Laraplate\MES\Models\MachineMessage;
+use Laraplate\MES\Models\MachineProfile;
+use Laraplate\MES\Models\MachineSignal;
+use Laraplate\MES\Models\MachineSource;
+use Laraplate\MES\Models\UnmappedSignal;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 use Livewire\Livewire;
-use Modules\Core\Models\Role;
-use Modules\Core\Models\User;
-use Modules\MES\Enums\MachineIncidentType;
-use Modules\MES\Enums\MachineMessageStatus;
-use Modules\MES\Filament\Resources\MachineDevices\Pages\EditMachineDevice;
-use Modules\MES\Filament\Resources\MachineDevices\Pages\ListMachineDevices;
-use Modules\MES\Filament\Resources\MachineDevices\RelationManagers\SignalsRelationManager;
-use Modules\MES\Filament\Resources\MachineIncidents\Pages\ListMachineIncidents;
-use Modules\MES\Filament\Resources\MachineMessages\Pages\ListMachineMessages;
-use Modules\MES\Filament\Resources\MachineProfiles\Pages\EditMachineProfile;
-use Modules\MES\Filament\Resources\MachineProfiles\Pages\ListMachineProfiles;
-use Modules\MES\Filament\Resources\MachineSources\Pages\CreateMachineSource;
-use Modules\MES\Filament\Resources\MachineSources\Pages\EditMachineSource;
-use Modules\MES\Filament\Resources\MachineSources\Pages\ListMachineSources;
-use Modules\MES\Filament\Resources\UnmappedSignals\Pages\ListUnmappedSignals;
-use Modules\MES\Machine\MachineProfileService;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineIncident;
-use Modules\MES\Models\MachineMessage;
-use Modules\MES\Models\MachineProfile;
-use Modules\MES\Models\MachineSignal;
-use Modules\MES\Models\MachineSource;
-use Modules\MES\Models\UnmappedSignal;
-use Modules\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 
@@ -87,7 +87,7 @@ it('reprocesses a range of messages from the source page', function (): void {
         ->callAction('reprocess_range', ['from' => '2026-10-05 00:00:00', 'to' => '2026-10-05 23:59:59'])
         ->assertNotified();
 
-    Illuminate\Support\Facades\Queue::assertPushed(Modules\MES\Jobs\ReprocessMachineMessagesJob::class, 1);
+    Illuminate\Support\Facades\Queue::assertPushed(Laraplate\MES\Jobs\ReprocessMachineMessagesJob::class, 1);
 });
 
 it('applies a profile to a device from its page', function (): void {
@@ -187,39 +187,39 @@ it('filters the incidents by type', function (): void {
 });
 
 it('lists the unattributed measurements and assigns one to a quality check from its row action', function (): void {
-    $row = Modules\MES\Models\UnattributedMeasurement::factory()->create(['value' => 10.5]);
+    $row = Laraplate\MES\Models\UnattributedMeasurement::factory()->create(['value' => 10.5]);
     $characteristic = $row->signal->characteristic;
-    $check = Modules\MES\Models\QualityCheck::factory()->create(['company_id' => $row->company_id, 'quality_plan_id' => $characteristic->quality_plan_id]);
+    $check = Laraplate\MES\Models\QualityCheck::factory()->create(['company_id' => $row->company_id, 'quality_plan_id' => $characteristic->quality_plan_id]);
 
-    $list = Livewire::test(Modules\MES\Filament\Resources\UnattributedMeasurements\Pages\ListUnattributedMeasurements::class)->assertOk();
+    $list = Livewire::test(Laraplate\MES\Filament\Resources\UnattributedMeasurements\Pages\ListUnattributedMeasurements::class)->assertOk();
     expect($list->instance()->getTableRecords()->modelKeys())->toContain($row->getKey());
 
     $list->callTableAction('assign', $row, ['quality_check_id' => $check->id])->assertNotified();
 
     expect($row->fresh()->assigned_at)->not->toBeNull()
-        ->and(Modules\MES\Models\QualityCheckMeasurement::query()->where('quality_check_id', $check->id)->count())->toBe(1)
-        ->and($check->fresh()->status)->toBe(Modules\MES\Enums\QualityCheckStatus::Passed);
+        ->and(Laraplate\MES\Models\QualityCheckMeasurement::query()->where('quality_check_id', $check->id)->count())->toBe(1)
+        ->and($check->fresh()->status)->toBe(Laraplate\MES\Enums\QualityCheckStatus::Passed);
 });
 
 it('hides the assign action from an assigned row and from a user who may not insert machine signals', function (): void {
-    $assigned = Modules\MES\Models\UnattributedMeasurement::factory()->create(['assigned_at' => now()]);
-    $waiting = Modules\MES\Models\UnattributedMeasurement::factory()->create();
+    $assigned = Laraplate\MES\Models\UnattributedMeasurement::factory()->create(['assigned_at' => now()]);
+    $waiting = Laraplate\MES\Models\UnattributedMeasurement::factory()->create();
 
-    Livewire::test(Modules\MES\Filament\Resources\UnattributedMeasurements\Pages\ListUnattributedMeasurements::class)
+    Livewire::test(Laraplate\MES\Filament\Resources\UnattributedMeasurements\Pages\ListUnattributedMeasurements::class)
         ->assertTableActionHidden('assign', $assigned)
         ->assertTableActionVisible('assign', $waiting);
 
     $this->actingAs(user_class()::factory()->create());
 
-    Livewire::test(Modules\MES\Filament\Resources\UnattributedMeasurements\Pages\ListUnattributedMeasurements::class)
+    Livewire::test(Laraplate\MES\Filament\Resources\UnattributedMeasurements\Pages\ListUnattributedMeasurements::class)
         ->assertTableActionHidden('assign', $waiting);
 });
 
 it('lists the process summaries of the operations and filters them by signal', function (): void {
-    $summary = Modules\MES\Models\OperationProcessSummary::factory()->create(['out_of_range_count' => 2]);
-    $other = Modules\MES\Models\OperationProcessSummary::factory()->create();
+    $summary = Laraplate\MES\Models\OperationProcessSummary::factory()->create(['out_of_range_count' => 2]);
+    $other = Laraplate\MES\Models\OperationProcessSummary::factory()->create();
 
-    $list = Livewire::test(Modules\MES\Filament\Resources\OperationProcessSummaries\Pages\ListOperationProcessSummaries::class)->assertOk();
+    $list = Livewire::test(Laraplate\MES\Filament\Resources\OperationProcessSummaries\Pages\ListOperationProcessSummaries::class)->assertOk();
     expect($list->instance()->getTableRecords()->modelKeys())->toContain($summary->getKey(), $other->getKey());
 
     $list->assertTableColumnExists('operation.productionOrder.number')
@@ -230,14 +230,14 @@ it('lists the process summaries of the operations and filters them by signal', f
 });
 
 it('offers only the checks of the same company whose plan holds the characteristic', function (): void {
-    $row = Modules\MES\Models\UnattributedMeasurement::factory()->create();
+    $row = Laraplate\MES\Models\UnattributedMeasurement::factory()->create();
     $plan_id = $row->signal->characteristic->quality_plan_id;
-    $good = Modules\MES\Models\QualityCheck::factory()->create(['company_id' => $row->company_id, 'quality_plan_id' => $plan_id]);
-    $other_plan = Modules\MES\Models\QualityCheck::factory()->create(['company_id' => $row->company_id, 'quality_plan_id' => Modules\MES\Models\QualityPlan::factory()->create()->id]);
-    $other_company = Modules\MES\Models\QualityCheck::factory()->create(['quality_plan_id' => $plan_id]);
-    $other_company->forceFill(['company_id' => Modules\ERP\Models\Company::factory()->create()->id])->saveQuietly();
+    $good = Laraplate\MES\Models\QualityCheck::factory()->create(['company_id' => $row->company_id, 'quality_plan_id' => $plan_id]);
+    $other_plan = Laraplate\MES\Models\QualityCheck::factory()->create(['company_id' => $row->company_id, 'quality_plan_id' => Laraplate\MES\Models\QualityPlan::factory()->create()->id]);
+    $other_company = Laraplate\MES\Models\QualityCheck::factory()->create(['quality_plan_id' => $plan_id]);
+    $other_company->forceFill(['company_id' => Laraplate\ERP\Models\Company::factory()->create()->id])->saveQuietly();
 
-    $list = static fn () => Livewire::test(Modules\MES\Filament\Resources\UnattributedMeasurements\Pages\ListUnattributedMeasurements::class);
+    $list = static fn () => Livewire::test(Laraplate\MES\Filament\Resources\UnattributedMeasurements\Pages\ListUnattributedMeasurements::class);
 
     $list()->callTableAction('assign', $row, ['quality_check_id' => $other_plan->id])->assertHasTableActionErrors(['quality_check_id']);
     $list()->callTableAction('assign', $row, ['quality_check_id' => $other_company->id])->assertHasTableActionErrors(['quality_check_id']);

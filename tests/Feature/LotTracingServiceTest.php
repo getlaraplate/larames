@@ -3,12 +3,12 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\ERP\Casts\TracingType;
-use Modules\MES\Enums\ProductionOrderStatus;
-use Modules\MES\Models\LotNumber;
-use Modules\MES\Services\LotTracingService;
-use Modules\MES\Services\ProductionOrderService;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\ERP\Casts\TracingType;
+use Laraplate\MES\Enums\ProductionOrderStatus;
+use Laraplate\MES\Models\LotNumber;
+use Laraplate\MES\Services\LotTracingService;
+use Laraplate\MES\Services\ProductionOrderService;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 
@@ -51,7 +51,7 @@ it('records a lineage edge only once', function (): void {
     $service->recordLineage($parent, $child);
     $service->recordLineage($parent, $child);
 
-    expect(Modules\MES\Models\LotLineage::query()->count())->toBe(1);
+    expect(Laraplate\MES\Models\LotLineage::query()->count())->toBe(1);
 });
 
 it('generates a lot code from the configured format', function (): void {

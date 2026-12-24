@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine;
+namespace Laraplate\MES\Machine;
 
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Validator;
@@ -10,12 +10,12 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Validation\Validator as ValidatorInstance;
 use JsonException;
-use Modules\MES\Enums\DowntimeCause;
-use Modules\MES\Enums\MachineState;
-use Modules\MES\Enums\SignalRole;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineProfile;
-use Modules\MES\Models\MachineSignal;
+use Laraplate\MES\Enums\DowntimeCause;
+use Laraplate\MES\Enums\MachineState;
+use Laraplate\MES\Enums\SignalRole;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineProfile;
+use Laraplate\MES\Models\MachineSignal;
 
 /**
  * Machine profiles as data. A profile's `definition` is:

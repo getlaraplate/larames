@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Console;
+namespace Laraplate\MES\Console;
 
 use Illuminate\Console\Command;
-use Modules\MES\Machine\Process\ProcessValueStore;
+use Laraplate\MES\Machine\Process\ProcessValueStore;
 use Override;
 
 /**
@@ -18,7 +18,7 @@ final class PruneProcessValuesCommand extends Command
     protected $signature = 'mes:machine-prune-process-values';
 
     #[Override]
-    protected $description = 'Prune old process value samples and minute aggregates <fg=magenta>(✨ Modules\MES)</fg=magenta>';
+    protected $description = 'Prune old process value samples and minute aggregates <fg=magenta>(✨ Laraplate\MES)</fg=magenta>';
 
     public function handle(ProcessValueStore $store): int
     {

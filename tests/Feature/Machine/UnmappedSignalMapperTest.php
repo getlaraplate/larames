@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
-use Modules\MES\Enums\SignalRole;
-use Modules\MES\Machine\SignalResolver;
-use Modules\MES\Machine\UnmappedSignalMapper;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineSource;
-use Modules\MES\Models\UnmappedSignal;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Enums\SignalRole;
+use Laraplate\MES\Machine\SignalResolver;
+use Laraplate\MES\Machine\UnmappedSignalMapper;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineSource;
+use Laraplate\MES\Models\UnmappedSignal;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 
@@ -78,7 +78,7 @@ it('makes the signal resolvable at once', function (): void {
 
 it('restores a deleted signal of the same key when it is mapped again', function (): void {
     $device = MachineDevice::factory()->create(['external_id' => 'press-07']);
-    $old = Modules\MES\Models\MachineSignal::factory()->create(['device_id' => $device->id, 'key' => 'spindle', 'role' => SignalRole::ProcessValue->value, 'config' => null]);
+    $old = Laraplate\MES\Models\MachineSignal::factory()->create(['device_id' => $device->id, 'key' => 'spindle', 'role' => SignalRole::ProcessValue->value, 'config' => null]);
     $old->delete();
     $unmapped = UnmappedSignal::factory()->create(['source_id' => $device->source_id, 'device_external_id' => 'press-07', 'signal_key' => 'spindle']);
 

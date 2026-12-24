@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Data;
+namespace Laraplate\MES\Data;
 
-use Modules\MES\Enums\ProductionPlanningSkipReason;
-use Modules\MES\Models\ProductionOrder;
+use Laraplate\MES\Enums\ProductionPlanningSkipReason;
+use Laraplate\MES\Models\ProductionOrder;
 
 /**
  * Outcome of planning production orders for a confirmed sales order: the orders

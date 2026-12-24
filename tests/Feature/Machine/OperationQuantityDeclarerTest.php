@@ -3,15 +3,15 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\MES\Enums\ProductionOrderOperationStatus;
-use Modules\MES\Models\MachineCount;
-use Modules\MES\Models\OperationQuantityAudit;
-use Modules\MES\Models\ProductionOrderOperation;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Services\MachineCountAssigner;
-use Modules\MES\Services\OperationQuantityDeclarer;
-use Modules\MES\Services\ProductionOrderOperationService;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Enums\ProductionOrderOperationStatus;
+use Laraplate\MES\Models\MachineCount;
+use Laraplate\MES\Models\OperationQuantityAudit;
+use Laraplate\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Services\MachineCountAssigner;
+use Laraplate\MES\Services\OperationQuantityDeclarer;
+use Laraplate\MES\Services\ProductionOrderOperationService;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 
@@ -78,7 +78,7 @@ it('writes no audit row when nothing changes, and refuses a negative quantity', 
 });
 
 it('assigns the unattributed counts of the work center inside the range, and only those', function (): void {
-    $operation = runningOperation(['production_order_id' => Modules\MES\Models\ProductionOrder::factory()->create(['quantity_planned' => 1000])->id]);
+    $operation = runningOperation(['production_order_id' => Laraplate\MES\Models\ProductionOrder::factory()->create(['quantity_planned' => 1000])->id]);
     $other_operation = runningOperation();
     $inside = MachineCount::factory()->create(['work_center_id' => $operation->work_center_id, 'ts' => '2026-10-05 08:30:00', 'good' => 10]);
     $at_end = MachineCount::factory()->create(['work_center_id' => $operation->work_center_id, 'ts' => '2026-10-05 09:00:00', 'good' => 7]);
@@ -110,10 +110,10 @@ it('records the value found in the database as the old one, not the one the call
 });
 
 it('leaves the rows of another company on the same work center alone', function (): void {
-    $operation = runningOperation(['production_order_id' => Modules\MES\Models\ProductionOrder::factory()->create(['quantity_planned' => 1000])->id]);
+    $operation = runningOperation(['production_order_id' => Laraplate\MES\Models\ProductionOrder::factory()->create(['quantity_planned' => 1000])->id]);
     $own = MachineCount::factory()->create(['work_center_id' => $operation->work_center_id, 'ts' => '2026-10-05 08:30:00', 'good' => 10]);
     $foreign = MachineCount::factory()->create(['work_center_id' => $operation->work_center_id, 'ts' => '2026-10-05 08:31:00', 'good' => 4]);
-    $foreign->forceFill(['company_id' => Modules\ERP\Models\Company::factory()->create()->id])->saveQuietly();
+    $foreign->forceFill(['company_id' => Laraplate\ERP\Models\Company::factory()->create()->id])->saveQuietly();
 
     $assigned = resolve(MachineCountAssigner::class)->assign($operation->id, Carbon\CarbonImmutable::parse('2026-10-05 08:00:00'), Carbon\CarbonImmutable::parse('2026-10-05 09:00:00'));
 

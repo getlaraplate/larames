@@ -2,23 +2,23 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Services;
+namespace Laraplate\MES\Services;
 
 use DomainException;
 use Illuminate\Support\Collection;
+use Laraplate\MES\Data\WorkCenterKpis;
+use Laraplate\MES\Enums\OperatorLogAction;
+use Laraplate\MES\Enums\ProductionOrderOperationStatus;
+use Laraplate\MES\Enums\ProductionOrderStatus;
+use Laraplate\MES\Events\CapacityOverloadDetected;
+use Laraplate\MES\Events\OperationCompleted;
+use Laraplate\MES\Events\OperationSkipped;
+use Laraplate\MES\Events\OperationStarted;
+use Laraplate\MES\Events\ProductionOrderStarted;
+use Laraplate\MES\Jobs\BackflushMaterialsJob;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\ProductionOrderOperation;
 use LogicException;
-use Modules\MES\Data\WorkCenterKpis;
-use Modules\MES\Enums\OperatorLogAction;
-use Modules\MES\Enums\ProductionOrderOperationStatus;
-use Modules\MES\Enums\ProductionOrderStatus;
-use Modules\MES\Events\CapacityOverloadDetected;
-use Modules\MES\Events\OperationCompleted;
-use Modules\MES\Events\OperationSkipped;
-use Modules\MES\Events\OperationStarted;
-use Modules\MES\Events\ProductionOrderStarted;
-use Modules\MES\Jobs\BackflushMaterialsJob;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\ProductionOrderOperation;
 
 /**
  * Drives execution of a production order's operations: generation from the

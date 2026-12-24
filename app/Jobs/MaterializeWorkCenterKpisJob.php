@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Jobs;
+namespace Laraplate\MES\Jobs;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -10,8 +10,8 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Carbon;
-use Modules\MES\Models\WorkCenter;
-use Modules\MES\Services\WorkCenterKpiMaterializer;
+use Laraplate\MES\Models\WorkCenter;
+use Laraplate\MES\Services\WorkCenterKpiMaterializer;
 
 /**
  * Materialises the OEE and capacity of one work center for one day (Y-m-d).

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Listeners;
+namespace Laraplate\MES\Listeners;
 
-use Modules\MES\Events\OperationCompleted;
-use Modules\MES\Jobs\SummarizeOperationProcessValuesJob;
+use Laraplate\MES\Events\OperationCompleted;
+use Laraplate\MES\Jobs\SummarizeOperationProcessValuesJob;
 
 /**
  * Queues the process summaries of an operation when it completes: the scan of its samples must not hold up

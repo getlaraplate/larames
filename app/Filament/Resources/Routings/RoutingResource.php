@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\Routings;
+namespace Laraplate\MES\Filament\Resources\Routings;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -10,13 +10,13 @@ use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\MES\Filament\Resources\Routings\Pages\CreateRouting;
-use Modules\MES\Filament\Resources\Routings\Pages\EditRouting;
-use Modules\MES\Filament\Resources\Routings\Pages\ListRoutings;
-use Modules\MES\Filament\Resources\Routings\Schemas\RoutingForm;
-use Modules\MES\Filament\Resources\Routings\Tables\RoutingsTable;
-use Modules\MES\Models\Routing;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\MES\Filament\Resources\Routings\Pages\CreateRouting;
+use Laraplate\MES\Filament\Resources\Routings\Pages\EditRouting;
+use Laraplate\MES\Filament\Resources\Routings\Pages\ListRoutings;
+use Laraplate\MES\Filament\Resources\Routings\Schemas\RoutingForm;
+use Laraplate\MES\Filament\Resources\Routings\Tables\RoutingsTable;
+use Laraplate\MES\Models\Routing;
 use Override;
 use UnitEnum;
 

@@ -6,19 +6,19 @@ use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
-use Modules\MES\Enums\ProductionOrderOperationStatus;
-use Modules\MES\Enums\SignalRole;
-use Modules\MES\Events\OperationTargetReached;
-use Modules\MES\Events\PartsCounted;
-use Modules\MES\Listeners\PartsCountRecorder;
-use Modules\MES\Machine\Data\NormalizedSample;
-use Modules\MES\Machine\Data\ResolvedSample;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineSignal;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\ProductionOrderOperation;
-use Modules\MES\Services\OperationCountTally;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Enums\ProductionOrderOperationStatus;
+use Laraplate\MES\Enums\SignalRole;
+use Laraplate\MES\Events\OperationTargetReached;
+use Laraplate\MES\Events\PartsCounted;
+use Laraplate\MES\Listeners\PartsCountRecorder;
+use Laraplate\MES\Machine\Data\NormalizedSample;
+use Laraplate\MES\Machine\Data\ResolvedSample;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineSignal;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Services\OperationCountTally;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 
@@ -209,7 +209,7 @@ it('rounds a cumulative fractional sample before comparing it, so no false reset
     // 0.00005 is stored as 0.0001; 0.00007 is 0.0001 as well: no piece, not a reset that counts 0.0001 again.
     incrementalFeed($rig, $operation, ['good_count=0@07:59:00', 'good_count=0.00005@08:00:00', 'good_count=0.00007@08:01:00']);
 
-    expect(Modules\MES\Models\MachineCount::query()->orderBy('ts')->pluck('good')->map(static fn (string $good): float => (float) $good)->all())->toBe([0.0, 0.0001, 0.0])
+    expect(Laraplate\MES\Models\MachineCount::query()->orderBy('ts')->pluck('good')->map(static fn (string $good): float => (float) $good)->all())->toBe([0.0, 0.0001, 0.0])
         ->and(incrementalQuantities($operation))->toBe([0.0001, 0.0])
         ->and(incrementalQuantities($operation))->toBe(incrementalRecounted($operation));
 
@@ -219,14 +219,14 @@ it('rounds a cumulative fractional sample before comparing it, so no false reset
     $rows = [];
 
     foreach ([[$stored, $late], [$late, $stored]] as $batches) {
-        Modules\MES\Models\MachineCount::query()->where('ts', '>=', '2026-10-05 09:00:00')->delete();
+        Laraplate\MES\Models\MachineCount::query()->where('ts', '>=', '2026-10-05 09:00:00')->delete();
 
         foreach ($batches as $batch) {
             incrementalFeed($rig, $operation, $batch);
         }
 
-        $rows[] = Modules\MES\Models\MachineCount::query()->where('ts', '>=', '2026-10-05 09:00:00')->orderBy('ts')->get()
-            ->map(static fn (Modules\MES\Models\MachineCount $row): array => [$row->ts->format('H:i:s'), (float) $row->good, (float) $row->raw_value])->all();
+        $rows[] = Laraplate\MES\Models\MachineCount::query()->where('ts', '>=', '2026-10-05 09:00:00')->orderBy('ts')->get()
+            ->map(static fn (Laraplate\MES\Models\MachineCount $row): array => [$row->ts->format('H:i:s'), (float) $row->good, (float) $row->raw_value])->all();
     }
 
     expect($rows[1])->toBe($rows[0])

@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\Sparkplug;
+namespace Laraplate\MES\Machine\Sparkplug;
 
 use Carbon\CarbonImmutable;
-use Modules\MES\Machine\Data\DeviceNotice;
-use Modules\MES\Machine\Data\MessageMeta;
-use Modules\MES\Machine\Data\NormalizedMessage;
-use Modules\MES\Machine\Data\NormalizedSample;
-use Modules\MES\Machine\Mqtt\MqttPayloadEnvelope;
-use Modules\MES\Machine\Normalizers\MachineMessageNormalizer;
-use Modules\MES\Machine\Normalizers\UnreadableMachinePayload;
-use Modules\MES\Models\MachineDevice;
-use Modules\MES\Models\MachineSource;
+use Laraplate\MES\Machine\Data\DeviceNotice;
+use Laraplate\MES\Machine\Data\MessageMeta;
+use Laraplate\MES\Machine\Data\NormalizedMessage;
+use Laraplate\MES\Machine\Data\NormalizedSample;
+use Laraplate\MES\Machine\Mqtt\MqttPayloadEnvelope;
+use Laraplate\MES\Machine\Normalizers\MachineMessageNormalizer;
+use Laraplate\MES\Machine\Normalizers\UnreadableMachinePayload;
+use Laraplate\MES\Models\MachineDevice;
+use Laraplate\MES\Models\MachineSource;
 
 /**
  * Reads Sparkplug B messages the bridge stored with their topic (see {@see MqttPayloadEnvelope}).

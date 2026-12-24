@@ -5,16 +5,16 @@ declare(strict_types=1);
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Notification;
-use Modules\Core\Models\Role;
-use Modules\MES\Enums\ProductionOrderOperationStatus;
-use Modules\MES\Events\OperationTargetReached;
-use Modules\MES\Listeners\NotifyOperationTargetReached;
-use Modules\MES\Models\MachineCount;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\ProductionOrderOperation;
-use Modules\MES\Notifications\OperationTargetReachedNotification;
-use Modules\MES\Services\OperationCountTally;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\Core\Models\Role;
+use Laraplate\MES\Enums\ProductionOrderOperationStatus;
+use Laraplate\MES\Events\OperationTargetReached;
+use Laraplate\MES\Listeners\NotifyOperationTargetReached;
+use Laraplate\MES\Models\MachineCount;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Notifications\OperationTargetReachedNotification;
+use Laraplate\MES\Services\OperationCountTally;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 
@@ -106,11 +106,11 @@ it('notifies the recipients holding the configured role', function (): void {
 
 it('refreshes the operations of the rows the recorder writes', function (): void {
     $operation = tallyOperation(100);
-    $device = Modules\MES\Models\MachineDevice::factory()->create(['work_center_id' => $operation->work_center_id]);
-    $signal = Modules\MES\Models\MachineSignal::factory()->create(['device_id' => $device->id, 'key' => 'good', 'role' => Modules\MES\Enums\SignalRole::GoodCount->value, 'config' => ['mode' => 'delta']]);
-    $sample = new Modules\MES\Machine\Data\ResolvedSample($device, $signal, new Modules\MES\Machine\Data\NormalizedSample('d', 'good', Carbon\CarbonImmutable::parse('2026-10-05 08:00:00', config()->string('app.timezone')), 12.0), $operation->id);
+    $device = Laraplate\MES\Models\MachineDevice::factory()->create(['work_center_id' => $operation->work_center_id]);
+    $signal = Laraplate\MES\Models\MachineSignal::factory()->create(['device_id' => $device->id, 'key' => 'good', 'role' => Laraplate\MES\Enums\SignalRole::GoodCount->value, 'config' => ['mode' => 'delta']]);
+    $sample = new Laraplate\MES\Machine\Data\ResolvedSample($device, $signal, new Laraplate\MES\Machine\Data\NormalizedSample('d', 'good', Carbon\CarbonImmutable::parse('2026-10-05 08:00:00', config()->string('app.timezone')), 12.0), $operation->id);
 
-    resolve(Modules\MES\Listeners\PartsCountRecorder::class)->handle(new Modules\MES\Events\PartsCounted((int) $device->company_id, $device->id, (int) $device->work_center_id, [$sample]));
+    resolve(Laraplate\MES\Listeners\PartsCountRecorder::class)->handle(new Laraplate\MES\Events\PartsCounted((int) $device->company_id, $device->id, (int) $device->work_center_id, [$sample]));
 
     expect((float) $operation->fresh()->machine_good_quantity)->toBe(12.0);
 });
@@ -134,9 +134,9 @@ it('rolls the stamp back when the event cannot be dispatched, so a retry still a
 
 it('derives the good pieces from total minus scrap when the device sends no good counter', function (): void {
     $operation = tallyOperation(100);
-    $device = Modules\MES\Models\MachineDevice::factory()->create(['work_center_id' => $operation->work_center_id]);
-    foreach ([[Modules\MES\Enums\SignalRole::TotalCount, ['total' => 100]], [Modules\MES\Enums\SignalRole::ScrapCount, ['scrap' => 5]]] as [$role, $quantities]) {
-        $signal = Modules\MES\Models\MachineSignal::factory()->create(['device_id' => $device->id, 'key' => $role->value, 'role' => $role->value, 'config' => ['mode' => 'delta']]);
+    $device = Laraplate\MES\Models\MachineDevice::factory()->create(['work_center_id' => $operation->work_center_id]);
+    foreach ([[Laraplate\MES\Enums\SignalRole::TotalCount, ['total' => 100]], [Laraplate\MES\Enums\SignalRole::ScrapCount, ['scrap' => 5]]] as [$role, $quantities]) {
+        $signal = Laraplate\MES\Models\MachineSignal::factory()->create(['device_id' => $device->id, 'key' => $role->value, 'role' => $role->value, 'config' => ['mode' => 'delta']]);
         MachineCount::factory()->create($quantities + ['signal_id' => $signal->id, 'device_id' => $device->id, 'work_center_id' => $operation->work_center_id, 'production_order_operation_id' => $operation->id, 'ts' => '2026-10-05 08:00:00']);
     }
 
@@ -156,14 +156,14 @@ it('does not let a client write the machine quantities, the declared ones or the
 
 it('re-tallies the operations of rows it already stored, so a retry repairs a failed tally', function (): void {
     $operation = tallyOperation(1000);
-    $device = Modules\MES\Models\MachineDevice::factory()->create(['work_center_id' => $operation->work_center_id]);
-    $signal = Modules\MES\Models\MachineSignal::factory()->create(['device_id' => $device->id, 'key' => 'good', 'role' => Modules\MES\Enums\SignalRole::GoodCount->value, 'config' => ['mode' => 'delta']]);
-    $sample = new Modules\MES\Machine\Data\ResolvedSample($device, $signal, new Modules\MES\Machine\Data\NormalizedSample('d', 'good', Carbon\CarbonImmutable::parse('2026-10-05 08:00:00', config()->string('app.timezone')), 12.0), $operation->id);
-    $event = new Modules\MES\Events\PartsCounted((int) $device->company_id, $device->id, (int) $device->work_center_id, [$sample]);
+    $device = Laraplate\MES\Models\MachineDevice::factory()->create(['work_center_id' => $operation->work_center_id]);
+    $signal = Laraplate\MES\Models\MachineSignal::factory()->create(['device_id' => $device->id, 'key' => 'good', 'role' => Laraplate\MES\Enums\SignalRole::GoodCount->value, 'config' => ['mode' => 'delta']]);
+    $sample = new Laraplate\MES\Machine\Data\ResolvedSample($device, $signal, new Laraplate\MES\Machine\Data\NormalizedSample('d', 'good', Carbon\CarbonImmutable::parse('2026-10-05 08:00:00', config()->string('app.timezone')), 12.0), $operation->id);
+    $event = new Laraplate\MES\Events\PartsCounted((int) $device->company_id, $device->id, (int) $device->work_center_id, [$sample]);
 
-    resolve(Modules\MES\Listeners\PartsCountRecorder::class)->handle($event);
+    resolve(Laraplate\MES\Listeners\PartsCountRecorder::class)->handle($event);
     $operation->forceFill(['machine_good_quantity' => 0])->save();
-    resolve(Modules\MES\Listeners\PartsCountRecorder::class)->handle($event);
+    resolve(Laraplate\MES\Listeners\PartsCountRecorder::class)->handle($event);
 
     expect((float) $operation->fresh()->machine_good_quantity)->toBe(12.0);
 });

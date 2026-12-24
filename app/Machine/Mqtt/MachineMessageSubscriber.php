@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\Mqtt;
+namespace Laraplate\MES\Machine\Mqtt;
 
 /**
  * The MQTT client as the bridge needs it. The real one wraps php-mqtt; tests use a fake.

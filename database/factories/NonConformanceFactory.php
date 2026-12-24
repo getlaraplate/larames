@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Database\Factories;
+namespace Laraplate\MES\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Modules\MES\Enums\NonConformanceStatus;
-use Modules\MES\Models\NonConformance;
-use Modules\MES\Models\ProductionOrder;
+use Laraplate\MES\Enums\NonConformanceStatus;
+use Laraplate\MES\Models\NonConformance;
+use Laraplate\MES\Models\ProductionOrder;
 use Override;
 
 /**

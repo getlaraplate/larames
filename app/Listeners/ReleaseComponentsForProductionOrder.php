@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Listeners;
+namespace Laraplate\MES\Listeners;
 
-use Modules\MES\Events\ProductionOrderCancelled;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Services\ComponentReservationService;
+use Laraplate\MES\Events\ProductionOrderCancelled;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Services\ComponentReservationService;
 
 /**
  * Frees the BOM component reservations held for a production order when the

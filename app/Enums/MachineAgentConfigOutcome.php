@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Enums;
+namespace Laraplate\MES\Enums;
 
 /**
  * The outcome an edge agent reports for one attempt to apply a configuration version.

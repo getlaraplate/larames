@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\MachineSources\Schemas;
+namespace Laraplate\MES\Filament\Resources\MachineSources\Schemas;
 
 use Filament\Forms\Components\KeyValue;
 use Filament\Forms\Components\Select;
@@ -13,12 +13,12 @@ use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Validation\Rule;
-use Modules\Core\Enums\CoreTables;
-use Modules\Core\Filament\Utils\HasForm;
-use Modules\Core\Models\User;
-use Modules\MES\Enums\MachineTransport;
-use Modules\MES\Machine\Normalizers\NormalizerRegistry;
-use Modules\MES\Models\MachineSource;
+use Laraplate\Core\Enums\CoreTables;
+use Laraplate\Core\Filament\Utils\HasForm;
+use Laraplate\Core\Models\User;
+use Laraplate\MES\Enums\MachineTransport;
+use Laraplate\MES\Machine\Normalizers\NormalizerRegistry;
+use Laraplate\MES\Models\MachineSource;
 
 final class MachineSourceForm
 {

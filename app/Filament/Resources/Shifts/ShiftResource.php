@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\Shifts;
+namespace Laraplate\MES\Filament\Resources\Shifts;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -10,13 +10,13 @@ use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\MES\Filament\Resources\Shifts\Pages\CreateShift;
-use Modules\MES\Filament\Resources\Shifts\Pages\EditShift;
-use Modules\MES\Filament\Resources\Shifts\Pages\ListShifts;
-use Modules\MES\Filament\Resources\Shifts\Schemas\ShiftForm;
-use Modules\MES\Filament\Resources\Shifts\Tables\ShiftsTable;
-use Modules\MES\Models\Shift;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\MES\Filament\Resources\Shifts\Pages\CreateShift;
+use Laraplate\MES\Filament\Resources\Shifts\Pages\EditShift;
+use Laraplate\MES\Filament\Resources\Shifts\Pages\ListShifts;
+use Laraplate\MES\Filament\Resources\Shifts\Schemas\ShiftForm;
+use Laraplate\MES\Filament\Resources\Shifts\Tables\ShiftsTable;
+use Laraplate\MES\Models\Shift;
 use Override;
 use UnitEnum;
 

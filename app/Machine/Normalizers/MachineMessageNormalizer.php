@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\Normalizers;
+namespace Laraplate\MES\Machine\Normalizers;
 
-use Modules\MES\Machine\Data\MessageMeta;
-use Modules\MES\Machine\Data\NormalizedMessage;
-use Modules\MES\Models\MachineSource;
+use Laraplate\MES\Machine\Data\MessageMeta;
+use Laraplate\MES\Machine\Data\NormalizedMessage;
+use Laraplate\MES\Models\MachineSource;
 
 /**
  * Turns the raw payload a source delivers into the canonical shape of the pipeline.

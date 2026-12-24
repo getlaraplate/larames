@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Models;
+namespace Laraplate\MES\Models;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Modules\Core\Contracts\IsPartOfParent;
-use Modules\MES\Database\Factories\LotLineageFactory;
+use Laraplate\Core\Contracts\IsPartOfParent;
+use Laraplate\MES\Database\Factories\LotLineageFactory;
 use Override;
 
 /**

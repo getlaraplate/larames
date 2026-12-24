@@ -71,7 +71,7 @@ production KPIs.
 
 ## Sales-order-driven creation
 
-Confirming an ERP sales order dispatches `Modules\ERP\Events\SalesOrderConfirmed`
+Confirming an ERP sales order dispatches `Laraplate\ERP\Events\SalesOrderConfirmed`
 (fired on create-as-confirmed and on the `draft → confirmed` transition). MES
 listens with the queued `CreateProductionOrdersForSalesOrder`, which delegates to
 `SalesOrderProductionPlanner`. Per line the planner creates a draft production

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\Counts;
+namespace Laraplate\MES\Machine\Counts;
 
 /**
  * The pieces a counter signal reports between two samples. A delta counter reports them directly; a

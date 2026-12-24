@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Models;
+namespace Laraplate\MES\Models;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Modules\ERP\Models\Item;
-use Modules\MES\Database\Factories\QualityCheckFactory;
-use Modules\MES\Enums\QualityCheckStatus;
+use Laraplate\ERP\Models\Item;
+use Laraplate\MES\Database\Factories\QualityCheckFactory;
+use Laraplate\MES\Enums\QualityCheckStatus;
 use Override;
 
 /**

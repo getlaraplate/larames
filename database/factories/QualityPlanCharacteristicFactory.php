@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Database\Factories;
+namespace Laraplate\MES\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Modules\MES\Models\QualityPlan;
-use Modules\MES\Models\QualityPlanCharacteristic;
+use Laraplate\MES\Models\QualityPlan;
+use Laraplate\MES\Models\QualityPlanCharacteristic;
 use Override;
 
 /**

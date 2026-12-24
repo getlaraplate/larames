@@ -5,10 +5,10 @@ declare(strict_types=1);
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use Modules\Core\Helpers\MigrateUtils;
-use Modules\ERP\Enums\ERPTables;
-use Modules\MES\Enums\MESTables;
-use Modules\MES\Enums\MachineTransport;
+use Laraplate\Core\Helpers\MigrateUtils;
+use Laraplate\ERP\Enums\ERPTables;
+use Laraplate\MES\Enums\MESTables;
+use Laraplate\MES\Enums\MachineTransport;
 
 return new class extends Migration
 {

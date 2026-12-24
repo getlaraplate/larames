@@ -3,10 +3,10 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\MES\Machine\Mqtt\MqttIngest;
-use Modules\MES\Machine\Mqtt\MqttMessageRouter;
-use Modules\MES\Models\MachineSource;
-use Modules\MES\Tests\Support\MesTestHelpers;
+use Laraplate\MES\Machine\Mqtt\MqttIngest;
+use Laraplate\MES\Machine\Mqtt\MqttMessageRouter;
+use Laraplate\MES\Models\MachineSource;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 

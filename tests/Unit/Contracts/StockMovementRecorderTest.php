@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Modules\MES\Contracts\StockMovementRecorder;
-use Modules\MES\Data\StockMovementData;
+use Laraplate\MES\Contracts\StockMovementRecorder;
+use Laraplate\MES\Data\StockMovementData;
 
 it('exists as an interface', function (): void {
     expect(interface_exists(StockMovementRecorder::class))->toBeTrue();

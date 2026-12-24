@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Database\Factories;
+namespace Laraplate\MES\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Modules\MES\Enums\QualityCheckStatus;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\QualityCheck;
+use Laraplate\MES\Enums\QualityCheckStatus;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\QualityCheck;
 use Override;
 
 /**

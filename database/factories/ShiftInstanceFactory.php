@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Database\Factories;
+namespace Laraplate\MES\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Modules\MES\Models\Shift;
-use Modules\MES\Models\ShiftInstance;
+use Laraplate\MES\Models\Shift;
+use Laraplate\MES\Models\ShiftInstance;
 use Override;
 
 /**

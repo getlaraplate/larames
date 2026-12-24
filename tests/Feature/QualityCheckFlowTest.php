@@ -3,14 +3,14 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\MES\Enums\NonConformanceDisposition;
-use Modules\MES\Enums\NonConformanceStatus;
-use Modules\MES\Enums\QualityCheckStatus;
-use Modules\MES\Models\NonConformance;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\QualityCheck;
-use Modules\MES\Services\NonConformanceService;
-use Modules\MES\Services\QualityCheckService;
+use Laraplate\MES\Enums\NonConformanceDisposition;
+use Laraplate\MES\Enums\NonConformanceStatus;
+use Laraplate\MES\Enums\QualityCheckStatus;
+use Laraplate\MES\Models\NonConformance;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\QualityCheck;
+use Laraplate\MES\Services\NonConformanceService;
+use Laraplate\MES\Services\QualityCheckService;
 
 uses(RefreshDatabase::class);
 
@@ -80,21 +80,21 @@ it('closes a resolved non-conformance but refuses an open one', function (): voi
  * A check of a plan with the given required samples per characteristic.
  *
  * @param  list<int>  $required_samples
- * @return array{check: QualityCheck, characteristics: list<Modules\MES\Models\QualityPlanCharacteristic>}
+ * @return array{check: QualityCheck, characteristics: list<Laraplate\MES\Models\QualityPlanCharacteristic>}
  */
 function checkWithPlan(array $required_samples = [1]): array
 {
-    $plan = Modules\MES\Models\QualityPlan::factory()->create();
+    $plan = Laraplate\MES\Models\QualityPlan::factory()->create();
     $characteristics = [];
 
     foreach ($required_samples as $index => $required) {
-        $characteristics[] = Modules\MES\Models\QualityPlanCharacteristic::factory()->create(['quality_plan_id' => $plan->id, 'characteristic' => "c{$index}", 'lower_limit' => 9, 'upper_limit' => 11, 'required_samples' => $required]);
+        $characteristics[] = Laraplate\MES\Models\QualityPlanCharacteristic::factory()->create(['quality_plan_id' => $plan->id, 'characteristic' => "c{$index}", 'lower_limit' => 9, 'upper_limit' => 11, 'required_samples' => $required]);
     }
 
     return ['check' => QualityCheck::factory()->create(['quality_plan_id' => $plan->id]), 'characteristics' => $characteristics];
 }
 
-function measurementOf(Modules\MES\Models\QualityPlanCharacteristic $characteristic, float $value): array
+function measurementOf(Laraplate\MES\Models\QualityPlanCharacteristic $characteristic, float $value): array
 {
     return ['characteristic' => $characteristic->characteristic, 'lower_limit' => 9, 'upper_limit' => 11, 'measured_value' => $value, 'quality_plan_characteristic_id' => $characteristic->id, 'source' => 'machine'];
 }
@@ -156,7 +156,7 @@ it('knows when every characteristic has its required samples', function (): void
 });
 
 it('is never complete for a plan without characteristics or a check without a plan', function (): void {
-    $empty = QualityCheck::factory()->create(['quality_plan_id' => Modules\MES\Models\QualityPlan::factory()->create()->id]);
+    $empty = QualityCheck::factory()->create(['quality_plan_id' => Laraplate\MES\Models\QualityPlan::factory()->create()->id]);
 
     expect(resolve(QualityCheckService::class)->isComplete($empty))->toBeFalse()
         ->and(resolve(QualityCheckService::class)->isComplete(QualityCheck::factory()->create()))->toBeFalse();

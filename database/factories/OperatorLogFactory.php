@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Database\Factories;
+namespace Laraplate\MES\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Modules\MES\Enums\OperatorLogAction;
-use Modules\MES\Models\OperatorLog;
-use Modules\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Enums\OperatorLogAction;
+use Laraplate\MES\Models\OperatorLog;
+use Laraplate\MES\Models\ProductionOrderOperation;
 use Override;
 
 /**

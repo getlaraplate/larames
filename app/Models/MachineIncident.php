@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Models;
+namespace Laraplate\MES\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
@@ -10,9 +10,9 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Modules\ERP\Concerns\BelongsToCompany;
-use Modules\MES\Database\Factories\MachineIncidentFactory;
-use Modules\MES\Enums\MachineIncidentType;
+use Laraplate\ERP\Concerns\BelongsToCompany;
+use Laraplate\MES\Database\Factories\MachineIncidentFactory;
+use Laraplate\MES\Enums\MachineIncidentType;
 use Override;
 
 /**

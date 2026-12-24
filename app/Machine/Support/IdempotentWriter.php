@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\Support;
+namespace Laraplate\MES\Machine\Support;
 
 use Illuminate\Database\Connection;
 use Illuminate\Database\UniqueConstraintViolationException;

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\Routings\Pages;
+namespace Laraplate\MES\Filament\Resources\Routings\Pages;
 
 use Filament\Resources\Pages\CreateRecord;
-use Modules\Core\Filament\Utils\HasCloseOrCancelFormAction;
-use Modules\MES\Filament\Resources\Routings\RoutingResource;
+use Laraplate\Core\Filament\Utils\HasCloseOrCancelFormAction;
+use Laraplate\MES\Filament\Resources\Routings\RoutingResource;
 use Override;
 
 final class CreateRouting extends CreateRecord

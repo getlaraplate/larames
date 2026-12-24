@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\MachineIncidents;
+namespace Laraplate\MES\Filament\Resources\MachineIncidents;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
 use Filament\Panel;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\MES\Filament\Resources\MachineIncidents\Pages\ListMachineIncidents;
-use Modules\MES\Filament\Resources\MachineIncidents\Tables\MachineIncidentsTable;
-use Modules\MES\Models\MachineIncident;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\MES\Filament\Resources\MachineIncidents\Pages\ListMachineIncidents;
+use Laraplate\MES\Filament\Resources\MachineIncidents\Tables\MachineIncidentsTable;
+use Laraplate\MES\Models\MachineIncident;
 use Override;
 use UnitEnum;
 

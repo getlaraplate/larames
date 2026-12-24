@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Console;
+namespace Laraplate\MES\Console;
 
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\UniqueConstraintViolationException;
-use Modules\MES\Machine\States\MachineDowntimeDeriver;
-use Modules\MES\Models\MachineStateInterval;
+use Laraplate\MES\Machine\States\MachineDowntimeDeriver;
+use Laraplate\MES\Models\MachineStateInterval;
 use Override;
 
 /**
@@ -22,7 +22,7 @@ final class MachineOpenStopsCommand extends Command
     protected $signature = 'mes:machine-open-stops';
 
     #[Override]
-    protected $description = 'Open the downtime of machine stops that outlasted the micro-stop threshold <fg=magenta>(✨ Modules\MES)</fg=magenta>';
+    protected $description = 'Open the downtime of machine stops that outlasted the micro-stop threshold <fg=magenta>(✨ Laraplate\MES)</fg=magenta>';
 
     public function handle(MachineDowntimeDeriver $deriver): int
     {

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine\States;
+namespace Laraplate\MES\Machine\States;
 
-use Modules\MES\Enums\DowntimeCause;
-use Modules\MES\Enums\MachineState;
-use Modules\MES\Enums\SignalRole;
-use Modules\MES\Models\MachineDevice;
+use Laraplate\MES\Enums\DowntimeCause;
+use Laraplate\MES\Enums\MachineState;
+use Laraplate\MES\Enums\SignalRole;
+use Laraplate\MES\Models\MachineDevice;
 
 /**
  * Why a machine stopped, in order: what the alarm map of the device says about the alarm code of the

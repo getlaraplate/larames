@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\UnattributedMeasurements\Tables;
+namespace Laraplate\MES\Filament\Resources\UnattributedMeasurements\Tables;
 
 use DomainException;
 use Filament\Actions\Action;
@@ -13,13 +13,13 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Core\Models\User;
-use Modules\Core\Support\PermissionName;
-use Modules\MES\Models\MachineSignal;
-use Modules\MES\Models\QualityCheck;
-use Modules\MES\Models\QualityPlanCharacteristic;
-use Modules\MES\Models\UnattributedMeasurement;
-use Modules\MES\Services\UnattributedMeasurementAssigner;
+use Laraplate\Core\Models\User;
+use Laraplate\Core\Support\PermissionName;
+use Laraplate\MES\Models\MachineSignal;
+use Laraplate\MES\Models\QualityCheck;
+use Laraplate\MES\Models\QualityPlanCharacteristic;
+use Laraplate\MES\Models\UnattributedMeasurement;
+use Laraplate\MES\Services\UnattributedMeasurementAssigner;
 
 final class UnattributedMeasurementsTable
 {

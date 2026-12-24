@@ -2,16 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Models;
+namespace Laraplate\MES\Models;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Modules\Core\Contracts\IsPartOfParent;
-use Modules\MES\Database\Factories\ProductionOrderOperationFactory;
-use Modules\MES\Enums\ProductionOrderOperationStatus;
+use Laraplate\Core\Contracts\IsPartOfParent;
+use Laraplate\Core\Models\Concerns\HasSequenceColumn;
+use Laraplate\MES\Database\Factories\ProductionOrderOperationFactory;
+use Laraplate\MES\Enums\ProductionOrderOperationStatus;
 use Override;
 
 /**
@@ -42,6 +43,7 @@ use Override;
 final class ProductionOrderOperation extends Model implements IsPartOfParent
 {
     use HasFactory;
+    use HasSequenceColumn;
 
     /**
      * @var string
@@ -126,7 +128,9 @@ final class ProductionOrderOperation extends Model implements IsPartOfParent
     {
         return [
             'status' => ProductionOrderOperationStatus::class,
+            'production_order_id' => 'int',
             'routing_operation_id' => 'int',
+            'work_center_id' => 'int',
             'sequence' => 'int',
             'setup_time_minutes' => 'int',
             'cycle_time_minutes' => 'decimal:4',

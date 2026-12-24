@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\QualityChecks;
+namespace Laraplate\MES\Filament\Resources\QualityChecks;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -10,13 +10,13 @@ use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\MES\Filament\Resources\QualityChecks\Pages\CreateQualityCheck;
-use Modules\MES\Filament\Resources\QualityChecks\Pages\EditQualityCheck;
-use Modules\MES\Filament\Resources\QualityChecks\Pages\ListQualityChecks;
-use Modules\MES\Filament\Resources\QualityChecks\Schemas\QualityCheckForm;
-use Modules\MES\Filament\Resources\QualityChecks\Tables\QualityChecksTable;
-use Modules\MES\Models\QualityCheck;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\MES\Filament\Resources\QualityChecks\Pages\CreateQualityCheck;
+use Laraplate\MES\Filament\Resources\QualityChecks\Pages\EditQualityCheck;
+use Laraplate\MES\Filament\Resources\QualityChecks\Pages\ListQualityChecks;
+use Laraplate\MES\Filament\Resources\QualityChecks\Schemas\QualityCheckForm;
+use Laraplate\MES\Filament\Resources\QualityChecks\Tables\QualityChecksTable;
+use Laraplate\MES\Models\QualityCheck;
 use Override;
 use UnitEnum;
 

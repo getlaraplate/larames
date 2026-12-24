@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\Core\Models\Role;
-use Modules\Core\Services\Authorization\AuthorizationService;
-use Modules\Core\Support\PermissionName;
-use Modules\MES\Database\Seeders\DevMESDatabaseSeeder;
-use Modules\MES\Enums\ProductionOrderOperationStatus as OpStatus;
-use Modules\MES\Models\ProductionOrder;
-use Modules\MES\Models\ProductionOrderOperation;
-use Modules\MES\Models\WorkCenter;
+use Laraplate\Core\Models\Role;
+use Laraplate\Core\Services\Authorization\AuthorizationService;
+use Laraplate\Core\Support\PermissionName;
+use Laraplate\MES\Database\Seeders\DevMESDatabaseSeeder;
+use Laraplate\MES\Enums\ProductionOrderOperationStatus as OpStatus;
+use Laraplate\MES\Models\ProductionOrder;
+use Laraplate\MES\Models\ProductionOrderOperation;
+use Laraplate\MES\Models\WorkCenter;
 
 uses(RefreshDatabase::class);
 

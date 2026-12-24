@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\MachineSources\RelationManagers;
+namespace Laraplate\MES\Filament\Resources\MachineSources\RelationManagers;
 
 use BackedEnum;
 use Filament\Resources\RelationManagers\RelationManager;
@@ -11,7 +11,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Modules\MES\Enums\MachineAgentConfigOutcome;
+use Laraplate\MES\Enums\MachineAgentConfigOutcome;
 use Override;
 
 /**

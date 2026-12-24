@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Services;
+namespace Laraplate\MES\Services;
 
-use Modules\Core\Cache\Labels\CacheLabelInvalidator;
-use Modules\MES\Enums\ProductionOrderOperationStatus;
-use Modules\MES\Events\OperationTargetReached;
-use Modules\MES\Machine\Counts\CountTotals;
-use Modules\MES\Models\MachineCount;
-use Modules\MES\Models\ProductionOrderOperation;
+use Laraplate\Core\Cache\Labels\CacheLabelInvalidator;
+use Laraplate\MES\Enums\ProductionOrderOperationStatus;
+use Laraplate\MES\Events\OperationTargetReached;
+use Laraplate\MES\Machine\Counts\CountTotals;
+use Laraplate\MES\Models\MachineCount;
+use Laraplate\MES\Models\ProductionOrderOperation;
 
 /**
  * Keeps the machine quantities of an operation equal to the sum of its attributed count rows, so they can

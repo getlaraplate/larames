@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Jobs;
+namespace Laraplate\MES\Jobs;
 
 use DateTimeInterface;
 use Illuminate\Bus\Queueable;
@@ -14,8 +14,8 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\Middleware\WithoutOverlapping;
 use Illuminate\Support\Facades\Cache;
-use Modules\MES\Enums\MachineMessageStatus;
-use Modules\MES\Models\MachineMessage;
+use Laraplate\MES\Enums\MachineMessageStatus;
+use Laraplate\MES\Models\MachineMessage;
 
 /**
  * Puts the stored messages of a source received in a range back to pending and queues one

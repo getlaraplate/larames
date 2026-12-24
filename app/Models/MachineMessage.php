@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Models;
+namespace Laraplate\MES\Models;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -10,12 +10,12 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\MassPrunable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Modules\Core\Contracts\RestrictsCrudWrites;
-use Modules\Core\Models\Concerns\DeniesGenericCrudWrites;
-use Modules\ERP\Concerns\BelongsToCompany;
-use Modules\MES\Database\Factories\MachineMessageFactory;
-use Modules\MES\Enums\MachineMessageStatus;
-use Modules\MES\Enums\MachineTransport;
+use Laraplate\Core\Contracts\RestrictsCrudWrites;
+use Laraplate\Core\Models\Concerns\DeniesGenericCrudWrites;
+use Laraplate\ERP\Concerns\BelongsToCompany;
+use Laraplate\MES\Database\Factories\MachineMessageFactory;
+use Laraplate\MES\Enums\MachineMessageStatus;
+use Laraplate\MES\Enums\MachineTransport;
 use Override;
 
 /**

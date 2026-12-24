@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
+use Laraplate\MES\Machine\Mqtt\MachineBridge;
+use Laraplate\MES\Machine\Mqtt\MqttConnectionSettings;
+use Laraplate\MES\Machine\Mqtt\MqttIngest;
+use Laraplate\MES\Machine\Mqtt\MqttMessageRouter;
+use Laraplate\MES\Machine\Mqtt\PhpMqttSubscriber;
+use Laraplate\MES\Models\MachineMessage;
+use Laraplate\MES\Models\MachineSource;
+use Laraplate\MES\Tests\Support\MesTestHelpers;
 use PhpMqtt\Client\ConnectionSettings;
 use PhpMqtt\Client\MqttClient;
-use Modules\MES\Machine\Mqtt\MachineBridge;
-use Modules\MES\Machine\Mqtt\MqttConnectionSettings;
-use Modules\MES\Machine\Mqtt\MqttIngest;
-use Modules\MES\Machine\Mqtt\MqttMessageRouter;
-use Modules\MES\Machine\Mqtt\PhpMqttSubscriber;
-use Modules\MES\Models\MachineMessage;
-use Modules\MES\Models\MachineSource;
-use Modules\MES\Tests\Support\MesTestHelpers;
 
 uses(RefreshDatabase::class);
 

@@ -2,14 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Models;
+namespace Laraplate\MES\Models;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Modules\Core\Contracts\IsPartOfParent;
-use Modules\MES\Database\Factories\WorkCenterCalendarFactory;
+use Laraplate\Core\Contracts\IsPartOfParent;
+use Laraplate\MES\Database\Factories\WorkCenterCalendarFactory;
+use Laraplate\MES\Models\Casts\TimeOfDay;
 use Override;
 
 /**
@@ -83,7 +84,10 @@ final class WorkCenterCalendar extends Model implements IsPartOfParent
     protected function casts(): array
     {
         return [
+            'work_center_id' => 'int',
             'day_of_week' => 'int',
+            'start_time' => TimeOfDay::class,
+            'end_time' => TimeOfDay::class,
         ];
     }
 }

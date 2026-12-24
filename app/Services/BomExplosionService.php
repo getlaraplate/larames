@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Services;
+namespace Laraplate\MES\Services;
 
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\MES\Models\Bom;
+use Laraplate\MES\Models\Bom;
 
 /**
  * Explodes a bill of materials into its leaf component requirements and guards

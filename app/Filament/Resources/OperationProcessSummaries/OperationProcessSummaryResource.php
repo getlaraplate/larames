@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\OperationProcessSummaries;
+namespace Laraplate\MES\Filament\Resources\OperationProcessSummaries;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
 use Filament\Panel;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\MES\Filament\Resources\OperationProcessSummaries\Pages\ListOperationProcessSummaries;
-use Modules\MES\Filament\Resources\OperationProcessSummaries\Tables\OperationProcessSummariesTable;
-use Modules\MES\Models\OperationProcessSummary;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\MES\Filament\Resources\OperationProcessSummaries\Pages\ListOperationProcessSummaries;
+use Laraplate\MES\Filament\Resources\OperationProcessSummaries\Tables\OperationProcessSummariesTable;
+use Laraplate\MES\Models\OperationProcessSummary;
 use Override;
 use UnitEnum;
 

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Filament\Resources\MachineDevices;
+namespace Laraplate\MES\Filament\Resources\MachineDevices;
 
 use BackedEnum;
 use Coolsam\Modules\Resource;
@@ -10,14 +10,14 @@ use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Modules\Core\Filament\Utils\HasTranslatedResourceLabels;
-use Modules\MES\Filament\Resources\MachineDevices\Pages\CreateMachineDevice;
-use Modules\MES\Filament\Resources\MachineDevices\Pages\EditMachineDevice;
-use Modules\MES\Filament\Resources\MachineDevices\Pages\ListMachineDevices;
-use Modules\MES\Filament\Resources\MachineDevices\RelationManagers\SignalsRelationManager;
-use Modules\MES\Filament\Resources\MachineDevices\Schemas\MachineDeviceForm;
-use Modules\MES\Filament\Resources\MachineDevices\Tables\MachineDevicesTable;
-use Modules\MES\Models\MachineDevice;
+use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
+use Laraplate\MES\Filament\Resources\MachineDevices\Pages\CreateMachineDevice;
+use Laraplate\MES\Filament\Resources\MachineDevices\Pages\EditMachineDevice;
+use Laraplate\MES\Filament\Resources\MachineDevices\Pages\ListMachineDevices;
+use Laraplate\MES\Filament\Resources\MachineDevices\RelationManagers\SignalsRelationManager;
+use Laraplate\MES\Filament\Resources\MachineDevices\Schemas\MachineDeviceForm;
+use Laraplate\MES\Filament\Resources\MachineDevices\Tables\MachineDevicesTable;
+use Laraplate\MES\Models\MachineDevice;
 use Override;
 use UnitEnum;
 

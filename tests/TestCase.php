@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Tests;
+namespace Laraplate\MES\Tests;
 
 /**
  * AI tests use the full Laraplate application bootstrap (same as production).

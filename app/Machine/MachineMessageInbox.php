@@ -2,23 +2,23 @@
 
 declare(strict_types=1);
 
-namespace Modules\MES\Machine;
+namespace Laraplate\MES\Machine;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\Cache;
-use Modules\MES\Enums\MachineIncidentType;
-use Modules\MES\Enums\MachineMessageStatus;
-use Modules\MES\Enums\MachineTransport;
-use Modules\MES\Enums\MESTables;
-use Modules\MES\Jobs\ProcessMachineMessageJob;
-use Modules\MES\Machine\Data\InboxResult;
-use Modules\MES\Machine\Data\MessageMeta;
-use Modules\MES\Machine\Normalizers\NormalizerRegistry;
-use Modules\MES\Machine\Normalizers\UnreadableMachinePayload;
-use Modules\MES\Machine\Support\IdempotentWriter;
-use Modules\MES\Models\MachineMessage;
-use Modules\MES\Models\MachineSource;
+use Laraplate\MES\Enums\MachineIncidentType;
+use Laraplate\MES\Enums\MachineMessageStatus;
+use Laraplate\MES\Enums\MachineTransport;
+use Laraplate\MES\Enums\MESTables;
+use Laraplate\MES\Jobs\ProcessMachineMessageJob;
+use Laraplate\MES\Machine\Data\InboxResult;
+use Laraplate\MES\Machine\Data\MessageMeta;
+use Laraplate\MES\Machine\Normalizers\NormalizerRegistry;
+use Laraplate\MES\Machine\Normalizers\UnreadableMachinePayload;
+use Laraplate\MES\Machine\Support\IdempotentWriter;
+use Laraplate\MES\Models\MachineMessage;
+use Laraplate\MES\Models\MachineSource;
 
 /**
  * The single entry of machine messages, for HTTP and for the MQTT bridge. It stores the raw
