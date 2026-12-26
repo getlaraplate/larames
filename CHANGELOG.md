@@ -2,6 +2,37 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.0.0] - 2026-12-26
+
+### 🐛 Bug Fixes
+
+- *(mes)* Insert the operation models through HasSequenceColumn on Oracle (bootstrap Task 11, follow-up H)
+- *(mes)* Read operation keys as integers and times of day portably (bootstrap Task 11, residual)
+- *(mes)* Keep milliseconds in the assignment time of an unattributed measurement (bootstrap package, Oracle milliseconds)
+
+### 💼 Other
+
+- *(mes)* Declare dependencies and the library type
+- *(mes)* Declare the packages MES uses directly
+- *(mes)* Declare spatie/laravel-permission, which the seeders import (bootstrap Task 2, follow-up)
+- Require the new majors of the Laraplate modules
+
+### 🚜 Refactor
+
+- [**breaking**] Move the module namespace to Laraplate\MES
+
+### 📚 Documentation
+
+- *(mes)* Drop the module installer instructions
+- *(mes)* Document installing into an application
+- Say the install enables the module in the modules table too (bootstrap global review, DOCS-I7)
+
+### 🧪 Testing
+
+- *(db2)* Pin the set null active configuration on both Db2 variants
+- *(mes)* Read the cached device map back through a serializing store (bootstrap global review, DOCS-C2)
+- *(mes)* Match every date cast in the millisecond cast guard (bootstrap package, Oracle milliseconds)
+
 ## [1.5.2] - 2026-12-14
 
 ### 🚜 Refactor
