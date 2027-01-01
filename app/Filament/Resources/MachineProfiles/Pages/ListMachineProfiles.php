@@ -14,9 +14,12 @@ use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ListRecords;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Validation\ValidationException;
+use Laraplate\Core\Casts\ActionEnum;
+use Laraplate\Core\Filament\Support\PanelAbilities;
 use Laraplate\ERP\Models\Company;
 use Laraplate\MES\Filament\Resources\MachineProfiles\MachineProfileResource;
 use Laraplate\MES\Machine\MachineProfileService;
+use Laraplate\MES\Models\MachineProfile;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Override;
 
@@ -33,6 +36,7 @@ final class ListMachineProfiles extends ListRecords
             Action::make('import')
                 ->label(__('mes.actions.importProfile'))
                 ->icon(Heroicon::OutlinedArrowUpTray)
+                ->authorize(static fn (): bool => PanelAbilities::may(ActionEnum::Insert, MachineProfile::class))
                 ->schema([
                     Select::make('company_id')
                         ->options(static fn (): array => Company::query()->withoutGlobalScopes()->get()->pluck('name', 'id')->all())

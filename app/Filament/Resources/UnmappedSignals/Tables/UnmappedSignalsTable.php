@@ -12,9 +12,10 @@ use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Validation\ValidationException;
-use Laraplate\Core\Models\User;
-use Laraplate\Core\Support\PermissionName;
+use Laraplate\Core\Casts\ActionEnum;
+use Laraplate\Core\Filament\Support\PanelAbilities;
 use Laraplate\MES\Enums\SignalRole;
 use Laraplate\MES\Machine\UnmappedSignalMapper;
 use Laraplate\MES\Models\MachineDevice;
@@ -28,6 +29,7 @@ final class UnmappedSignalsTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->modifyQueryUsing(self::withConfiguredDevice(...))
             ->defaultSort('last_seen_at', 'desc')
             ->columns([
                 TextColumn::make('source.name')->sortable(),
@@ -41,7 +43,7 @@ final class UnmappedSignalsTable
                 Action::make('map')
                     ->label(__('mes.actions.map'))
                     ->icon(Heroicon::OutlinedLink)
-                    ->visible(static fn (UnmappedSignal $record): bool => ! str_contains($record->signal_key, '#') && self::canMap())
+                    ->visible(static fn (UnmappedSignal $record): bool => ! str_contains($record->signal_key, '#') && self::canMap($record))
                     ->schema([
                         Select::make('work_center_id')
                             ->label(__('mes.fields.work_center_for_new_device'))
@@ -80,11 +82,29 @@ final class UnmappedSignalsTable
             ]);
     }
 
-    private static function canMap(): bool
+    /**
+     * Each row with the device its signal comes from, null while it is not configured: read with the list, not row by row.
+     *
+     * @param  Builder<UnmappedSignal>  $query
+     * @return Builder<UnmappedSignal>
+     */
+    private static function withConfiguredDevice(Builder $query): Builder
     {
-        $user = auth()->user();
+        $device = new MachineDevice;
 
-        return $user instanceof User
-            && ($user->isSuperAdmin() || $user->hasPermissionTo(PermissionName::forClass(MachineSignal::class, 'insert')));
+        return $query->addSelect(['configured_device_id' => MachineDevice::query()
+            ->select($device->qualifyColumn('id'))
+            ->whereColumn($device->qualifyColumn('source_id'), $query->qualifyColumn('source_id'))
+            ->whereColumn($device->qualifyColumn('external_id'), $query->qualifyColumn('device_external_id'))
+            ->limit(1)]);
+    }
+
+    /**
+     * Mapping creates the signal, and its device where that is not configured yet.
+     */
+    private static function canMap(UnmappedSignal $record): bool
+    {
+        return PanelAbilities::may(ActionEnum::Insert, MachineSignal::class)
+            && ($record->getAttribute('configured_device_id') !== null || PanelAbilities::may(ActionEnum::Insert, MachineDevice::class));
     }
 }

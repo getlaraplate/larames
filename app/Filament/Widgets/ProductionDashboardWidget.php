@@ -7,6 +7,8 @@ namespace Laraplate\MES\Filament\Widgets;
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 use Illuminate\Support\Facades\Cache;
+use Laraplate\Core\Casts\ActionEnum;
+use Laraplate\Core\Filament\Support\PanelAbilities;
 use Laraplate\MES\Enums\NonConformanceStatus;
 use Laraplate\MES\Enums\ProductionOrderOperationStatus;
 use Laraplate\MES\Enums\ProductionOrderStatus;
@@ -33,6 +35,16 @@ final class ProductionDashboardWidget extends BaseWidget
 
     #[Override]
     protected ?string $pollingInterval = null;
+
+    /**
+     * The operations are counted with their orders, which they are part of.
+     */
+    #[Override]
+    public static function canView(): bool
+    {
+        return PanelAbilities::may(ActionEnum::Select, ProductionOrder::class)
+            && PanelAbilities::may(ActionEnum::Select, NonConformance::class);
+    }
 
     /**
      * @return array<int, Stat>

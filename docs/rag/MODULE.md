@@ -398,7 +398,23 @@ the foundation, with no consumer of the machine data yet.
 
 ## Backoffice
 
-The Filament resources are the superadmin backoffice. Work centers edit their
+The resources extend `Laraplate\Core\Filament\Resource`: a list opens to who holds `select` on its table, its buttons to who
+holds the permission of what they write, on the guard `web` (Core `docs/rag/MODULE.md`, *Permissions of the backoffice*). The superadmin passes everywhere. This
+needs the Core that has that class: update the two together.
+
+| Page or button | Asks |
+| --- | --- |
+| `ProductionDashboardWidget` | `select` on `ProductionOrder` and `NonConformance` |
+| Domain buttons (release, complete, cancel, reprocess, apply a profile, ...) | the permission of the domain action, through `MesModelPolicy` |
+| Machine profiles: import | `insert` on `MachineProfile` |
+| Unmapped signals: map | `insert` on `MachineSignal`, and on `MachineDevice` where the device is not configured yet |
+| Unattributed measurements: assign | `update` on the measurement and `insert` on `QualityCheckMeasurement`; a check that becomes complete is closed by the same save, which asks `update` on `QualityCheck` |
+
+An action that writes records of other tables also needs the permissions of those tables, as the same domain action does in
+`/app`: a save that is refused leaves nothing written.
+The figures of the dashboard count every row: the ACLs narrow the lists, not these.
+
+Work centers edit their
 weekly calendar and BOMs their lines inline (relationship repeaters; line edits
 are versioned). Production orders are list and edit only, with read-only
 relation managers for operations, material consumptions, quality checks and

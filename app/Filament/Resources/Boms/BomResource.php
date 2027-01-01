@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace Laraplate\MES\Filament\Resources\Boms;
 
 use BackedEnum;
-use Coolsam\Modules\Resource;
 use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Laraplate\Core\Filament\Resource;
 use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
 use Laraplate\MES\Filament\Resources\Boms\Pages\CreateBom;
 use Laraplate\MES\Filament\Resources\Boms\Pages\EditBom;
