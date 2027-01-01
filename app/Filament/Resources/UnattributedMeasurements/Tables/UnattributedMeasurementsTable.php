@@ -13,10 +13,10 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
-use Laraplate\Core\Models\User;
-use Laraplate\Core\Support\PermissionName;
-use Laraplate\MES\Models\MachineSignal;
+use Laraplate\Core\Casts\ActionEnum;
+use Laraplate\Core\Filament\Support\PanelAbilities;
 use Laraplate\MES\Models\QualityCheck;
+use Laraplate\MES\Models\QualityCheckMeasurement;
 use Laraplate\MES\Models\QualityPlanCharacteristic;
 use Laraplate\MES\Models\UnattributedMeasurement;
 use Laraplate\MES\Services\UnattributedMeasurementAssigner;
@@ -49,7 +49,7 @@ final class UnattributedMeasurementsTable
                 Action::make('assign')
                     ->label(__('mes.actions.assign'))
                     ->icon(Heroicon::OutlinedLink)
-                    ->visible(static fn (UnattributedMeasurement $record): bool => $record->assigned_at === null && $record->signal?->quality_plan_characteristic_id !== null && self::canAssign())
+                    ->visible(static fn (UnattributedMeasurement $record): bool => $record->assigned_at === null && $record->signal?->quality_plan_characteristic_id !== null && self::canAssign($record))
                     ->schema([
                         Select::make('quality_check_id')
                             ->options(static fn (UnattributedMeasurement $record): array => self::checkOptions($record))
@@ -95,11 +95,9 @@ final class UnattributedMeasurementsTable
             ->all();
     }
 
-    private static function canAssign(): bool
+    private static function canAssign(UnattributedMeasurement $record): bool
     {
-        $user = auth()->user();
-
-        return $user instanceof User
-            && ($user->isSuperAdmin() || $user->hasPermissionTo(PermissionName::forClass(MachineSignal::class, 'insert')));
+        return PanelAbilities::may(ActionEnum::Update, $record)
+            && PanelAbilities::may(ActionEnum::Insert, QualityCheckMeasurement::class);
     }
 }

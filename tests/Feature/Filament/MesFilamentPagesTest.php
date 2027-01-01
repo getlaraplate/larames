@@ -172,7 +172,8 @@ it('edits bom lines from the form and versions each edited line', function (): v
         ->assertHasNoFormErrors();
 
     expect((float) $line->fresh()->quantity)->toBe(5.0)
-        ->and($line->versions()->count())->toBe($versions_before + 1)
+        // The save is one atomic set of versions, and the first of a record also writes its full snapshot.
+        ->and($line->versions()->count())->toBe($versions_before + 2)
         ->and($bom->bomLines()->pluck('item_id')->all())->toContain($component->id);
 });
 
@@ -409,7 +410,7 @@ it('assigns the unattributed counts of a time range to an operation from the ope
 });
 
 it('proposes the declared good quantity of the last operation when completing an order', function (): void {
-    $order = ProductionOrder::factory()->create(['status' => Laraplate\MES\Enums\ProductionOrderStatus::InProgress->value]);
+    $order = ProductionOrder::factory()->create(['status' => ProductionOrderStatus::InProgress->value]);
     ProductionOrderOperation::factory()->create(['production_order_id' => $order->id, 'sequence' => 10, 'declared_good_quantity' => 40]);
     ProductionOrderOperation::factory()->create(['production_order_id' => $order->id, 'sequence' => 20, 'declared_good_quantity' => 37]);
 

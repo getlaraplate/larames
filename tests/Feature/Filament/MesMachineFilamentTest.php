@@ -201,7 +201,7 @@ it('lists the unattributed measurements and assigns one to a quality check from 
         ->and($check->fresh()->status)->toBe(Laraplate\MES\Enums\QualityCheckStatus::Passed);
 });
 
-it('hides the assign action from an assigned row and from a user who may not insert machine signals', function (): void {
+it('hides the assign action from an assigned row and from a user without the permissions of what it writes', function (): void {
     $assigned = Laraplate\MES\Models\UnattributedMeasurement::factory()->create(['assigned_at' => now()]);
     $waiting = Laraplate\MES\Models\UnattributedMeasurement::factory()->create();
 
