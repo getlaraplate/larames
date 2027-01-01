@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace Laraplate\MES\Filament\Resources\UnattributedMeasurements;
 
 use BackedEnum;
-use Coolsam\Modules\Resource;
 use Filament\Panel;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Laraplate\Core\Filament\Resource;
 use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
 use Laraplate\MES\Filament\Resources\UnattributedMeasurements\Pages\ListUnattributedMeasurements;
 use Laraplate\MES\Filament\Resources\UnattributedMeasurements\Tables\UnattributedMeasurementsTable;

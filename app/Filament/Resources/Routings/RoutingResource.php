@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace Laraplate\MES\Filament\Resources\Routings;
 
 use BackedEnum;
-use Coolsam\Modules\Resource;
 use Filament\Panel;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Laraplate\Core\Filament\Resource;
 use Laraplate\Core\Filament\Utils\HasTranslatedResourceLabels;
 use Laraplate\MES\Filament\Resources\Routings\Pages\CreateRouting;
 use Laraplate\MES\Filament\Resources\Routings\Pages\EditRouting;
